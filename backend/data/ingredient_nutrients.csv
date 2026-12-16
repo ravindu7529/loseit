@@ -1,0 +1,127 @@
+ingredient_id,name,kcal,protein_g,carbs_g,fat_g,fibre_g,allergens,diet_class,density_g_per_ml,unit_weight_g,fcdb_code,source,verified
+chicken,Chicken (raw),143,21.0,0.0,6.0,0.0,,meat,,,,approx_generic_reference,false
+beef,Beef (raw),200,20.0,0.0,13.0,0.0,,meat,,,,approx_generic_reference,false
+mutton,Mutton / goat (raw),180,20.0,0.0,11.0,0.0,,meat,,,,approx_generic_reference,false
+pork,Pork (raw),211,18.0,0.0,15.0,0.0,,meat,,,,approx_generic_reference,false
+minced_meat,Minced meat (raw),230,18.0,0.0,17.0,0.0,,meat,,,,approx_generic_reference,false
+tuna,Tuna (raw),110,24.0,0.0,1.0,0.0,fish,fish,,,,approx_generic_reference,false
+seer_fish,Seer fish / thora (raw),105,21.0,0.0,2.0,0.0,fish,fish,,120,,approx_generic_reference,false
+cooked_fish,Fish (cooked flesh),130,25.0,0.0,3.0,0.0,fish,fish,,,,approx_generic_reference,false
+dried_sprats,Dried sprats (halmasso),300,60.0,0.0,6.0,0.0,fish,fish,,,,approx_generic_reference,false
+dried_fish,Dried salted fish (karawala),290,63.0,0.0,3.0,0.0,fish,fish,,,,approx_generic_reference,false
+maldive_fish,Maldive fish flakes,330,75.0,0.0,2.0,0.0,fish,fish,0.5,,,approx_generic_reference,false
+prawns,Prawns (raw),85,20.0,0.0,0.5,0.0,shellfish,shellfish,,,,approx_generic_reference,false
+crab,Crab (raw),87,18.0,0.0,1.0,0.0,shellfish,shellfish,,,,approx_generic_reference,false
+cuttlefish,Cuttlefish (raw),79,16.0,0.8,0.7,0.0,mollusc,shellfish,,,,approx_generic_reference,false
+egg,Egg (whole),143,12.6,0.7,9.5,0.0,egg,egg,,50,,approx_generic_reference,false
+tofu,Tofu (firm),144,17.0,3.0,9.0,2.0,soy,plant,,,,approx_generic_reference,false
+soya_meat,Soya meat (dried TVP),345,52.0,33.0,1.0,18.0,soy,plant,,,,approx_generic_reference,false
+chickpea,Chickpea (boiled),164,8.9,27.0,2.6,7.6,,plant,0.65,,,approx_generic_reference,false
+red_lentil,Red lentil / parippu (dry),358,24.0,63.0,2.0,11.0,,plant,0.8,,,approx_generic_reference,false
+urad_dal,Urad dal (dry) / urad flour,341,25.0,59.0,1.6,18.0,,plant,0.8,,,approx_generic_reference,false
+pumpkin,Pumpkin (wattakka),26,1.0,6.5,0.1,0.5,,plant,0.5,,,approx_generic_reference,false
+okra,Okra (bandakka),33,1.9,7.5,0.2,3.2,,plant,,,,approx_generic_reference,false
+snake_gourd,Snake gourd (pathola),18,0.6,3.3,0.3,0.6,,plant,,,,approx_generic_reference,false
+brinjal,Brinjal / eggplant,25,1.0,6.0,0.2,3.0,,plant,,,,approx_generic_reference,false
+mushroom,Mushroom,22,3.1,3.3,0.3,1.0,,plant,,,,approx_generic_reference,false
+green_mango,Green mango,60,0.8,15.0,0.4,1.6,,plant,,300,,approx_generic_reference,false
+young_jackfruit,Young jackfruit (polos),50,2.0,10.0,0.3,3.0,,plant,,,,approx_generic_reference,false
+ash_plantain,Ash plantain (alu kesel),122,1.3,32.0,0.4,2.3,,plant,,150,,approx_generic_reference,false
+potato,Potato,77,2.0,17.0,0.1,2.2,,plant,,150,,approx_generic_reference,false
+winged_bean,Winged bean (dara dambala),49,7.0,4.3,0.9,3.0,,plant,,,,approx_generic_reference,false
+spinach,Spinach (nivithi),23,2.9,3.6,0.4,2.2,,plant,,,,approx_generic_reference,false
+cabbage,Cabbage,25,1.3,5.8,0.1,2.5,,plant,0.35,900,,approx_generic_reference,false
+carrot,Carrot,41,0.9,9.6,0.2,2.8,,plant,0.45,60,,approx_generic_reference,false
+beetroot,Beetroot,43,1.6,9.6,0.2,2.8,,plant,,,,approx_generic_reference,false
+bitter_gourd,Bitter gourd (karawila),17,1.0,3.7,0.2,2.8,,plant,,,,approx_generic_reference,false
+jackfruit_seed,Jackfruit seed (kos ata),185,6.6,38.0,0.4,1.5,,plant,,,,approx_generic_reference,false
+elumas,Jackfruit seed and skin (elumas),120,4.0,25.0,0.3,3.0,,plant,,,,approx_generic_reference,false
+cashew,Cashew nut,553,18.0,30.0,44.0,3.3,tree_nut,plant,0.55,,,approx_generic_reference,false
+pineapple,Pineapple,50,0.5,13.0,0.1,1.4,,plant,0.7,,,approx_generic_reference,false
+sarana,Sarana leaves,30,3.0,4.0,0.3,2.0,,plant,,,,approx_generic_reference,false
+breadfruit,Breadfruit (del),103,1.1,27.0,0.2,4.9,,plant,,,,approx_generic_reference,false
+green_beans,Green beans (bonchi),31,1.8,7.0,0.2,2.7,,plant,0.55,,,approx_generic_reference,false
+drumstick,Drumstick (murunga) pod,37,2.1,8.5,0.2,3.2,,plant,,40,,approx_generic_reference,false
+gotukola,Gotukola (pennywort),30,2.0,5.0,0.2,2.0,,plant,0.15,,,approx_generic_reference,false
+kankun,Kankun (water spinach),19,2.6,3.1,0.2,2.1,,plant,,,,approx_generic_reference,false
+mukunuwenna,Mukunuwenna,45,4.7,7.0,0.8,2.0,,plant,,,,approx_generic_reference,false
+manioc,Manioc / cassava,160,1.4,38.0,0.3,1.8,,plant,,,,approx_generic_reference,false
+onion,Onion,40,1.1,9.3,0.1,1.7,,plant,,110,,approx_generic_reference,false
+spring_onion,Spring onion,32,1.8,7.3,0.2,2.6,,plant,,15,,approx_generic_reference,false
+leek,Leek,61,1.5,14.0,0.3,1.8,,plant,0.3,90,,approx_generic_reference,false
+fried_onion,Fried onion,450,5.0,50.0,26.0,5.0,,plant,,,,approx_generic_reference,false
+garlic,Garlic,149,6.4,33.0,0.5,2.1,,plant,,4,,approx_generic_reference,false
+ginger,Ginger,80,1.8,18.0,0.8,2.0,,plant,,6,,approx_generic_reference,false
+green_chili,Green chili,40,2.0,9.5,0.2,1.5,,plant,,4,,approx_generic_reference,false
+dried_chili,Dried red chili,282,13.5,50.0,14.0,35.0,,plant,,1,,approx_generic_reference,false
+chili_powder,Chili powder / flakes / paste,282,13.5,50.0,14.0,35.0,,plant,0.45,,,approx_generic_reference,false
+capsicum,Capsicum (bell pepper),26,1.0,6.0,0.3,2.0,,plant,,120,,approx_generic_reference,false
+tomato,Tomato,18,0.9,3.9,0.2,1.2,,plant,,100,,approx_generic_reference,false
+green_peas,Green peas,81,5.4,14.5,0.4,5.0,,plant,0.6,,,approx_generic_reference,false
+mixed_vegetables,Mixed vegetables (carrot/beans/leek/potato),45,1.8,9.0,0.2,2.8,,plant,0.55,,,approx_generic_reference,false
+lemongrass,Lemongrass,99,1.8,25.0,0.5,0.0,,plant,,15,,approx_generic_reference,false
+curry_leaves,Curry leaves,108,6.0,18.7,1.0,6.4,,plant,,1,,approx_generic_reference,false
+rampe,Rampe (pandan) leaf,35,1.0,7.0,0.5,3.0,,plant,,1,,approx_generic_reference,false
+herbs,Mint / coriander leaves,30,3.0,4.0,0.5,3.0,,plant,,,,approx_generic_reference,false
+cinnamon,Cinnamon,247,4.0,81.0,1.2,53.0,,plant,0.55,2,,approx_generic_reference,false
+cardamom,Cardamom,311,11.0,68.0,6.7,28.0,,plant,0.5,0.2,,approx_generic_reference,false
+clove_spice,Cloves (spice),274,6.0,66.0,13.0,34.0,,plant,0.5,0.1,,approx_generic_reference,false
+bay_leaf,Bay leaf,313,7.6,75.0,8.4,26.0,,plant,,0.2,,approx_generic_reference,false
+curry_powder,Curry powder (roasted or unroasted),325,14.0,58.0,14.0,53.0,,plant,0.5,,,approx_generic_reference,false
+turmeric,Turmeric powder,312,9.7,67.0,3.3,22.7,,plant,0.6,,,approx_generic_reference,false
+mustard_seed,Mustard seeds,508,26.0,28.0,36.0,12.0,mustard,plant,0.7,,,approx_generic_reference,false
+pepper,Black / white pepper,251,10.0,64.0,3.3,25.0,,plant,0.5,,,approx_generic_reference,false
+mixed_spice,Mixed spice / nutmeg,300,5.0,65.0,10.0,25.0,,plant,0.5,,,approx_generic_reference,false
+goraka,Goraka (dried),30,0.5,7.0,0.1,5.0,,plant,,3,,approx_generic_reference,false
+tamarind,Tamarind pulp,239,2.8,62.0,0.6,5.0,,plant,1.2,,,approx_generic_reference,false
+lime,Lime (juice),25,0.4,8.4,0.1,0.4,,plant,1.0,30,,approx_generic_reference,false
+coconut_milk_thin,Thin coconut milk (second extract),70,0.7,1.5,7.0,0.0,coconut,plant,1.0,,,approx_generic_reference,false
+coconut_milk_thick,Thick coconut milk (first extract),230,2.3,5.5,24.0,2.2,coconut,plant,1.0,,,approx_generic_reference,false
+coconut_milk,Coconut milk (medium),197,2.0,3.0,21.0,0.0,coconut,plant,1.0,,,approx_generic_reference,false
+coconut_grated,Fresh grated coconut,354,3.3,15.0,33.0,9.0,coconut,plant,0.33,,,approx_generic_reference,false
+coconut_roasted,Roasted grated coconut,450,4.5,20.0,43.0,12.0,coconut,plant,0.33,,,approx_generic_reference,false
+king_coconut,King coconut (water and some flesh),25,0.5,5.0,0.5,0.5,coconut,plant,,350,,approx_generic_reference,false
+coconut_oil,Coconut oil,892,0.0,0.0,99.0,0.0,coconut,plant,0.92,,,approx_generic_reference,false
+vegetable_oil,Vegetable oil,884,0.0,0.0,100.0,0.0,,plant,0.92,,,approx_generic_reference,false
+ghee,Ghee,900,0.0,0.0,100.0,0.0,dairy,dairy,0.9,,,approx_generic_reference,false
+butter,Butter,717,0.9,0.1,81.0,0.0,dairy,dairy,0.95,,,approx_generic_reference,false
+milk,Milk (cow),61,3.2,4.8,3.3,0.0,dairy,dairy,1.03,,,approx_generic_reference,false
+buffalo_milk,Buffalo milk,97,3.8,5.2,6.9,0.0,dairy,dairy,1.03,,,approx_generic_reference,false
+yogurt,Plain yogurt / curd,61,3.5,4.7,3.3,0.0,dairy,dairy,1.03,,,approx_generic_reference,false
+ice_cream,Vanilla ice cream,207,3.5,24.0,11.0,0.7,dairy,dairy,,,,approx_generic_reference,false
+soy_sauce,Soy sauce,53,8.0,4.9,0.6,0.8,soy;gluten,plant,1.15,,,approx_generic_reference,false
+ketchup,Tomato sauce / ketchup,112,1.0,26.0,0.1,0.3,,plant,1.15,,,approx_generic_reference,false
+vinegar,Vinegar,18,0.0,0.0,0.0,0.0,,plant,1.0,,,approx_generic_reference,false
+sugar,Sugar,387,0.0,100.0,0.0,0.0,,plant,0.85,,,approx_generic_reference,false
+sugar_syrup,Sugar syrup,260,0.0,65.0,0.0,0.0,,plant,1.3,,,approx_generic_reference,false
+kithul_treacle,Kithul treacle / jaggery,280,0.0,70.0,0.0,0.0,,plant,1.35,,,approx_generic_reference,false
+honey,Honey,304,0.3,82.0,0.0,0.2,,honey,1.42,,,approx_generic_reference,false
+rose_syrup,Rose syrup,260,0.0,65.0,0.0,0.0,,plant,1.3,,,approx_generic_reference,false
+raisins,Raisins,299,3.1,79.0,0.5,3.7,,plant,0.6,,,approx_generic_reference,false
+wheat_flour,Wheat flour (plain / bread),364,10.0,76.0,1.0,2.7,gluten,plant,0.53,,,approx_generic_reference,false
+semolina,Semolina (rulang),360,12.7,73.0,1.0,3.9,gluten,plant,0.7,,,approx_generic_reference,false
+breadcrumbs,Breadcrumbs,395,13.0,72.0,5.3,4.5,gluten,plant,0.45,,,approx_generic_reference,false
+puff_pastry,Puff pastry,558,7.4,46.0,38.0,1.6,gluten;dairy,dairy,,250,,approx_generic_reference,false
+vermicelli,Vermicelli (wheat),360,12.0,74.0,1.5,3.0,gluten,plant,0.4,,,approx_generic_reference,false
+godamba_roti,Godamba roti (cooked),300,8.0,45.0,10.0,2.0,gluten,plant,,80,,approx_generic_reference,false
+rice_flour,Rice flour,366,6.0,80.0,1.4,2.4,,plant,0.6,,,approx_generic_reference,false
+kurakkan_flour,Kurakkan (finger millet) flour,336,7.3,72.0,1.3,11.0,,plant,0.55,,,approx_generic_reference,false
+rice_white,White / basmati rice (raw),360,6.6,79.0,0.6,1.3,,plant,0.85,,,approx_generic_reference,false
+rice_red,Red rice (raw),360,7.5,76.0,2.7,3.4,,plant,0.85,,,approx_generic_reference,false
+rice_cooked,Cooked rice,130,2.7,28.0,0.3,0.4,,plant,0.8,,,approx_generic_reference,false
+string_hoppers,String hoppers (steamed),160,3.0,35.0,0.5,1.0,,plant,,,,approx_generic_reference,false
+hopper_batter,Hopper batter (rice flour and coconut milk),160,2.5,28.0,4.0,1.0,coconut,plant,,,,approx_generic_reference,false
+seeni_sambol,Seeni sambol,220,2.0,22.0,14.0,2.0,fish,fish,,,,approx_generic_reference,false
+brinjal_moju,Brinjal moju,200,1.5,20.0,13.0,3.0,mustard,plant,,,,approx_generic_reference,false
+katta_sambol,Katta sambol,150,3.0,10.0,11.0,3.0,fish,fish,,150,,approx_generic_reference,false
+coconut_curry_base,Coconut curry gravy (composite),120,2.0,6.0,10.0,1.5,coconut,plant,,,,approx_generic_reference,false
+vegetable_coconut_curry,Mixed vegetable coconut curry (composite),110,2.0,8.0,8.0,2.0,coconut,plant,,,,approx_generic_reference,false
+spiced_gravy,Spiced vegetable gravy with yogurt (composite),90,3.0,8.0,5.0,2.0,dairy,dairy,,,,approx_generic_reference,false
+mixed_curries,Accompanying vegetable and dhal curries (composite),120,5.0,10.0,7.0,3.0,coconut;mustard,plant,,,,approx_generic_reference,false
+herbal_flowers,Dried herbal flowers (beli / ranawara),0,0.0,0.0,0.0,0.0,,plant,0.1,,,approx_generic_reference,false
+basil_seeds,Basil (sabja) seeds,440,20.0,40.0,25.0,40.0,,plant,0.6,,,approx_generic_reference,false
+flavouring,Rosewater / vanilla / yeast / baking powder,0,0.0,0.0,0.0,0.0,,plant,1.0,,,approx_generic_reference,false
+brandy,Brandy,231,0.0,0.0,0.0,0.0,,plant,0.95,,,approx_generic_reference,false
+salt,Salt,0,0.0,0.0,0.0,0.0,,plant,1.2,,,approx_generic_reference,false
+water,Water / ice,0,0.0,0.0,0.0,0.0,,plant,1.0,,,approx_generic_reference,false
+banana_leaf,Banana leaf (wrapping only),0,0.0,0.0,0.0,0.0,,plant,,0,,approx_generic_reference,false

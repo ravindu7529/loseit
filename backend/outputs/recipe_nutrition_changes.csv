@@ -1,0 +1,301 @@
+recipe_id,name,servings,old_kcal,new_kcal,old_protein_g,new_protein_g,serving_g,confidence,assumed_energy_share
+SL001,Chicken Curry,4,339,423,20.9,26.5,316,high,0.0
+SL002,Chicken Black Curry (Kalu Pol),2,213,503,20.3,29.9,359,high,0.0
+SL003,Chicken White Curry (Kiri Hodi),2,361,427,17.6,29.4,351,high,0.0
+SL004,Chicken Devilled,4,362,280,25.2,25.5,228,high,0.002
+SL005,Chicken Kottu,3,591,872,15.7,52.9,557,high,0.0
+SL006,Chicken Fried Rice,4,408,559,14.3,35.8,397,high,0.0
+SL007,Chicken Biryani,2,559,1323,20.7,48.3,626,high,0.008
+SL008,Chicken Roast,3,294,336,22.7,33.0,188,high,0.0
+SL009,Chicken Soup (Kool),3,166,583,14.5,35.2,385,high,0.0
+SL010,Fish Curry,2,235,427,18.6,33.3,352,high,0.0
+SL011,Fish Ambul Thiyal,3,253,270,31.8,36.9,177,high,0.0
+SL012,Fish Devilled,2,312,285,23.4,32.7,287,high,0.004
+SL013,Fish Cutlet,4,234,357,11.0,25.7,220,medium,0.186
+SL014,Fish Kottu,2,472,718,20.4,48.4,538,high,0.0
+SL015,Fish Fried Rice,4,546,521,16.4,39.1,397,high,0.0
+SL016,Fish White Curry (Kiri Hodi),2,243,379,21.5,29.4,351,high,0.0
+SL017,Fish Fried,4,239,170,20.8,25.6,132,medium,0.195
+SL018,Prawns Curry,2,337,396,27.6,28.3,352,high,0.0
+SL019,Prawns Devilled,2,365,254,18.9,27.7,287,high,0.005
+SL020,Prawns Ambul Thiyal,3,241,233,27.9,30.9,177,high,0.0
+SL021,Prawns Wade,3,202,379,11.7,25.0,191,medium,0.234
+SL022,Prawns Kottu,4,600,588,15.9,38.6,418,high,0.0
+SL023,Prawns Fried Rice,4,481,493,18.1,34.6,397,high,0.0
+SL024,Prawns Soup (Kool),3,206,497,17.7,33.7,386,high,0.0
+SL025,Cuttlefish Curry,2,293,388,29.1,23.3,350,high,0.0
+SL026,Cuttlefish Devilled,3,372,278,28.6,26.5,304,high,0.003
+SL027,Cuttlefish Black Curry (Kalu Pol),4,331,368,19.3,21.1,320,high,0.0
+SL028,Crab Curry,4,330,360,28.2,23.2,317,high,0.0
+SL029,Crab Devilled,3,260,289,27.3,29.4,303,high,0.003
+SL030,Crab Soup (Kool),3,235,499,18.9,30.7,384,high,0.0
+SL031,Beef Curry,4,278,487,29.2,25.4,317,high,0.0
+SL032,Beef Black Curry (Kalu Pol),2,336,576,25.5,28.7,361,high,0.0
+SL033,Beef Devilled,2,356,401,28.4,27.9,288,high,0.003
+SL034,Beef Kottu,2,613,831,21.9,43.4,538,high,0.0
+SL035,Beef Fried Rice,2,527,657,21.6,37.5,442,high,0.0
+SL036,Beef Roast,4,314,316,31.8,23.7,141,high,0.0
+SL037,Beef Ambul Thiyal,3,225,405,29.7,30.9,177,high,0.0
+SL038,Pork Curry,3,320,666,26.0,30.9,423,high,0.0
+SL039,Pork Black Curry (Kalu Pol),3,227,690,24.6,31.1,429,high,0.0
+SL040,Pork Devilled,4,285,357,27.4,22.1,228,high,0.002
+SL041,Pork Ambul Thiyal,3,228,422,29.3,27.9,177,high,0.0
+SL042,Mutton Curry,4,224,465,20.9,25.4,317,high,0.0
+SL043,Mutton Black Curry (Kalu Pol),3,256,644,19.5,34.2,430,high,0.0
+SL044,Mutton Kottu,4,460,695,18.7,38.6,418,high,0.0
+SL045,Mutton Biryani,2,621,1369,23.5,47.1,626,high,0.008
+SL046,Mutton Devilled,2,293,372,18.9,27.7,287,high,0.003
+SL047,Egg Curry,2,331,397,26.5,12.8,302,high,0.0
+SL048,Egg Kottu,4,621,582,26.5,24.0,368,high,0.0
+SL049,Egg Fried Rice,2,426,515,15.8,22.0,392,high,0.0
+SL050,Egg Roll,3,223,497,10.0,17.8,191,medium,0.18
+SL051,Egg Devilled,2,315,255,22.1,12.2,237,high,0.005
+SL052,Dried Sprats Sambol,2,130,273,1.1,31.5,121,high,0.0
+SL053,Dried Sprats Curry,3,319,506,20.9,35.3,324,high,0.0
+SL054,Dried Sprats Devilled,3,353,315,20.0,33.8,206,high,0.003
+SL055,Dried Fish Sambol,2,76,303,2.4,33.3,131,high,0.0
+SL056,Dried Fish Curry,3,326,502,18.8,36.9,326,high,0.0
+SL057,Dried Fish Tempered (Thel Dala),3,115,273,3.5,34.3,138,high,0.0
+SL058,Brinjal Curry,3,145,387,2.7,5.4,423,high,0.0
+SL059,Brinjal Black Curry (Kalu Pol),4,128,308,2.6,4.2,321,high,0.0
+SL060,Brinjal Moju,3,107,192,1.8,2.7,258,high,0.0
+SL061,Brinjal Tempered (Thel Dala),3,98,159,3.4,2.8,236,high,0.0
+SL062,Okra Curry,2,140,331,2.8,5.7,352,high,0.0
+SL063,Okra Tempered (Thel Dala),2,138,133,4.0,3.4,189,high,0.0
+SL064,Okra White Curry (Kiri Hodi),4,142,256,3.6,4.9,314,high,0.0
+SL065,Pumpkin Curry,2,173,322,3.4,4.5,350,high,0.0
+SL066,Pumpkin White Curry (Kiri Hodi),2,203,280,4.1,4.4,351,high,0.0
+SL067,Pumpkin Tempered (Thel Dala),4,116,121,2.9,2.1,177,high,0.0
+SL068,Young Jackfruit Curry,4,139,319,2.2,5.2,317,high,0.0
+SL069,Young Jackfruit Black Curry (Kalu Pol),3,133,448,4.1,7.1,427,high,0.0
+SL070,Jackfruit Seed Curry,3,210,627,4.5,13.8,423,high,0.0
+SL071,Jackfruit Seed Tempered (Thel Dala),4,136,299,3.9,8.4,177,high,0.0
+SL072,Breadfruit Curry,4,120,378,4.9,4.1,316,high,0.0
+SL073,Breadfruit White Curry (Kiri Hodi),3,197,448,3.3,5.3,421,high,0.0
+SL074,Ash Plantain Curry,4,145,354,2.3,3.9,280,high,0.0
+SL075,Ash Plantain White Curry (Kiri Hodi),3,175,414,3.0,4.9,368,high,0.0
+SL076,Ash Plantain Mallung,3,91,341,3.0,3.1,177,high,0.0
+SL077,Manioc Curry,2,217,489,3.8,5.0,350,high,0.0
+SL078,Manioc Tempered (Thel Dala),3,156,362,3.3,3.4,236,high,0.0
+SL079,Beetroot Curry,3,160,414,2.4,6.3,423,high,0.0
+SL080,Beetroot Tempered (Thel Dala),3,146,186,2.6,3.7,236,high,0.0
+SL081,Carrot Curry,4,171,309,3.6,3.9,317,high,0.0
+SL082,Carrot Tempered (Thel Dala),3,83,184,3.5,2.7,236,high,0.0
+SL083,Green Beans Curry,3,206,396,4.6,6.6,423,high,0.0
+SL084,Green Beans Tempered (Thel Dala),3,143,169,2.5,4.0,236,high,0.0
+SL085,Potato Curry,3,136,465,4.1,6.9,422,high,0.0
+SL086,Potato Tempered (Thel Dala),4,84,177,3.6,3.2,176,high,0.0
+SL087,Potato White Curry (Kiri Hodi),3,149,408,4.6,6.7,419,high,0.0
+SL088,Drumstick Curry,3,183,405,4.7,7.0,423,high,0.0
+SL089,Drumstick White Curry (Kiri Hodi),4,190,261,2.9,5.1,314,high,0.0
+SL090,Snake Gourd Curry,4,218,282,4.0,3.6,316,high,0.0
+SL091,Snake Gourd Tempered (Thel Dala),4,129,111,2.7,1.6,177,high,0.0
+SL092,Bitter Gourd Curry,2,197,310,2.1,4.5,350,high,0.0
+SL093,Bitter Gourd Tempered (Thel Dala),4,122,110,3.8,2.1,177,high,0.0
+SL094,Bitter Gourd Devilled,2,376,172,19.7,4.1,288,high,0.007
+SL095,Mushroom Curry,2,169,317,3.4,7.1,350,high,0.0
+SL096,Mushroom White Curry (Kiri Hodi),4,208,244,4.8,6.2,313,high,0.0
+SL097,Mushroom Devilled,3,277,191,29.4,7.1,303,high,0.004
+SL098,Cashew Nut Curry,3,175,627,4.2,12.9,324,high,0.0
+SL099,Cashew Nut White Curry (Kiri Hodi),2,189,524,4.9,12.1,276,high,0.0
+SL100,Chickpea Curry,2,217,388,4.8,8.6,285,high,0.0
+SL101,Red Lentil Curry,2,197,504,2.6,17.7,285,high,0.0
+SL102,Red Lentil Wade,3,259,360,9.2,16.9,154,medium,0.246
+SL103,Soya Meat Curry,3,129,694,2.2,55.9,372,high,0.0
+SL104,Soya Meat Devilled,2,373,492,18.5,54.7,262,high,0.003
+SL105,Soya Meat Kottu,2,587,926,22.4,70.4,513,high,0.0
+SL106,Tofu Curry,4,152,370,3.8,15.7,280,high,0.0
+SL107,Tofu Devilled,3,367,306,23.0,19.6,255,high,0.003
+SL108,Tofu Kottu,2,587,725,22.1,35.4,513,high,0.0
+SL109,Green Mango Curry,4,155,330,4.6,3.8,316,high,0.0
+SL110,Green Mango Achcharu (Pickle),2,95,258,1.2,2.2,295,high,0.0
+SL111,Pineapple Curry,2,203,352,4.9,3.9,352,high,0.0
+SL112,Pineapple Moju,4,155,173,1.7,1.5,194,high,0.0
+SL113,Elumas Curry,2,151,439,3.4,8.3,350,high,0.0
+SL114,Elumas Tempered (Thel Dala),4,134,225,2.5,5.4,176,high,0.0
+SL115,Winged Bean Curry,4,122,318,4.0,10.8,318,high,0.0
+SL116,Winged Bean Tempered (Thel Dala),4,104,146,2.4,8.8,177,high,0.0
+SL117,Gotukola Mallung,4,79,186,3.4,2.8,132,high,0.0
+SL118,Gotukola Sambol,2,107,97,1.2,1.8,99,high,0.0
+SL119,Kankun Mallung,2,69,213,3.9,4.6,185,high,0.0
+SL120,Kankun Tempered (Thel Dala),4,112,108,2.6,3.1,139,high,0.0
+SL121,Mukunuwenna Mallung,4,96,198,3.6,4.9,133,high,0.0
+SL122,Spinach Mallung,3,108,241,3.3,4.7,175,high,0.0
+SL123,Spinach Curry,3,162,372,3.9,6.8,372,high,0.0
+SL124,Cabbage Mallung,4,78,182,2.6,2.3,132,high,0.0
+SL125,Cabbage Curry,4,145,281,3.4,3.9,279,high,0.0
+SL126,Cabbage Tempered (Thel Dala),3,137,146,4.0,2.5,185,high,0.0
+SL127,Sarana Leaves Mallung,2,63,220,2.2,4.7,185,high,0.0
+SL128,Pol Sambol (Coconut Sambol),6,95,77,2.3,1.0,34,high,0.0
+SL129,Katta Sambol,6,124,22,2.7,0.9,44,high,0.0
+SL130,Seeni Sambol (Caramelised Onion),4,99,178,1.4,3.4,179,high,0.0
+SL131,Lunu Miris,5,138,19,1.2,0.9,36,high,0.0
+SL132,Ash Plantain Sambol,3,82,180,1.4,2.0,142,high,0.0
+SL133,Carrot Sambol,4,124,65,1.5,1.0,86,high,0.0
+SL134,Karawala Sambol,3,134,109,1.3,21.4,58,high,0.004
+SL135,Green Chili Sambol,3,74,67,2.0,0.9,54,high,0.0
+SL136,Onion Sambol,6,81,45,1.6,0.8,61,high,0.0
+SL137,Tomato Sambol,5,72,45,1.4,0.9,81,high,0.0
+SL138,Green Mango Sambol,3,80,141,1.5,1.9,176,high,0.0
+SL139,Pineapple Sambol,5,93,60,1.0,0.7,75,high,0.006
+SL140,Kiribath (Milk Rice),3,398,643,5.3,9.5,383,high,0.0
+SL141,Yellow Rice,6,381,537,10.1,8.3,251,high,0.0
+SL142,Ghee Rice,3,261,465,10.4,7.2,349,high,0.0
+SL143,Chicken Lamprais,3,418,856,8.8,46.3,415,medium,0.214
+SL144,Vegetable Lamprais,6,386,509,8.1,9.8,177,medium,0.279
+SL145,String Hopper Biryani,3,386,311,10.1,7.4,214,low,0.388
+SL146,Red Rice and Curry Plate,5,302,463,9.2,11.7,182,medium,0.207
+SL147,Plain Hoppers,3,126,482,6.9,7.5,250,high,0.0
+SL148,Egg Hoppers,3,214,312,3.6,10.1,200,low,0.771
+SL149,Milk Hoppers,2,137,379,6.8,5.1,210,low,0.636
+SL150,String Hoppers,3,165,365,5.1,5.8,259,high,0.0
+SL151,Pittu (Rice Flour & Coconut),3,155,445,4.5,6.6,123,high,0.0
+SL152,Kurakkan Pittu,1,180,715,7.0,13.1,208,high,0.0
+SL153,Godamba Roti,1,177,707,5.8,12.7,155,high,0.0
+SL154,Pol Roti (Coconut Roti),3,156,454,3.5,6.9,146,high,0.0
+SL155,Roti with Katta Sambol,3,151,315,6.9,7.9,130,high,0.0
+SL156,Fish Cutlets,8,257,265,5.4,21.2,175,medium,0.125
+SL157,Fish Rolls,6,206,329,9.6,21.4,195,medium,0.135
+SL158,Vegetable Rolls,6,273,283,7.6,9.6,187,medium,0.157
+SL159,Egg Rolls,4,227,472,7.9,19.6,278,medium,0.142
+SL160,Chicken Patties,4,156,499,8.2,22.5,189,high,0.001
+SL161,Fish Patties,4,233,468,6.5,22.4,172,high,0.001
+SL162,Vegetable Patties,7,204,235,7.3,4.5,98,high,0.002
+SL163,Ulundu Wade (Lentil Fritters),4,217,325,5.5,18.4,110,medium,0.204
+SL164,Parippu Wade,5,262,339,7.1,18.7,107,medium,0.157
+SL165,Isso Wade (Prawn Fritters),8,215,194,6.5,16.7,92,medium,0.172
+SL166,Maalu Paan (Fish Bun),7,157,305,7.5,16.4,158,high,0.001
+SL167,Kavum (Oil Cake),5,312,500,4.9,4.0,152,medium,0.106
+SL168,Kokis,8,263,204,2.3,3.3,61,medium,0.163
+SL169,Athirasa,5,199,445,2.4,3.5,128,medium,0.119
+SL170,Aluwa,7,270,397,3.6,4.2,120,high,0.0
+SL171,Aasmi,6,271,391,4.1,3.7,120,medium,0.18
+SL172,Undu Walalu,6,256,332,4.0,16.7,91,medium,0.211
+SL173,Bibikkan (Coconut Cake),7,327,546,4.3,11.4,177,high,0.0
+SL174,Watalappan,5,325,512,5.1,7.3,212,high,0.033
+SL175,Rice Payasam,6,202,381,4.7,7.7,255,high,0.056
+SL176,Semiya Payasam,5,203,319,4.8,9.3,246,high,0.08
+SL177,Curd and Treacle,6,264,198,6.0,6.7,188,medium,0.141
+SL178,Love Cake,5,281,1237,5.5,29.7,313,high,0.0
+SL179,Wattakka Bibikkan,7,264,477,2.9,9.9,189,high,0.0
+SL180,Rulan Cake,8,252,695,4.2,13.9,197,high,0.0
+SL181,Kola Kanda (Herbal Rice Porridge),1,153,281,3.2,5.0,576,high,0.047
+SL182,Rice Kanda,2,155,184,4.0,3.4,412,high,0.0
+SL183,Kurakkan Roti,1,98,257,4.2,5.1,76,high,0.0
+SL184,Red Rice Congee,2,97,184,3.0,3.9,412,high,0.0
+SL185,King Coconut Water,1,88,88,0.4,1.8,350,high,0.0
+SL186,Faluda,1,131,538,0.4,14.5,281,low,0.524
+SL187,Belimal Tea,2,128,15,0.0,0.0,246,low,1.0
+SL188,Ranawara Herbal Tea,2,125,15,0.9,0.0,246,low,1.0
+SL189,Thambili Juice,2,41,66,0.7,1.3,265,low,1.0
+SL190,Traditional Dried Sprats Curry,2,236,420,19.0,29.4,269,high,0.0
+SL191,Negombo-style Carrot Curry,4,176,309,3.0,3.9,318,high,0.0
+SL192,Low-Country Sarana Leaves Mallung,3,79,249,2.3,4.8,178,high,0.0
+SL193,Traditional Young Jackfruit Curry,2,150,352,4.8,5.8,350,high,0.0
+SL194,Negombo-style Beef Curry,2,273,539,25.4,28.3,350,high,0.0
+SL195,Jaffna-style Chicken Curry,4,372,424,20.4,26.6,318,high,0.0
+SL196,Classic Fish Curry,2,280,427,27.8,33.3,350,high,0.0
+SL197,Coastal Pumpkin Curry,3,133,389,4.4,5.4,424,high,0.0
+SL198,Estate-style Dried Sprats Curry,4,260,380,19.8,26.4,243,high,0.0
+SL199,Low-Country Egg Curry,2,226,397,29.6,12.8,302,high,0.0
+SL200,Homestyle Mukunuwenna Mallung,3,91,264,3.1,6.5,178,high,0.0
+SL201,Classic Manioc Curry,3,138,589,3.5,6.0,422,high,0.0
+SL202,Grandma's Carrot Curry,3,220,411,3.4,5.2,423,high,0.0
+SL203,Grandma's Beetroot Curry,2,167,343,3.0,5.3,350,high,0.0
+SL204,Traditional Pumpkin Curry,2,181,322,4.0,4.5,350,high,0.0
+SL205,Estate-style Crab Curry,4,257,360,22.9,23.2,317,high,0.0
+SL206,Homestyle Drumstick Curry,2,157,336,2.0,5.9,352,high,0.0
+SL207,Southern-style Okra Curry,3,132,399,2.3,6.7,423,high,0.0
+SL208,Southern-style Tofu Curry,2,149,433,3.4,20.3,325,high,0.0
+SL209,Coastal Potato Curry,4,136,349,2.4,5.1,316,high,0.0
+SL210,Village-style Okra Curry,3,164,399,3.6,6.7,422,high,0.0
+SL211,Estate-style Mutton Curry,4,355,465,25.4,25.4,317,high,0.0
+SL212,Kandyan-style Brinjal Curry,2,164,321,4.1,4.6,352,high,0.0
+SL213,Traditional Fish Curry,4,266,387,27.4,29.9,318,high,0.0
+SL214,Homestyle Jackfruit Seed Curry,3,201,628,3.1,13.8,424,high,0.0
+SL215,Kandyan-style Tofu Curry,2,206,433,2.1,20.3,325,high,0.0
+SL216,Jaffna-style Okra Curry,3,177,400,3.3,6.8,424,high,0.0
+SL217,Homestyle Snake Gourd Curry,2,218,312,2.9,4.0,350,high,0.0
+SL218,Jaffna-style Green Mango Curry,4,205,330,2.4,3.8,317,high,0.0
+SL219,Kandyan-style Okra Curry,4,174,299,2.8,5.0,316,high,0.0
+SL220,Kandyan-style Pork Curry,4,372,500,21.9,23.2,317,high,0.0
+SL221,Kandyan-style Potato Curry,4,154,349,4.9,5.2,318,high,0.0
+SL222,Kandyan-style Carrot Curry,2,208,340,4.3,4.4,350,high,0.0
+SL223,Estate-style Gotukola Mallung,3,110,248,2.9,3.8,175,high,0.0
+SL224,Coastal Tofu Curry,4,119,370,4.0,15.7,280,high,0.0
+SL225,Homestyle Spinach Mallung,3,71,241,2.2,4.7,175,high,0.0
+SL226,Low-Country Green Mango Curry,3,125,440,2.2,5.1,424,high,0.0
+SL227,Grandma's Dried Fish Curry,3,323,501,26.1,36.8,324,high,0.0
+SL228,Traditional Pork Curry,4,319,500,23.3,23.2,317,high,0.0
+SL229,Jaffna-style Pumpkin Curry,4,145,292,2.4,4.0,317,high,0.0
+SL230,Low-Country Pumpkin Curry,2,206,322,2.6,4.6,352,high,0.0
+SL231,Jaffna-style Beef Curry,2,259,539,25.7,28.3,350,high,0.0
+SL232,Coastal Dried Fish Curry,2,307,415,20.1,30.7,269,high,0.0
+SL233,Coastal Brinjal Curry,4,211,290,4.8,4.0,316,high,0.0
+SL234,Traditional Tofu Curry,2,169,434,3.8,20.3,327,high,0.0
+SL235,Negombo-style Soya Meat Curry,2,180,635,4.5,55.3,327,high,0.0
+SL236,Classic Snake Gourd Curry,4,160,282,3.8,3.6,316,high,0.0
+SL237,Negombo-style Fish Curry,4,299,386,22.2,29.9,316,high,0.0
+SL238,Southern-style Chickpea Curry,3,147,459,3.3,9.8,338,high,0.0
+SL239,Village-style Sarana Leaves Mallung,4,85,186,3.1,3.6,132,high,0.0
+SL240,Coastal Elumas Curry,2,166,440,2.1,8.3,352,high,0.0
+SL241,Traditional Prawns Curry,4,271,358,23.0,25.4,316,high,0.0
+SL242,Homestyle Green Mango Curry,3,198,439,4.9,5.1,422,high,0.0
+SL243,Grandma's Mushroom Curry,3,160,383,3.1,8.6,424,high,0.0
+SL244,Homestyle Soya Meat Curry,3,209,695,4.3,55.9,374,high,0.0
+SL245,Classic Okra Curry,3,193,399,3.1,6.7,422,high,0.0
+SL246,Homestyle Cashew Nut Curry,4,141,470,2.1,9.7,243,high,0.0
+SL247,Village-style Snake Gourd Curry,3,125,377,4.5,4.8,424,high,0.0
+SL248,Low-Country Gotukola Mallung,4,95,187,3.5,2.9,133,high,0.0
+SL249,Jaffna-style Winged Bean Curry,3,128,423,3.4,14.4,422,high,0.0
+SL250,Low-Country Cabbage Mallung,2,65,215,3.6,3.0,185,high,0.0
+SL251,Classic Pumpkin Curry,4,154,292,2.1,4.0,317,high,0.0
+SL252,Low-Country Breadfruit Curry,2,121,418,4.4,4.6,350,high,0.0
+SL253,Coastal Young Jackfruit Curry,2,179,352,3.9,5.8,352,high,0.0
+SL254,Village-style Green Mango Curry,3,210,439,4.5,5.1,422,high,0.0
+SL255,Classic Spinach Mallung,2,79,213,2.9,4.6,185,high,0.0
+SL256,Traditional Soya Meat Curry,4,155,521,3.7,41.9,280,high,0.0
+SL257,Village-style Crab Curry,3,345,480,22.3,30.9,423,high,0.0
+SL258,Coastal Manioc Curry,3,145,589,2.7,6.0,422,high,0.0
+SL259,Kandyan-style Pumpkin Curry,3,137,388,2.7,5.4,422,high,0.0
+SL260,Grandma's Soya Meat Curry,4,136,521,3.0,41.9,279,high,0.0
+SL261,Village-style Carrot Curry,3,170,411,2.5,5.2,423,high,0.0
+SL262,Jaffna-style Egg Curry,2,252,397,19.6,12.8,302,high,0.0
+SL263,Traditional Mushroom Curry,2,203,317,4.6,7.1,350,high,0.0
+SL264,Village-style Beef Curry,2,242,539,19.9,28.3,350,high,0.0
+SL265,Traditional Cashew Nut Curry,4,175,470,2.5,9.7,243,high,0.0
+SL266,Kandyan-style Jackfruit Seed Curry,3,176,627,4.8,13.8,422,high,0.0
+SL267,Traditional Kankun Mallung,3,109,242,2.3,4.7,177,high,0.0
+SL268,Grandma's Prawns Curry,3,254,477,26.3,33.9,423,high,0.0
+SL269,Low-Country Ash Plantain Curry,4,164,354,3.1,3.9,280,high,0.0
+SL270,Coastal Snake Gourd Curry,2,118,312,4.5,4.0,350,high,0.0
+SL271,Southern-style Mushroom Curry,2,118,317,4.8,7.2,352,high,0.0
+SL272,Coastal Chicken Curry,4,362,424,19.9,26.6,318,high,0.0
+SL273,Jaffna-style Sarana Leaves Mallung,3,72,249,2.1,4.8,177,high,0.0
+SL274,Homestyle Beef Curry,2,320,540,23.8,28.3,352,high,0.0
+SL275,Estate-style Winged Bean Curry,2,164,350,4.0,12.0,350,high,0.0
+SL276,Negombo-style Beetroot Curry,2,158,343,2.8,5.3,350,high,0.0
+SL277,Traditional Winged Bean Curry,4,135,318,2.2,10.8,318,high,0.0
+SL278,Jaffna-style Carrot Curry,4,119,309,4.7,3.9,317,high,0.0
+SL279,Kandyan-style Green Beans Curry,4,129,297,5.0,4.9,317,high,0.0
+SL280,Village-style Soya Meat Curry,4,126,522,3.8,41.9,281,high,0.0
+SL281,Classic Mutton Curry,3,303,620,29.0,33.9,423,high,0.0
+SL282,Jaffna-style Pork Curry,3,314,667,27.1,30.9,424,high,0.0
+SL283,Low-Country Bitter Gourd Curry,4,152,282,3.5,4.0,317,high,0.0
+SL284,Estate-style Cabbage Mallung,3,104,244,2.7,3.1,177,high,0.0
+SL285,Grandma's Pineapple Curry,3,203,425,4.6,4.6,423,high,0.0
+SL286,Estate-style Ash Plantain Curry,4,156,354,3.9,3.9,281,high,0.0
+SL287,Estate-style Green Mango Curry,2,197,365,2.2,4.3,352,high,0.0
+SL288,Traditional Snake Gourd Curry,3,202,376,2.7,4.8,422,high,0.0
+SL289,Southern-style Prawns Curry,3,225,478,22.5,33.9,424,high,0.0
+SL290,Classic Tofu Curry,2,192,433,4.1,20.3,325,high,0.0
+SL291,Classic Mukunuwenna Mallung,3,70,264,3.3,6.5,178,high,0.0
+SL292,Negombo-style Spinach Mallung,3,100,242,2.4,4.7,178,high,0.0
+SL293,Grandma's Mutton Curry,4,260,465,23.6,25.4,317,high,0.0
+SL294,Kandyan-style Fish Curry,4,330,386,23.8,29.9,317,high,0.0
+SL295,Homestyle Pineapple Curry,3,167,424,2.7,4.6,422,high,0.0
+SL296,Coastal Soya Meat Curry,4,165,522,2.9,41.9,281,high,0.0
+SL297,Coastal Mutton Curry,3,334,620,26.2,33.9,424,high,0.0
+SL298,Estate-style Young Jackfruit Curry,3,121,425,2.4,6.9,423,high,0.0
+SL299,Homestyle Cuttlefish Curry,3,256,468,28.5,27.9,423,high,0.0
+SL300,Traditional Egg Curry,4,359,351,25.0,10.8,266,high,0.0

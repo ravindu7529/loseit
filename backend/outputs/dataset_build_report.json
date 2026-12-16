@@ -1,0 +1,140 @@
+{
+  "recipes": 300,
+  "ingredient_lines": 3420,
+  "unmatched_lines": 0,
+  "assumed_lines": 82,
+  "assumed_line_texts": {
+    "Oil, for deep frying": 16,
+    "Freshly ground black pepper": 14,
+    "Salt and pepper, to taste": 10,
+    "Cashews and raisins, for garnish": 4,
+    "A squeeze of lime (optional)": 3,
+    "A few strands of saffron soaked in 2 tbsp warm milk (or a pinch of turmeric for colour)": 2,
+    "A handful of mint and coriander leaves, chopped": 2,
+    "A few tablespoons seeni sambol": 2,
+    "A few tablespoons brinjal moju": 2,
+    "Oil, for shallow frying": 1,
+    "Pinch of sugar, if needed": 1,
+    "A rich, thick coconut curry base (onion, garlic, roasted curry powder, coconut milk)": 1,
+    "A thick mixed-vegetable coconut curry (potato, carrot, beans, brinjal)": 1,
+    "Lentil cutlets or spiced fried cashews (as the protein element)": 1,
+    "A spiced chicken or vegetable gravy (cardamom, cinnamon, cloves, ginger-garlic, tomato, yogurt)": 1,
+    "Fried onions, for garnish": 1,
+    "Coriander leaves, chopped": 1,
+    "Small portions of 4-5 accompanying curries (a dhal curry, a vegetable curry, a mallung, a sambol, and a protein curry)": 1,
+    "Hopper batter (as for Plain Hoppers, scaled to 3 servings)": 1,
+    "Hopper batter (as for Plain Hoppers, smaller batch)": 1,
+    "Pinch of sugar": 1,
+    "Pinch of turmeric (for colour)": 1,
+    "Pinch of turmeric or saffron (for colour)": 1,
+    "Sugar syrup, for coating (optional)": 1,
+    "Sugar syrup, for coating": 1,
+    "Pinch of nutmeg": 1,
+    "Cashews, for garnish": 1,
+    "Kithul treacle, to serve": 1,
+    "Zest of 1 lime": 1,
+    "A large handful of gotukola (or other herbal greens)": 1,
+    "A few strands of cooked vermicelli or jelly cubes": 1,
+    "A scoop of vanilla or faluda ice cream": 1,
+    "Chopped nuts, for garnish": 1,
+    "Honey or sugar, to taste (optional)": 1,
+    "Honey, to taste (optional)": 1,
+    "Flesh and water of 1-2 king coconuts": 1
+  },
+  "nutrient_rows": 126,
+  "nutrient_rows_verified": 0,
+  "nutrient_rows_with_fcdb_code": 0,
+  "confidence_counts": {
+    "high": 272,
+    "medium": 21,
+    "low": 7
+  },
+  "allergen_counts": {
+    "coconut": 229,
+    "gluten": 47,
+    "soy": 42,
+    "egg": 34,
+    "dairy": 17,
+    "tree_nut": 18,
+    "fish": 34,
+    "shellfish": 16,
+    "mollusc": 4,
+    "mustard": 42
+  },
+  "diet_label_corrections": [
+    {
+      "recipe_id": "SL105",
+      "name": "Soya Meat Kottu",
+      "curated": "Vegan",
+      "derived": "Vegetarian"
+    },
+    {
+      "recipe_id": "SL108",
+      "name": "Tofu Kottu",
+      "curated": "Vegan",
+      "derived": "Vegetarian"
+    },
+    {
+      "recipe_id": "SL128",
+      "name": "Pol Sambol (Coconut Sambol)",
+      "curated": "Vegan",
+      "derived": "Pescatarian"
+    },
+    {
+      "recipe_id": "SL129",
+      "name": "Katta Sambol",
+      "curated": "Vegan",
+      "derived": "Pescatarian"
+    },
+    {
+      "recipe_id": "SL130",
+      "name": "Seeni Sambol (Caramelised Onion)",
+      "curated": "Vegan",
+      "derived": "Pescatarian"
+    },
+    {
+      "recipe_id": "SL131",
+      "name": "Lunu Miris",
+      "curated": "Vegan",
+      "derived": "Pescatarian"
+    },
+    {
+      "recipe_id": "SL144",
+      "name": "Vegetable Lamprais",
+      "curated": "Vegetarian",
+      "derived": "Pescatarian"
+    },
+    {
+      "recipe_id": "SL155",
+      "name": "Roti with Katta Sambol",
+      "curated": "Vegan",
+      "derived": "Pescatarian"
+    },
+    {
+      "recipe_id": "SL186",
+      "name": "Faluda",
+      "curated": "Vegan",
+      "derived": "Vegetarian"
+    },
+    {
+      "recipe_id": "SL187",
+      "name": "Belimal Tea",
+      "curated": "Vegan",
+      "derived": "Vegetarian"
+    },
+    {
+      "recipe_id": "SL188",
+      "name": "Ranawara Herbal Tea",
+      "curated": "Vegan",
+      "derived": "Vegetarian"
+    }
+  ],
+  "kcal_per_serving": {
+    "min": 15,
+    "median": 371.0,
+    "max": 1369
+  },
+  "review_status_counts": {
+    "pending": 300
+  }
+}

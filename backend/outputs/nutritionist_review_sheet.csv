@@ -1,0 +1,3421 @@
+recipe_id,name,meal_type,dietary_tag,servings,serving_g,kcal,protein_g,carbs_g,fat_g,fibre_g,allergens,data_flags,nutrition_confidence,ingredients,decision,corrected_servings,reviewer,reviewed_on,notes
+SL001,Chicken Curry,Lunch,Non-Vegetarian,4,316,423,26.5,12.4,30.5,3.2,coconut,,high,"- 450g Chicken, cut into medium pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL002,Chicken Black Curry (Kalu Pol),Lunch,Non-Vegetarian,2,359,503,29.9,16.9,36.5,4.8,coconut,,high,"- 250g Chicken, cut into medium pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 small cinnamon stick
+- 2 tsp roasted (dark) curry powder
+- 2-3 tbsp roasted grated coconut (dark roasted, or roasted desiccated coconut)
+- 1 tsp tamarind pulp, dissolved in 2 tbsp water
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL003,Chicken White Curry (Kiri Hodi),Dinner,Non-Vegetarian,2,351,427,29.4,14.1,28.9,2.4,coconut,,high,"- 250g Chicken, cut into medium pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 stalk lemongrass, bruised
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tsp coconut oil (kept light for this mild curry)
+- Salt, to taste",,,,,
+SL004,Chicken Devilled,Lunch,Non-Vegetarian,4,228,280,25.5,13.1,14.0,2.1,gluten; soy,,high,"- 450g Chicken, cut into medium pieces
+- 1 medium capsicum (bell pepper), sliced
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 tsp dried chili flakes
+- 2 sprigs curry leaves
+- 2 tbsp tomato sauce/ketchup
+- 1 tbsp soy sauce
+- 1 tsp sugar
+- 1 tsp white vinegar
+- 1/2 tsp turmeric powder
+- 2 tbsp oil, for frying
+- Salt, to taste
+- Freshly ground black pepper",,,,,
+SL005,Chicken Kottu,Dinner,Non-Vegetarian,3,557,872,52.9,82.6,37.4,9.2,egg; gluten; soy,servings_check,high,"- 5 godamba roti (see Godamba Roti recipe), chopped into thin strips
+- 450g Chicken, cut into medium pieces
+- 1 small carrot, julienned
+- 1 leek, thinly sliced
+- 1/4 cabbage, shredded (optional)
+- 2 medium onions, sliced
+- 3 eggs, beaten
+- 5 cloves garlic, minced
+- 2 sprigs curry leaves
+- 2 1/2 tsp roasted curry powder
+- 2 tbsp soy sauce
+- 1-2 tbsp chili paste or chili flakes, to taste
+- 2 tbsp oil, for the griddle
+- Salt, to taste",,,,,
+SL006,Chicken Fried Rice,Dinner,Non-Vegetarian,4,397,559,35.8,60.3,18.0,2.4,egg; gluten; soy,,high,"- 4 cups cooked rice, cooled (day-old rice works best)
+- 450g Chicken, cut into medium pieces
+- 1 small carrot, finely diced
+- 1/2 cup green peas or beans, chopped
+- 3 eggs, beaten
+- 2 spring onions, chopped
+- 5 cloves garlic, minced
+- 2 tbsp soy sauce
+- 1/2 tsp white pepper
+- 2 tbsp oil
+- Salt, to taste",,,,,
+SL007,Chicken Biryani,Lunch,Non-Vegetarian,2,626,1323,48.3,193.4,38.7,11.3,dairy; tree_nut,servings_check,high,"- 2 cups basmati rice, washed and soaked 20 minutes
+- 250g Chicken, cut into medium pieces
+- 1/2 cup plain yogurt
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2-3 tbsp biryani curry powder (or a mix of roasted curry powder, chili powder and garam masala)
+- 1 cinnamon stick, 4 cardamom pods, 4 cloves, 1 bay leaf
+- 2 tomatoes, chopped
+- 3 tbsp cashews
+- 2 tbsp raisins
+- A few strands of saffron soaked in 2 tbsp warm milk (or a pinch of turmeric for colour)
+- A handful of mint and coriander leaves, chopped
+- 3 tbsp ghee
+- Salt, to taste",,,,,
+SL008,Chicken Roast,Lunch,Non-Vegetarian,3,188,336,33.0,8.8,18.4,0.6,gluten; soy,,high,"- 450g Chicken, cut into medium pieces
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 1/2 tsp freshly cracked black pepper
+- 2 tbsp soy sauce
+- 1 tbsp dark treacle or soy sauce (for colour)
+- 2 sprigs curry leaves
+- 2 tbsp oil, for searing
+- Salt, to taste",,,,,
+SL009,Chicken Soup (Kool),Dinner,Non-Vegetarian,3,385,583,35.2,21.9,40.5,2.7,coconut,,high,"- 450g Chicken, cut into medium pieces
+- 2 tbsp tamarind pulp, dissolved in 1/2 cup warm water
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 drumstick, cut into 2-inch pieces (optional, traditional addition)
+- 2 tbsp rice flour or palmyra flour, mixed with a little water (for thickening)
+- 2 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL010,Fish Curry,Lunch,Pescatarian,2,352,427,33.3,14.0,27.5,3.7,fish; coconut,,high,"- 250g Fish (Tuna), cut into medium pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL011,Fish Ambul Thiyal,Dinner,Pescatarian,3,177,270,36.9,4.8,11.0,2.1,fish; coconut,,high,"- 450g Fish (Tuna), cut into medium pieces
+- 6-8 pieces dried goraka (Garcinia cambogia), soaked in 1/4 cup warm water
+- 5 cloves garlic, minced
+- 1 tsp freshly cracked black pepper
+- 3 tsp roasted (dark) curry powder
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 2 tbsp coconut oil (optional, traditionally cooked almost dry)
+- Salt, to taste",,,,,
+SL012,Fish Devilled,Lunch,Pescatarian,2,287,285,32.7,19.2,8.7,3.0,fish; gluten; soy,,high,"- 250g Fish (Tuna), cut into medium pieces
+- 1 medium capsicum (bell pepper), sliced
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 tsp dried chili flakes
+- 1 sprig curry leaves
+- 2 tbsp tomato sauce/ketchup
+- 1 tbsp soy sauce
+- 1 tsp sugar
+- 1 tsp white vinegar
+- 1/4 tsp turmeric powder
+- 1 tbsp oil, for frying
+- Salt, to taste
+- Freshly ground black pepper",,,,,
+SL013,Fish Cutlet,Snack,Pescatarian,4,220,357,25.7,34.8,12.5,3.4,fish; egg; gluten,assumed_quantities,medium,"- 300g cooked fish (tuna or similar), flaked
+- 2 medium potatoes, boiled and mashed
+- 1 small onion, finely chopped
+- 2 green chilies, finely chopped
+- 1 sprig curry leaves, chopped
+- 1/2 tsp black pepper
+- 1/2 tsp turmeric powder
+- 1/2 lime, juiced
+- Salt, to taste
+- 1 egg, beaten (for coating)
+- 1 cup breadcrumbs
+- Oil, for deep frying",,,,,
+SL014,Fish Kottu,Dinner,Pescatarian,2,538,718,48.4,80.4,24.0,10.5,fish; egg; gluten; soy,,high,"- 3 godamba roti (see Godamba Roti recipe), chopped into thin strips
+- 250g Fish (Tuna), cut into medium pieces
+- 1 small carrot, julienned
+- 1 leek, thinly sliced
+- 1/4 cabbage, shredded (optional)
+- 1 medium onion, sliced
+- 1 eggs, beaten
+- 3 cloves garlic, minced
+- 1 sprig curry leaves
+- 1 1/2 tsp roasted curry powder
+- 2 tbsp soy sauce
+- 1-2 tbsp chili paste or chili flakes, to taste
+- 1 tbsp oil, for the griddle
+- Salt, to taste",,,,,
+SL015,Fish Fried Rice,Dinner,Pescatarian,4,397,521,39.1,60.3,12.4,2.4,fish; egg; gluten; soy,,high,"- 4 cups cooked rice, cooled (day-old rice works best)
+- 450g Fish (Tuna), cut into medium pieces
+- 1 small carrot, finely diced
+- 1/2 cup green peas or beans, chopped
+- 3 eggs, beaten
+- 2 spring onions, chopped
+- 5 cloves garlic, minced
+- 2 tbsp soy sauce
+- 1/2 tsp white pepper
+- 2 tbsp oil
+- Salt, to taste",,,,,
+SL016,Fish White Curry (Kiri Hodi),Lunch,Pescatarian,2,351,379,29.4,14.1,23.9,2.4,fish; coconut,,high,"- 250g Fish (Seer/Thora), cut into medium pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 stalk lemongrass, bruised
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tsp coconut oil (kept light for this mild curry)
+- Salt, to taste",,,,,
+SL017,Fish Fried,Dinner,Pescatarian,4,132,170,25.6,2.3,6.4,0.9,fish,assumed_quantities,medium,"- 4 fish steaks (seer/thora)
+- 1 tsp turmeric powder
+- 1 1/2 tsp chili powder
+- 1 tsp roasted curry powder
+- 2 cloves garlic, minced
+- 1 sprig curry leaves, chopped
+- 1/2 lime, juiced
+- Salt, to taste
+- Oil, for shallow frying",,,,,
+SL018,Prawns Curry,Lunch,Pescatarian,2,352,396,28.3,14.0,26.9,3.7,shellfish; coconut,,high,"- 250g Prawns, cut into cleaned and deveined
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL019,Prawns Devilled,Dinner,Pescatarian,2,287,254,27.7,19.2,8.1,3.0,shellfish; gluten; soy,,high,"- 250g Prawns, cut into cleaned and deveined
+- 1 medium capsicum (bell pepper), sliced
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 tsp dried chili flakes
+- 1 sprig curry leaves
+- 2 tbsp tomato sauce/ketchup
+- 1 tbsp soy sauce
+- 1 tsp sugar
+- 1 tsp white vinegar
+- 1/4 tsp turmeric powder
+- 1 tbsp oil, for frying
+- Salt, to taste
+- Freshly ground black pepper",,,,,
+SL020,Prawns Ambul Thiyal,Lunch,Pescatarian,3,177,233,30.9,4.8,10.3,2.1,shellfish; coconut,,high,"- 450g Prawns, cut into cleaned and deveined
+- 6-8 pieces dried goraka (Garcinia cambogia), soaked in 1/4 cup warm water
+- 5 cloves garlic, minced
+- 1 tsp freshly cracked black pepper
+- 3 tsp roasted (dark) curry powder
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 2 tbsp coconut oil (optional, traditionally cooked almost dry)
+- Salt, to taste",,,,,
+SL021,Prawns Wade,Snack,Pescatarian,3,191,379,25.0,46.5,11.3,13.3,shellfish,assumed_quantities,medium,"- 200g urad dal or red lentils, soaked 2-3 hours and drained
+- 112g small prawns, cleaned
+- 2 medium onions, sliced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- Salt, to taste
+- Oil, for deep frying",,,,,
+SL022,Prawns Kottu,Lunch,Pescatarian,4,418,588,38.6,62.0,21.9,6.9,shellfish; egg; gluten; soy,,high,"- 5 godamba roti (see Godamba Roti recipe), chopped into thin strips
+- 450g Prawns, cut into cleaned and deveined
+- 1 small carrot, julienned
+- 1 leek, thinly sliced
+- 1/4 cabbage, shredded (optional)
+- 2 medium onions, sliced
+- 3 eggs, beaten
+- 5 cloves garlic, minced
+- 2 sprigs curry leaves
+- 2 1/2 tsp roasted curry powder
+- 2 tbsp soy sauce
+- 1-2 tbsp chili paste or chili flakes, to taste
+- 2 tbsp oil, for the griddle
+- Salt, to taste",,,,,
+SL023,Prawns Fried Rice,Lunch,Pescatarian,4,397,493,34.6,60.3,11.8,2.4,shellfish; egg; gluten; soy,,high,"- 4 cups cooked rice, cooled (day-old rice works best)
+- 450g Prawns, cut into cleaned and deveined
+- 1 small carrot, finely diced
+- 1/2 cup green peas or beans, chopped
+- 3 eggs, beaten
+- 2 spring onions, chopped
+- 5 cloves garlic, minced
+- 2 tbsp soy sauce
+- 1/2 tsp white pepper
+- 2 tbsp oil
+- Salt, to taste",,,,,
+SL024,Prawns Soup (Kool),Lunch,Pescatarian,3,386,497,33.7,22.0,32.3,2.8,shellfish; coconut,,high,"- 450g Prawns, cut into cleaned and deveined
+- 2 tbsp tamarind pulp, dissolved in 1/2 cup warm water
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 drumstick, cut into 2-inch pieces (optional, traditional addition)
+- 2 tbsp rice flour or palmyra flour, mixed with a little water (for thickening)
+- 2 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL025,Cuttlefish Curry,Lunch,Pescatarian,2,350,388,23.3,14.8,27.1,3.7,mollusc; coconut,,high,"- 250g Cuttlefish, cut into cleaned, cut into rings/pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL026,Cuttlefish Devilled,Dinner,Pescatarian,3,304,278,26.5,18.7,10.7,2.8,mollusc; gluten; soy,,high,"- 450g Cuttlefish, cut into cleaned, cut into rings/pieces
+- 1 medium capsicum (bell pepper), sliced
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 tsp dried chili flakes
+- 2 sprigs curry leaves
+- 2 tbsp tomato sauce/ketchup
+- 1 tbsp soy sauce
+- 1 tsp sugar
+- 1 tsp white vinegar
+- 1/2 tsp turmeric powder
+- 2 tbsp oil, for frying
+- Salt, to taste
+- Freshly ground black pepper",,,,,
+SL027,Cuttlefish Black Curry (Kalu Pol),Dinner,Pescatarian,4,320,368,21.1,14.7,26.0,3.7,mollusc; coconut,,high,"- 450g Cuttlefish, cut into cleaned, cut into rings/pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 small cinnamon stick
+- 3 tsp roasted (dark) curry powder
+- 2-3 tbsp roasted grated coconut (dark roasted, or roasted desiccated coconut)
+- 1 tsp tamarind pulp, dissolved in 2 tbsp water
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL028,Crab Curry,Dinner,Pescatarian,4,317,360,23.2,12.4,24.9,3.2,shellfish; coconut,,high,"- 450g Crab, cut into cleaned, cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL029,Crab Devilled,Dinner,Pescatarian,3,303,289,29.4,17.3,11.1,2.7,shellfish; gluten; soy,,high,"- 450g Crab, cut into cleaned, cut into curry pieces
+- 1 medium capsicum (bell pepper), sliced
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1/2 tsp dried chili flakes
+- 2 sprigs curry leaves
+- 2 tbsp tomato sauce/ketchup
+- 1 tbsp soy sauce
+- 1 tsp sugar
+- 1 tsp white vinegar
+- 1/2 tsp turmeric powder
+- 2 tbsp oil, for frying
+- Salt, to taste
+- Freshly ground black pepper",,,,,
+SL030,Crab Soup (Kool),Lunch,Pescatarian,3,384,499,30.7,21.8,33.0,2.7,shellfish; coconut,,high,"- 450g Crab, cut into cleaned, cut into curry pieces
+- 2 tbsp tamarind pulp, dissolved in 1/2 cup warm water
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 drumstick, cut into 2-inch pieces (optional, traditional addition)
+- 2 tbsp rice flour or palmyra flour, mixed with a little water (for thickening)
+- 2 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL031,Beef Curry,Lunch,Non-Vegetarian,4,317,487,25.4,12.4,38.4,3.2,coconut,,high,"- 450g Beef, cut into medium pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL032,Beef Black Curry (Kalu Pol),Dinner,Non-Vegetarian,2,361,576,28.7,17.1,45.2,4.8,coconut,,high,"- 250g Beef, cut into medium pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 small cinnamon stick
+- 2 tsp roasted (dark) curry powder
+- 2-3 tbsp roasted grated coconut (dark roasted, or roasted desiccated coconut)
+- 1 tsp tamarind pulp, dissolved in 2 tbsp water
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL033,Beef Devilled,Dinner,Non-Vegetarian,2,288,401,27.9,19.8,23.8,3.4,gluten; soy,,high,"- 250g Beef, cut into medium pieces
+- 1 medium capsicum (bell pepper), sliced
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2 tsp dried chili flakes
+- 1 sprig curry leaves
+- 2 tbsp tomato sauce/ketchup
+- 1 tbsp soy sauce
+- 1 tsp sugar
+- 1 tsp white vinegar
+- 1/4 tsp turmeric powder
+- 1 tbsp oil, for frying
+- Salt, to taste
+- Freshly ground black pepper",,,,,
+SL034,Beef Kottu,Lunch,Non-Vegetarian,2,538,831,43.4,80.4,39.0,10.5,egg; gluten; soy,servings_check,high,"- 3 godamba roti (see Godamba Roti recipe), chopped into thin strips
+- 250g Beef, cut into medium pieces
+- 1 small carrot, julienned
+- 1 leek, thinly sliced
+- 1/4 cabbage, shredded (optional)
+- 1 medium onion, sliced
+- 1 eggs, beaten
+- 3 cloves garlic, minced
+- 1 sprig curry leaves
+- 1 1/2 tsp roasted curry powder
+- 2 tbsp soy sauce
+- 1-2 tbsp chili paste or chili flakes, to taste
+- 1 tbsp oil, for the griddle
+- Salt, to taste",,,,,
+SL035,Beef Fried Rice,Dinner,Non-Vegetarian,2,442,657,37.5,65.2,26.5,3.9,egg; gluten; soy,,high,"- 2 cups cooked rice, cooled (day-old rice works best)
+- 250g Beef, cut into medium pieces
+- 1 small carrot, finely diced
+- 1/2 cup green peas or beans, chopped
+- 1 eggs, beaten
+- 2 spring onions, chopped
+- 3 cloves garlic, minced
+- 2 tbsp soy sauce
+- 1/2 tsp white pepper
+- 1 tbsp oil
+- Salt, to taste",,,,,
+SL036,Beef Roast,Dinner,Non-Vegetarian,4,141,316,23.7,6.6,21.7,0.5,gluten; soy,,high,"- 450g Beef, cut into medium pieces
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 1/2 tsp freshly cracked black pepper
+- 2 tbsp soy sauce
+- 1 tbsp dark treacle or soy sauce (for colour)
+- 2 sprigs curry leaves
+- 2 tbsp oil, for searing
+- Salt, to taste",,,,,
+SL037,Beef Ambul Thiyal,Dinner,Non-Vegetarian,3,177,405,30.9,4.8,29.0,2.1,coconut,,high,"- 450g Beef, cut into medium pieces
+- 6-8 pieces dried goraka (Garcinia cambogia), soaked in 1/4 cup warm water
+- 5 cloves garlic, minced
+- 1 tsp freshly cracked black pepper
+- 3 tsp roasted (dark) curry powder
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 2 tbsp coconut oil (optional, traditionally cooked almost dry)
+- Salt, to taste",,,,,
+SL038,Pork Curry,Lunch,Non-Vegetarian,3,423,666,30.9,16.6,54.2,4.2,coconut,,high,"- 450g Pork, cut into medium pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL039,Pork Black Curry (Kalu Pol),Dinner,Non-Vegetarian,3,429,690,31.1,18.6,56.1,4.9,coconut,,high,"- 450g Pork, cut into medium pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 small cinnamon stick
+- 3 tsp roasted (dark) curry powder
+- 2-3 tbsp roasted grated coconut (dark roasted, or roasted desiccated coconut)
+- 1 tsp tamarind pulp, dissolved in 2 tbsp water
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL040,Pork Devilled,Dinner,Non-Vegetarian,4,228,357,22.1,13.1,24.1,2.1,gluten; soy,,high,"- 450g Pork, cut into medium pieces
+- 1 medium capsicum (bell pepper), sliced
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 tsp dried chili flakes
+- 2 sprigs curry leaves
+- 2 tbsp tomato sauce/ketchup
+- 1 tbsp soy sauce
+- 1 tsp sugar
+- 1 tsp white vinegar
+- 1/2 tsp turmeric powder
+- 2 tbsp oil, for frying
+- Salt, to taste
+- Freshly ground black pepper",,,,,
+SL041,Pork Ambul Thiyal,Lunch,Non-Vegetarian,3,177,422,27.9,4.8,32.0,2.1,coconut,,high,"- 450g Pork, cut into medium pieces
+- 6-8 pieces dried goraka (Garcinia cambogia), soaked in 1/4 cup warm water
+- 5 cloves garlic, minced
+- 1 tsp freshly cracked black pepper
+- 3 tsp roasted (dark) curry powder
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 2 tbsp coconut oil (optional, traditionally cooked almost dry)
+- Salt, to taste",,,,,
+SL042,Mutton Curry,Lunch,Non-Vegetarian,4,317,465,25.4,12.4,36.2,3.2,coconut,,high,"- 450g Mutton, cut into medium pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL043,Mutton Black Curry (Kalu Pol),Dinner,Non-Vegetarian,3,430,644,34.2,18.7,50.1,4.9,coconut,,high,"- 450g Mutton, cut into medium pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 small cinnamon stick
+- 3 tsp roasted (dark) curry powder
+- 2-3 tbsp roasted grated coconut (dark roasted, or roasted desiccated coconut)
+- 1 tsp tamarind pulp, dissolved in 2 tbsp water
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL044,Mutton Kottu,Lunch,Non-Vegetarian,4,418,695,38.6,62.0,33.7,6.9,egg; gluten; soy,,high,"- 5 godamba roti (see Godamba Roti recipe), chopped into thin strips
+- 450g Mutton, cut into medium pieces
+- 1 small carrot, julienned
+- 1 leek, thinly sliced
+- 1/4 cabbage, shredded (optional)
+- 2 medium onions, sliced
+- 3 eggs, beaten
+- 5 cloves garlic, minced
+- 2 sprigs curry leaves
+- 2 1/2 tsp roasted curry powder
+- 2 tbsp soy sauce
+- 1-2 tbsp chili paste or chili flakes, to taste
+- 2 tbsp oil, for the griddle
+- Salt, to taste",,,,,
+SL045,Mutton Biryani,Dinner,Non-Vegetarian,2,626,1369,47.1,193.4,44.9,11.3,dairy; tree_nut,servings_check,high,"- 2 cups basmati rice, washed and soaked 20 minutes
+- 250g Mutton, cut into medium pieces
+- 1/2 cup plain yogurt
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2-3 tbsp biryani curry powder (or a mix of roasted curry powder, chili powder and garam masala)
+- 1 cinnamon stick, 4 cardamom pods, 4 cloves, 1 bay leaf
+- 2 tomatoes, chopped
+- 3 tbsp cashews
+- 2 tbsp raisins
+- A few strands of saffron soaked in 2 tbsp warm milk (or a pinch of turmeric for colour)
+- A handful of mint and coriander leaves, chopped
+- 3 tbsp ghee
+- Salt, to taste",,,,,
+SL046,Mutton Devilled,Dinner,Non-Vegetarian,2,287,372,27.7,19.2,21.2,3.0,gluten; soy,,high,"- 250g Mutton, cut into medium pieces
+- 1 medium capsicum (bell pepper), sliced
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 tsp dried chili flakes
+- 1 sprig curry leaves
+- 2 tbsp tomato sauce/ketchup
+- 1 tbsp soy sauce
+- 1 tsp sugar
+- 1 tsp white vinegar
+- 1/4 tsp turmeric powder
+- 1 tbsp oil, for frying
+- Salt, to taste
+- Freshly ground black pepper",,,,,
+SL047,Egg Curry,Lunch,Vegetarian,2,302,397,12.8,14.5,33.4,3.7,egg; coconut,,high,"- 3 eggs, hard-boiled, peeled and lightly slit or scored
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL048,Egg Kottu,Dinner,Vegetarian,4,368,582,24.0,62.4,27.2,6.9,egg; gluten; soy,,high,"- 5 godamba roti (see Godamba Roti recipe), chopped into thin strips
+- 5 eggs, hard-boiled, peeled and lightly slit or scored
+- 1 small carrot, julienned
+- 1 leek, thinly sliced
+- 1/4 cabbage, shredded (optional)
+- 2 medium onions, sliced
+- 3 eggs, beaten
+- 5 cloves garlic, minced
+- 2 sprigs curry leaves
+- 2 1/2 tsp roasted curry powder
+- 2 tbsp soy sauce
+- 1-2 tbsp chili paste or chili flakes, to taste
+- 2 tbsp oil, for the griddle
+- Salt, to taste",,,,,
+SL049,Egg Fried Rice,Dinner,Vegetarian,2,392,515,22.0,65.7,17.3,3.9,egg; gluten; soy,,high,"- 2 cups cooked rice, cooled (day-old rice works best)
+- 3 eggs, hard-boiled, peeled and lightly slit or scored
+- 1 small carrot, finely diced
+- 1/2 cup green peas or beans, chopped
+- 1 eggs, beaten
+- 2 spring onions, chopped
+- 3 cloves garlic, minced
+- 2 tbsp soy sauce
+- 1/2 tsp white pepper
+- 1 tbsp oil
+- Salt, to taste",,,,,
+SL050,Egg Roll,Snack,Vegetarian,3,191,497,17.8,62.4,18.8,3.8,egg; gluten,assumed_quantities,medium,"- 1 cup plain flour, 1 egg and 1 1/2 cups milk, whisked into a smooth crepe batter
+- 3 hard-boiled eggs, chopped
+- 1 small onion, finely chopped
+- 1 small carrot, grated
+- 1 green chili, chopped
+- 1/2 tsp curry powder
+- Salt and pepper, to taste
+- 1 egg, beaten (for coating)
+- 1 cup breadcrumbs
+- Oil, for deep frying",,,,,
+SL051,Egg Devilled,Dinner,Vegetarian,2,237,255,12.2,19.7,14.6,3.0,egg; gluten; soy,,high,"- 3 eggs, hard-boiled, peeled and lightly slit or scored
+- 1 medium capsicum (bell pepper), sliced
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 tsp dried chili flakes
+- 1 sprig curry leaves
+- 2 tbsp tomato sauce/ketchup
+- 1 tbsp soy sauce
+- 1 tsp sugar
+- 1 tsp white vinegar
+- 1/4 tsp turmeric powder
+- 1 tbsp oil, for frying
+- Salt, to taste
+- Freshly ground black pepper",,,,,
+SL052,Dried Sprats Sambol,Snack,Pescatarian,2,121,273,31.5,8.7,13.0,3.6,fish; coconut,,high,"- 100g dried sprats (halmasso), rinsed
+- 3/4 cup fresh grated coconut
+- 1 small onion, finely chopped
+- 2 dried red chilies
+- 1/2 lime, juiced
+- Salt, to taste",,,,,
+SL053,Dried Sprats Curry,Lunch,Pescatarian,3,324,506,35.3,16.5,34.9,4.2,fish; coconut,,high,"- 157g Dried Sprats (Halmasso), rinsed
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL054,Dried Sprats Devilled,Lunch,Pescatarian,3,206,315,33.8,17.3,12.7,2.7,fish; gluten; soy,,high,"- 157g Dried Sprats (Halmasso), rinsed
+- 1 medium capsicum (bell pepper), sliced
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1/2 tsp dried chili flakes
+- 2 sprigs curry leaves
+- 2 tbsp tomato sauce/ketchup
+- 1 tbsp soy sauce
+- 1 tsp sugar
+- 1 tsp white vinegar
+- 1/2 tsp turmeric powder
+- 2 tbsp oil, for frying
+- Salt, to taste
+- Freshly ground black pepper",,,,,
+SL055,Dried Fish Sambol,Snack,Pescatarian,2,131,303,33.3,10.1,14.7,4.5,fish; coconut,,high,"- 100g dried fish (karawala), cleaned and bones removed
+- 1 cup fresh grated coconut
+- 1 small onion, finely chopped
+- 2 dried red chilies
+- 1/2 lime, juiced
+- Salt, to taste",,,,,
+SL056,Dried Fish Curry,Dinner,Pescatarian,3,326,502,36.9,16.7,33.3,4.2,fish; coconut,,high,"- 157g Dried Fish (Karawala), rinsed
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL057,Dried Fish Tempered (Thel Dala),Dinner,Pescatarian,3,138,273,34.3,7.9,11.3,1.8,fish; mustard; coconut,,high,"- 157g Dried Fish (Karawala), rinsed
+- 2 medium onions, sliced
+- 2 dried red chilies
+- 2 sprigs curry leaves
+- 1 tsp mustard seeds
+- 1/2 tsp turmeric powder
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL058,Brinjal Curry,Dinner,Vegan,3,423,387,5.4,25.6,32.0,8.7,coconut,,high,"- 450g Brinjal (Eggplant), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL059,Brinjal Black Curry (Kalu Pol),Dinner,Vegan,4,321,308,4.2,20.7,25.4,7.1,coconut,,high,"- 450g Brinjal (Eggplant), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 small cinnamon stick
+- 3 tsp roasted (dark) curry powder
+- 2-3 tbsp roasted grated coconut (dark roasted, or roasted desiccated coconut)
+- 1 tsp tamarind pulp, dissolved in 2 tbsp water
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL060,Brinjal Moju,Lunch,Vegan,3,258,192,2.7,25.1,10.1,6.1,mustard,,high,"- 450g Brinjal (Eggplant), cut into curry pieces
+- 2 medium onions, sliced
+- 1 dried red chilies
+- 1 tsp mustard seeds
+- 3 tbsp white vinegar
+- 2 tbsp sugar
+- 1/2 tsp turmeric powder
+- 2 tbsp oil, for frying
+- Salt, to taste",,,,,
+SL061,Brinjal Tempered (Thel Dala),Lunch,Vegan,3,236,159,2.8,16.9,10.0,6.3,mustard; coconut,,high,"- 450g Brinjal (Eggplant), cut into curry pieces
+- 2 medium onions, sliced
+- 2 dried red chilies
+- 2 sprigs curry leaves
+- 1 tsp mustard seeds
+- 1/2 tsp turmeric powder
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL062,Okra Curry,Dinner,Vegan,2,352,331,5.7,23.4,26.5,7.7,coconut,,high,"- 250g Okra (Bandakka), cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL063,Okra Tempered (Thel Dala),Dinner,Vegan,2,189,133,3.4,15.4,7.5,5.3,mustard; coconut,,high,"- 250g Okra (Bandakka), cut into curry pieces
+- 1 medium onion, sliced
+- 1 dried red chilies
+- 1 sprig curry leaves
+- 1/2 tsp mustard seeds
+- 1/4 tsp turmeric powder
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL064,Okra White Curry (Kiri Hodi),Lunch,Vegan,4,314,256,4.9,20.7,19.3,5.8,coconut,,high,"- 450g Okra (Bandakka), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 stalk lemongrass, bruised
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tsp coconut oil (kept light for this mild curry)
+- Salt, to taste",,,,,
+SL065,Pumpkin Curry,Lunch,Vegan,2,350,322,4.5,21.9,26.4,4.3,coconut,,high,"- 250g Pumpkin (Wattakka), cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL066,Pumpkin White Curry (Kiri Hodi),Dinner,Vegan,2,351,280,4.4,22.2,21.6,3.0,coconut,,high,"- 250g Pumpkin (Wattakka), cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 stalk lemongrass, bruised
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tsp coconut oil (kept light for this mild curry)
+- Salt, to taste",,,,,
+SL067,Pumpkin Tempered (Thel Dala),Lunch,Vegan,4,177,121,2.1,13.4,7.4,2.0,mustard; coconut,,high,"- 450g Pumpkin (Wattakka), cut into curry pieces
+- 2 medium onions, sliced
+- 3 dried red chilies
+- 2 sprigs curry leaves
+- 1 tsp mustard seeds
+- 1/2 tsp turmeric powder
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL068,Young Jackfruit Curry,Lunch,Vegan,4,317,319,5.2,23.7,24.1,6.5,coconut,,high,"- 450g Young Jackfruit (Polos), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL069,Young Jackfruit Black Curry (Kalu Pol),Dinner,Vegan,3,427,448,7.1,33.4,34.0,9.4,coconut,,high,"- 450g Young Jackfruit (Polos), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 small cinnamon stick
+- 3 tsp roasted (dark) curry powder
+- 2-3 tbsp roasted grated coconut (dark roasted, or roasted desiccated coconut)
+- 1 tsp tamarind pulp, dissolved in 2 tbsp water
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL070,Jackfruit Seed Curry,Lunch,Vegan,3,423,627,13.8,73.6,32.3,6.5,coconut,,high,"- 450g Jackfruit Seed (Kos Ata), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL071,Jackfruit Seed Tempered (Thel Dala),Dinner,Vegan,4,177,299,8.4,48.7,7.7,3.0,mustard; coconut,,high,"- 450g Jackfruit Seed (Kos Ata), cut into curry pieces
+- 2 medium onions, sliced
+- 2 dried red chilies
+- 2 sprigs curry leaves
+- 1 tsp mustard seeds
+- 1/2 tsp turmeric powder
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL072,Breadfruit Curry,Dinner,Vegan,4,316,378,4.1,42.7,24.0,8.7,coconut,,high,"- 450g Breadfruit (Del), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL073,Breadfruit White Curry (Kiri Hodi),Lunch,Vegan,3,421,448,5.3,57.0,25.7,10.3,coconut,,high,"- 450g Breadfruit (Del), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 stalk lemongrass, bruised
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tsp coconut oil (kept light for this mild curry)
+- Salt, to taste",,,,,
+SL074,Ash Plantain Curry,Dinner,Vegan,4,280,354,3.9,36.4,24.1,4.9,coconut,,high,"- 300g Ash Plantain (Alu Kesel), washed and very finely shredded
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL075,Ash Plantain White Curry (Kiri Hodi),Dinner,Vegan,3,368,414,4.9,48.2,25.8,5.2,coconut,,high,"- 300g Ash Plantain (Alu Kesel), washed and very finely shredded
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 stalk lemongrass, bruised
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tsp coconut oil (kept light for this mild curry)
+- Salt, to taste",,,,,
+SL076,Ash Plantain Mallung,Lunch,Vegan,3,177,341,3.1,40.7,20.9,6.0,mustard; coconut,,high,"- 300g Ash Plantain (Alu Kesel), washed and very finely shredded
+- 1 small onion, finely chopped
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1/2 tsp turmeric powder
+- 1 tsp mustard seeds
+- 1 1/4 cups fresh scraped/grated coconut
+- 2 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL077,Manioc Curry,Lunch,Vegan,2,350,489,5.0,61.3,26.6,5.9,coconut,,high,"- 250g Manioc (Kappa), cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL078,Manioc Tempered (Thel Dala),Lunch,Vegan,3,236,362,3.4,65.1,10.2,4.6,mustard; coconut,,high,"- 450g Manioc (Kappa), cut into curry pieces
+- 2 medium onions, sliced
+- 3 dried red chilies
+- 2 sprigs curry leaves
+- 1 tsp mustard seeds
+- 1/2 tsp turmeric powder
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL079,Beetroot Curry,Dinner,Vegan,3,423,414,6.3,31.0,32.0,8.4,coconut,,high,"- 450g Beetroot, cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL080,Beetroot Tempered (Thel Dala),Dinner,Vegan,3,236,186,3.7,22.3,10.0,6.0,mustard; coconut,,high,"- 450g Beetroot, cut into curry pieces
+- 2 medium onions, sliced
+- 2 dried red chilies
+- 2 sprigs curry leaves
+- 1 tsp mustard seeds
+- 1/2 tsp turmeric powder
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL081,Carrot Curry,Dinner,Vegan,4,317,309,3.9,23.2,24.0,6.3,coconut,,high,"- 450g Carrot, cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL082,Carrot Tempered (Thel Dala),Lunch,Vegan,3,236,184,2.7,22.5,10.1,6.1,mustard; coconut,,high,"- 450g Carrot, cut into curry pieces
+- 2 medium onions, sliced
+- 3 dried red chilies
+- 2 sprigs curry leaves
+- 1 tsp mustard seeds
+- 1/2 tsp turmeric powder
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL083,Green Beans Curry,Lunch,Vegan,3,423,396,6.6,27.1,32.0,8.3,coconut,,high,"- 450g Green Beans (Bonchi), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL084,Green Beans Tempered (Thel Dala),Lunch,Vegan,3,236,169,4.0,18.6,10.1,5.9,mustard; coconut,,high,"- 450g Green Beans (Bonchi), cut into curry pieces
+- 2 medium onions, sliced
+- 3 dried red chilies
+- 2 sprigs curry leaves
+- 1 tsp mustard seeds
+- 1/2 tsp turmeric powder
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL085,Potato Curry,Lunch,Vegan,3,422,465,6.9,42.0,31.9,7.5,coconut,,high,"- 450g Potato (Ala), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL086,Potato Tempered (Thel Dala),Dinner,Vegan,4,176,177,3.2,25.0,7.4,3.7,mustard; coconut,,high,"- 450g Potato (Ala), cut into curry pieces
+- 2 medium onions, sliced
+- 1 dried red chilies
+- 2 sprigs curry leaves
+- 1 tsp mustard seeds
+- 1/2 tsp turmeric powder
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL087,Potato White Curry (Kiri Hodi),Lunch,Vegan,3,419,408,6.7,41.8,25.5,6.2,coconut,,high,"- 450g Potato (Ala), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 stalk lemongrass, bruised
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tsp coconut oil (kept light for this mild curry)
+- Salt, to taste",,,,,
+SL088,Drumstick Curry,Dinner,Vegan,3,423,405,7.0,29.3,32.0,9.0,coconut,,high,"- 450g Drumstick (Murunga), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL089,Drumstick White Curry (Kiri Hodi),Dinner,Vegan,4,314,261,5.1,21.8,19.3,5.8,coconut,,high,"- 450g Drumstick (Murunga), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 stalk lemongrass, bruised
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tsp coconut oil (kept light for this mild curry)
+- Salt, to taste",,,,,
+SL090,Snake Gourd Curry,Dinner,Vegan,4,316,282,3.6,16.1,24.1,3.8,coconut,,high,"- 450g Snake Gourd (Pathola), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL091,Snake Gourd Tempered (Thel Dala),Dinner,Vegan,4,177,111,1.6,9.7,7.6,2.0,mustard; coconut,,high,"- 450g Snake Gourd (Pathola), cut into curry pieces
+- 2 medium onions, sliced
+- 2 dried red chilies
+- 2 sprigs curry leaves
+- 1 tsp mustard seeds
+- 1/2 tsp turmeric powder
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL092,Bitter Gourd Curry,Lunch,Vegan,2,350,310,4.5,18.4,26.5,7.2,coconut,,high,"- 250g Bitter Gourd (Karawila), cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL093,Bitter Gourd Tempered (Thel Dala),Lunch,Vegan,4,177,110,2.1,10.1,7.5,4.5,mustard; coconut,,high,"- 450g Bitter Gourd (Karawila), cut into curry pieces
+- 2 medium onions, sliced
+- 2 dried red chilies
+- 2 sprigs curry leaves
+- 1 tsp mustard seeds
+- 1/2 tsp turmeric powder
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL094,Bitter Gourd Devilled,Lunch,Vegan,2,288,172,4.1,24.4,7.8,6.9,gluten; soy,,high,"- 250g Bitter Gourd (Karawila), cut into curry pieces
+- 1 medium capsicum (bell pepper), sliced
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2 tsp dried chili flakes
+- 1 sprig curry leaves
+- 2 tbsp tomato sauce/ketchup
+- 1 tbsp soy sauce
+- 1 tsp sugar
+- 1 tsp white vinegar
+- 1/4 tsp turmeric powder
+- 1 tbsp oil, for frying
+- Salt, to taste
+- Freshly ground black pepper",,,,,
+SL095,Mushroom Curry,Lunch,Vegan,2,350,317,7.1,17.9,26.6,4.9,coconut,,high,"- 250g Mushroom, cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL096,Mushroom White Curry (Kiri Hodi),Dinner,Vegan,4,313,244,6.2,15.9,19.4,3.3,coconut,,high,"- 450g Mushroom, cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 stalk lemongrass, bruised
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tsp coconut oil (kept light for this mild curry)
+- Salt, to taste",,,,,
+SL097,Mushroom Devilled,Dinner,Vegan,3,303,191,7.1,22.3,10.0,4.2,gluten; soy,,high,"- 450g Mushroom, cut into curry pieces
+- 1 medium capsicum (bell pepper), sliced
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1/2 tsp dried chili flakes
+- 2 sprigs curry leaves
+- 2 tbsp tomato sauce/ketchup
+- 1 tbsp soy sauce
+- 1 tsp sugar
+- 1 tsp white vinegar
+- 1/2 tsp turmeric powder
+- 2 tbsp oil, for frying
+- Salt, to taste
+- Freshly ground black pepper",,,,,
+SL098,Cashew Nut Curry,Dinner,Vegan,3,324,627,12.9,31.7,53.7,5.9,tree_nut; coconut,,high,"- 150g Cashew Nut, soaked 30 minutes
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL099,Cashew Nut White Curry (Kiri Hodi),Dinner,Vegan,2,276,524,12.1,29.1,43.4,4.0,tree_nut; coconut,,high,"- 100g Cashew Nut, soaked 30 minutes
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 stalk lemongrass, bruised
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tsp coconut oil (kept light for this mild curry)
+- Salt, to taste",,,,,
+SL100,Chickpea Curry,Dinner,Vegan,2,285,388,8.6,30.0,27.8,8.2,coconut,,high,"- 120g Chickpea (Kadala), soaked 1-2 hours and drained
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL101,Red Lentil Curry,Lunch,Vegan,2,285,504,17.7,51.6,27.4,10.3,coconut,,high,"- 120g Red Lentil (Parippu), soaked 1-2 hours and drained
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL102,Red Lentil Wade,Dinner,Vegan,3,154,360,16.9,49.5,11.4,8.8,,assumed_quantities,medium,"- 200g Red Lentil (Parippu), soaked 1-2 hours and drained
+- 2 medium onions, sliced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1/2 tsp turmeric powder
+- Salt, to taste
+- Oil, for deep frying",,,,,
+SL103,Soya Meat Curry,Dinner,Vegan,3,372,694,55.9,49.5,32.7,22.2,soy; coconut,,high,"- 300g dried Soya Meat chunks, soaked in hot water 10 minutes and squeezed dry
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL104,Soya Meat Devilled,Dinner,Vegan,2,262,492,54.7,52.2,8.4,21.0,gluten; soy,,high,"- 200g dried Soya Meat chunks, soaked in hot water 10 minutes and squeezed dry
+- 1 medium capsicum (bell pepper), sliced
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 tsp dried chili flakes
+- 1 sprig curry leaves
+- 2 tbsp tomato sauce/ketchup
+- 1 tbsp soy sauce
+- 1 tsp sugar
+- 1 tsp white vinegar
+- 1/4 tsp turmeric powder
+- 1 tbsp oil, for frying
+- Salt, to taste
+- Freshly ground black pepper",,,,,
+SL105,Soya Meat Kottu,Dinner,Vegetarian,2,513,926,70.4,113.4,23.7,28.5,egg; gluten; soy,servings_check; diet_label_corrected,high,"- 3 godamba roti (see Godamba Roti recipe), chopped into thin strips
+- 200g dried Soya Meat chunks, soaked in hot water 10 minutes and squeezed dry
+- 1 small carrot, julienned
+- 1 leek, thinly sliced
+- 1/4 cabbage, shredded (optional)
+- 1 medium onion, sliced
+- 1 eggs, beaten
+- 3 cloves garlic, minced
+- 1 sprig curry leaves
+- 1 1/2 tsp roasted curry powder
+- 2 tbsp soy sauce
+- 1-2 tbsp chili paste or chili flakes, to taste
+- 1 tbsp oil, for the griddle
+- Salt, to taste",,,,,
+SL106,Tofu Curry,Dinner,Vegan,4,280,370,15.7,14.7,30.5,4.7,soy; coconut,,high,"- 300g firm Tofu, cubed
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL107,Tofu Devilled,Dinner,Vegan,3,255,306,19.6,20.9,18.7,5.1,gluten; soy,,high,"- 300g firm Tofu, cubed
+- 1 medium capsicum (bell pepper), sliced
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 tsp dried chili flakes
+- 2 sprigs curry leaves
+- 2 tbsp tomato sauce/ketchup
+- 1 tbsp soy sauce
+- 1 tsp sugar
+- 1 tsp white vinegar
+- 1/2 tsp turmeric powder
+- 2 tbsp oil, for frying
+- Salt, to taste
+- Freshly ground black pepper",,,,,
+SL108,Tofu Kottu,Dinner,Vegetarian,2,513,725,35.4,83.4,31.7,12.5,egg; gluten; soy,diet_label_corrected,high,"- 3 godamba roti (see Godamba Roti recipe), chopped into thin strips
+- 200g firm Tofu, cubed
+- 1 small carrot, julienned
+- 1 leek, thinly sliced
+- 1/4 cabbage, shredded (optional)
+- 1 medium onion, sliced
+- 1 eggs, beaten
+- 3 cloves garlic, minced
+- 1 sprig curry leaves
+- 1 1/2 tsp roasted curry powder
+- 2 tbsp soy sauce
+- 1-2 tbsp chili paste or chili flakes, to taste
+- 1 tbsp oil, for the griddle
+- Salt, to taste",,,,,
+SL109,Green Mango Curry,Dinner,Vegan,4,316,330,3.8,29.2,24.2,5.0,coconut,,high,"- 450g Green Mango, cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL110,Green Mango Achcharu (Pickle),Dinner,Vegan,2,295,258,2.2,45.0,8.4,3.8,mustard,,high,"- 1 large green mango, julienned or thinly sliced
+- 1 tsp salt (for drawing out moisture)
+- 1/2 cup white vinegar
+- 2 tbsp sugar
+- 1 tsp mustard seeds
+- 1/2 tsp chili flakes or 2 dried chilies
+- 1 tbsp oil",,,,,
+SL111,Pineapple Curry,Lunch,Vegan,2,352,352,3.9,30.2,26.4,5.5,coconut,,high,"- 250g Pineapple, cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL112,Pineapple Moju,Dinner,Vegan,4,194,173,1.5,26.9,7.5,2.9,mustard,,high,"- 450g Pineapple, cut into curry pieces
+- 2 medium onions, sliced
+- 2 dried red chilies
+- 1 tsp mustard seeds
+- 3 tbsp white vinegar
+- 2 tbsp sugar
+- 1/2 tsp turmeric powder
+- 2 tbsp oil, for frying
+- Salt, to taste",,,,,
+SL113,Elumas Curry,Lunch,Vegan,2,350,439,8.3,45.0,26.6,7.4,coconut,,high,"- 250g Elumas (Jackfruit Seed & Skin), cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL114,Elumas Tempered (Thel Dala),Lunch,Vegan,4,176,225,5.4,34.0,7.6,4.6,mustard; coconut,,high,"- 450g Elumas (Jackfruit Seed & Skin), cut into curry pieces
+- 2 medium onions, sliced
+- 1 dried red chilies
+- 2 sprigs curry leaves
+- 1 tsp mustard seeds
+- 1/2 tsp turmeric powder
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL115,Winged Bean Curry,Dinner,Vegan,4,318,318,10.8,17.4,24.8,6.6,coconut,,high,"- 450g Winged Bean (Dara Dambala), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL116,Winged Bean Tempered (Thel Dala),Lunch,Vegan,4,177,146,8.8,10.8,8.3,4.7,mustard; coconut,,high,"- 450g Winged Bean (Dara Dambala), cut into curry pieces
+- 2 medium onions, sliced
+- 2 dried red chilies
+- 2 sprigs curry leaves
+- 1 tsp mustard seeds
+- 1/2 tsp turmeric powder
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL117,Gotukola Mallung,Lunch,Vegan,4,132,186,2.8,10.2,15.5,4.3,mustard; coconut,,high,"- 300g Gotukola, washed and very finely shredded
+- 1 small onion, finely chopped
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1/2 tsp turmeric powder
+- 1 tsp mustard seeds
+- 1 1/4 cups fresh scraped/grated coconut
+- 2 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL118,Gotukola Sambol,Dinner,Vegan,2,99,97,1.8,8.8,6.7,3.1,coconut,,high,"- 2 cups gotukola (pennywort) leaves, washed and very finely shredded
+- 1/2 cup fresh grated coconut
+- 1 small onion, finely chopped
+- 1-2 green chilies, finely chopped
+- 1/2 lime, juiced
+- Salt, to taste",,,,,
+SL119,Kankun Mallung,Lunch,Vegan,2,185,213,4.6,12.9,17.4,5.7,mustard; coconut,,high,"- 200g Kankun (Water Spinach), washed and very finely shredded
+- 1 small onion, finely chopped
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1/4 tsp turmeric powder
+- 1/2 tsp mustard seeds
+- 3/4 cups fresh scraped/grated coconut
+- 1 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL120,Kankun Tempered (Thel Dala),Dinner,Vegan,4,139,108,3.1,8.5,7.6,2.9,mustard; coconut,,high,"- 300g Kankun (Water Spinach), washed and very finely shredded
+- 2 medium onions, sliced
+- 1 dried red chilies
+- 2 sprigs curry leaves
+- 1 tsp mustard seeds
+- 1/2 tsp turmeric powder
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL121,Mukunuwenna Mallung,Dinner,Vegan,4,133,198,4.9,11.7,16.0,4.3,mustard; coconut,,high,"- 300g Mukunuwenna, washed and very finely shredded
+- 1 small onion, finely chopped
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1/2 tsp turmeric powder
+- 1 tsp mustard seeds
+- 1 1/4 cups fresh scraped/grated coconut
+- 2 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL122,Spinach Mallung,Lunch,Vegan,3,175,241,4.7,12.1,20.9,5.9,mustard; coconut,,high,"- 300g Spinach (Nivithi), washed and very finely shredded
+- 1 small onion, finely chopped
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1/2 tsp turmeric powder
+- 1 tsp mustard seeds
+- 1 1/4 cups fresh scraped/grated coconut
+- 2 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL123,Spinach Curry,Dinner,Vegan,3,372,372,6.8,20.1,32.1,6.4,coconut,,high,"- 300g Spinach (Nivithi), washed and very finely shredded
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL124,Cabbage Mallung,Lunch,Vegan,4,132,182,2.3,10.8,15.4,4.6,mustard; coconut,,high,"- 300g Cabbage, washed and very finely shredded
+- 1 small onion, finely chopped
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1/2 tsp turmeric powder
+- 1 tsp mustard seeds
+- 1 1/4 cups fresh scraped/grated coconut
+- 2 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL125,Cabbage Curry,Dinner,Vegan,4,279,281,3.9,16.7,23.9,5.0,coconut,,high,"- 300g Cabbage, washed and very finely shredded
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL126,Cabbage Tempered (Thel Dala),Lunch,Vegan,3,185,146,2.5,13.6,9.8,4.2,mustard; coconut,,high,"- 300g Cabbage, washed and very finely shredded
+- 2 medium onions, sliced
+- 1 dried red chilies
+- 2 sprigs curry leaves
+- 1 tsp mustard seeds
+- 1/2 tsp turmeric powder
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL127,Sarana Leaves Mallung,Lunch,Vegan,2,185,220,4.7,13.3,17.3,5.5,mustard; coconut,,high,"- 200g Sarana Leaves, washed and very finely shredded
+- 1 small onion, finely chopped
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1/4 tsp turmeric powder
+- 1/2 tsp mustard seeds
+- 3/4 cups fresh scraped/grated coconut
+- 1 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL128,Pol Sambol (Coconut Sambol),Snack,Pescatarian,6,34,77,1.0,4.4,6.6,2.1,fish; coconut,diet_label_corrected,high,"- 1 1/2 cups fresh grated coconut
+- 2-3 dried red chilies (or 1 tsp chili powder)
+- 1 small red onion, finely chopped
+- 1/2 tsp Maldive fish flakes (optional)
+- 1/2 lime, juiced
+- Salt, to taste",,,,,
+SL129,Katta Sambol,Snack,Pescatarian,6,44,22,0.9,4.6,0.3,1.2,fish,diet_label_corrected,high,"- 8-10 dried red chilies, soaked in warm water 10 minutes
+- 2 red onions, roughly sliced
+- 1 tsp Maldive fish flakes (optional)
+- 1 lime, juiced
+- Salt, to taste",,,,,
+SL130,Seeni Sambol (Caramelised Onion),Snack,Pescatarian,4,179,178,3.4,27.0,7.2,3.5,fish,diet_label_corrected,high,"- 4 large onions, thinly sliced
+- 2 tbsp oil
+- 1 sprig curry leaves
+- 1 cinnamon stick
+- 2 cardamom pods
+- 1-2 dried chilies or 1/2 tsp chili flakes
+- 1 tbsp Maldive fish flakes (optional)
+- 2 tbsp tamarind pulp, dissolved in 2 tbsp water
+- 2 tbsp sugar or jaggery
+- Salt, to taste",,,,,
+SL131,Lunu Miris,Snack,Pescatarian,5,36,19,0.9,3.8,0.2,1.0,fish,diet_label_corrected,high,"- 6-8 dried red chilies (or fresh red chilies)
+- 1 large red onion, chopped
+- 1 tsp Maldive fish flakes (optional)
+- 1/2 lime, juiced
+- Salt, to taste",,,,,
+SL132,Ash Plantain Sambol,Snack,Vegan,3,142,180,2.0,36.6,4.8,3.9,coconut,,high,"- 2 ash plantains (green bananas), boiled whole until tender and mashed
+- 1/2 cup fresh grated coconut
+- 1 small onion, finely chopped
+- 1-2 chilies, finely chopped
+- 1/2 lime, juiced
+- Salt, to taste",,,,,
+SL133,Carrot Sambol,Snack,Vegan,4,86,65,1.0,8.7,3.4,2.7,coconut,,high,"- 2 cups grated carrot
+- 1/2 cup fresh grated coconut
+- 1 small onion, finely chopped
+- 1-2 green chilies, finely chopped
+- 1/2 lime, juiced
+- Salt, to taste",,,,,
+SL134,Karawala Sambol,Snack,Pescatarian,3,58,109,21.4,2.8,1.2,0.8,fish,,high,"- 100g dried fish (karawala), flaked
+- 3-4 dried red chilies
+- 1 small onion, finely chopped
+- Salt, to taste
+- A squeeze of lime (optional)",,,,,
+SL135,Green Chili Sambol,Snack,Vegan,3,54,67,0.9,7.0,4.4,1.8,coconut,,high,"- 8-10 green chilies, roughly chopped
+- 1 small onion, chopped
+- 1/2 cup fresh grated coconut (optional)
+- 1/2 lime, juiced
+- 1 tsp sugar
+- Salt, to taste",,,,,
+SL136,Onion Sambol,Snack,Vegan,6,61,45,0.8,6.1,2.3,1.6,coconut,,high,"- 2 large red onions, thinly sliced
+- 1/2 cup fresh grated coconut
+- 1-2 dried chilies, crushed
+- 1/2 lime, juiced
+- Salt, to taste",,,,,
+SL137,Tomato Sambol,Snack,Vegan,5,81,45,0.9,5.0,2.7,1.6,coconut,,high,"- 2 large tomatoes, finely chopped
+- 1 small onion, chopped
+- 1-2 green chilies, chopped
+- 1/2 cup fresh grated coconut (optional)
+- 1/2 lime, juiced
+- Salt, to taste",,,,,
+SL138,Green Mango Sambol,Snack,Vegan,3,176,141,1.9,25.3,5.0,4.0,coconut,,high,"- 1 large green mango, peeled and coarsely grated
+- 1/2 cup fresh grated coconut
+- 1 small onion, finely chopped
+- 1-2 dried chilies, crushed
+- Salt, to taste",,,,,
+SL139,Pineapple Sambol,Snack,Vegan,5,75,60,0.7,9.5,2.7,1.8,coconut,,high,"- 1 1/2 cups ripe pineapple, finely chopped
+- 1/2 cup fresh grated coconut
+- 1 small onion, finely chopped
+- 1-2 dried chilies, crushed
+- 1/2 lime, juiced
+- Pinch of salt
+- Pinch of sugar, if needed",,,,,
+SL140,Kiribath (Milk Rice),Lunch,Vegetarian,3,383,643,9.5,87.2,29.4,4.0,coconut,,high,"- 1 1/2 cups raw rice (red or white)
+- 2 cups water
+- 1 1/2 cups thick coconut milk
+- 1/2 tsp salt",,,,,
+SL141,Yellow Rice,Lunch,Vegetarian,6,251,537,8.3,85.6,17.0,2.1,dairy; tree_nut; coconut,,high,"- 3 cups basmati or white rice
+- 3 tbsp ghee or oil
+- 1 onion, sliced
+- 1 (2-inch) cinnamon stick
+- 4 cardamom pods
+- 4 cloves
+- 1 tsp turmeric powder
+- 3 cups thin coconut milk (or coconut milk + water)
+- 2 tbsp cashews
+- Salt, to taste",,,,,
+SL142,Ghee Rice,Lunch,Vegetarian,3,349,465,7.2,84.7,9.7,2.4,dairy,,high,"- 1 1/2 cups basmati rice, soaked 20 minutes and drained
+- 2 tbsp ghee
+- 1 onion, sliced
+- 1 cinnamon stick
+- 3 cloves
+- 2 cardamom pods
+- 1 bay leaf
+- 2 1/2 cups water or light stock
+- Salt, to taste",,,,,
+SL143,Chicken Lamprais,Dinner,Non-Vegetarian,3,415,856,46.3,92.9,31.2,3.6,fish; mustard; coconut,servings_check; assumed_quantities,medium,"- 1 1/2 cups rice, cooked in chicken stock with a cinnamon stick and cardamom
+- 400g chicken, cut into pieces
+- A rich, thick coconut curry base (onion, garlic, roasted curry powder, coconut milk)
+- 150g minced meat, mixed with breadcrumbs, egg and spices, for frikkadels (mini meatballs)
+- A few tablespoons seeni sambol
+- A few tablespoons brinjal moju
+- Banana leaf, for wrapping",,,,,
+SL144,Vegetable Lamprais,Dinner,Pescatarian,6,177,509,9.8,90.7,11.0,3.0,fish; tree_nut; mustard; coconut,diet_label_corrected; assumed_quantities,medium,"- 3 cups rice, cooked in vegetable stock with cinnamon and cardamom
+- A thick mixed-vegetable coconut curry (potato, carrot, beans, brinjal)
+- Lentil cutlets or spiced fried cashews (as the protein element)
+- A few tablespoons seeni sambol
+- A few tablespoons brinjal moju
+- Banana leaf, for wrapping",,,,,
+SL145,String Hopper Biryani,Dinner,Vegetarian,3,214,311,7.4,48.0,9.7,3.6,dairy; tree_nut,assumed_quantities,low,"- 300g string hoppers (idiyappam)
+- A spiced chicken or vegetable gravy (cardamom, cinnamon, cloves, ginger-garlic, tomato, yogurt)
+- Fried onions, for garnish
+- 2 tbsp cashews, fried
+- Coriander leaves, chopped",,,,,
+SL146,Red Rice and Curry Plate,Dinner,Vegetarian,5,182,463,11.7,85.5,8.4,5.9,mustard; coconut,assumed_quantities,medium,"- 2 1/2 cups red rice
+- Small portions of 4-5 accompanying curries (a dhal curry, a vegetable curry, a mallung, a sambol, and a protein curry)",,,,,
+SL147,Plain Hoppers,Breakfast,Vegan,3,250,482,7.5,89.0,9.8,2.4,coconut,,high,"- 2 cups rice flour
+- 1/2 cup cooked rice (or 1 tsp instant yeast)
+- 1 1/2 cups thin coconut milk
+- 1 tsp sugar
+- 1/2 tsp salt
+- Water, as needed",,,,,
+SL148,Egg Hoppers,Breakfast,Vegetarian,3,200,312,10.1,42.6,10.8,1.6,egg; coconut,assumed_quantities,low,"- Hopper batter (as for Plain Hoppers, scaled to 3 servings)
+- 3 eggs
+- Salt and pepper, to taste",,,,,
+SL149,Milk Hoppers,Breakfast,Vegan,2,210,379,5.1,45.5,20.4,2.8,coconut,assumed_quantities,low,"- Hopper batter (as for Plain Hoppers, smaller batch)
+- 1/2 cup extra thick coconut milk
+- Pinch of sugar",,,,,
+SL150,String Hoppers,Breakfast,Vegan,3,259,365,5.8,76.8,2.9,2.3,,,high,"- 2 cups rice flour
+- 2 cups boiling water
+- 1/2 tsp salt
+- 1 tsp oil",,,,,
+SL151,Pittu (Rice Flour & Coconut),Breakfast,Vegan,3,123,445,6.6,80.8,10.1,4.7,coconut,,high,"- 2 cups rice flour
+- 1 cup fresh grated coconut
+- 1/2 tsp salt
+- Water, as needed",,,,,
+SL152,Kurakkan Pittu,Breakfast,Vegan,1,208,715,13.1,129.8,15.3,18.9,coconut,,high,"- 1 cup kurakkan (finger millet) flour
+- 1/4 cup rice flour
+- 1/2 cup fresh grated coconut
+- Pinch of salt
+- Water, as needed",,,,,
+SL153,Godamba Roti,Breakfast,Vegan,1,155,707,12.7,96.7,28.9,3.4,gluten,,high,"- 1 cup plain flour
+- Pinch of salt
+- 2 tbsp oil, plus extra for coating
+- Water, as needed",,,,,
+SL154,Pol Roti (Coconut Roti),Breakfast,Vegan,3,146,454,6.9,83.0,10.1,5.1,coconut,,high,"- 2 cups rice flour
+- 1 cup fresh grated coconut
+- 1-2 green chilies, finely chopped
+- 1 small onion, finely chopped (optional)
+- Salt, to taste
+- Water, as needed",,,,,
+SL155,Roti with Katta Sambol,Breakfast,Pescatarian,3,130,315,7.9,41.0,13.5,3.1,fish; gluten,diet_label_corrected,high,"- 3 godamba or pol rotis (see recipes)
+- 1 batch katta sambol (see Sambol section)",,,,,
+SL156,Fish Cutlets,Snack,Pescatarian,8,175,265,21.2,26.4,8.0,2.6,fish; egg; gluten,assumed_quantities,medium,"- 500g cooked fish (tuna or mackerel), flaked
+- 3 medium potatoes, boiled and mashed
+- 1 onion, finely chopped
+- 2 green chilies, chopped
+- 1 sprig curry leaves, chopped
+- 1 tsp black pepper
+- 1 tsp turmeric powder
+- 1 lime, juiced
+- Salt, to taste
+- 2 eggs, beaten (for coating)
+- 1 1/2 cups breadcrumbs
+- Oil, for deep frying",,,,,
+SL157,Fish Rolls,Snack,Pescatarian,6,195,329,21.4,34.5,11.4,2.0,fish; egg; dairy; gluten,assumed_quantities,medium,"- Crepe batter: 1 cup flour, 1 egg, 1 1/2 cups milk, pinch of salt
+- 300g cooked fish, flaked
+- 1 onion, chopped
+- 1-2 green chilies, chopped
+- 1 sprig curry leaves
+- 1 tsp curry powder
+- Salt and pepper, to taste
+- 1/2 lime, juiced
+- 1 egg, beaten (for coating)
+- 1 cup breadcrumbs
+- Oil, for deep frying",,,,,
+SL158,Vegetable Rolls,Snack,Vegetarian,6,187,283,9.6,38.3,10.0,3.2,egg; dairy; gluten,assumed_quantities,medium,"- Crepe batter: 1 cup flour, 1 egg, 1 1/2 cups milk, pinch of salt
+- 2 cups mixed vegetables (carrot, beans, leeks, cabbage), finely diced
+- 1 onion, chopped
+- 1-2 green chilies, chopped
+- 1 tsp curry powder
+- Salt and pepper, to taste
+- 1 egg, beaten (for coating)
+- 1 cup breadcrumbs
+- Oil, for deep frying",,,,,
+SL159,Egg Rolls,Snack,Vegetarian,4,278,472,19.6,53.0,19.5,3.2,egg; dairy; gluten,assumed_quantities,medium,"- Crepe batter: 1 cup flour, 1 egg, 1 1/2 cups milk, pinch of salt
+- 4 hard-boiled eggs, chopped
+- 1 onion, chopped
+- 1 carrot, grated
+- 1 green chili, chopped
+- 1/2 tsp curry powder
+- Salt and pepper, to taste
+- 1 egg, beaten (for coating)
+- 1 cup breadcrumbs
+- Oil, for deep frying",,,,,
+SL160,Chicken Patties,Snack,Non-Vegetarian,4,189,499,22.5,34.6,29.6,2.0,egg; dairy; gluten,,high,"- 300g cooked chicken, minced or finely chopped
+- 1 onion, finely chopped
+- 1-2 green chilies, chopped
+- 1 sprig curry leaves
+- 1 tsp curry powder
+- 1/2 tsp turmeric powder
+- 2 tbsp tomato sauce
+- Salt and pepper, to taste
+- 1 sheet puff pastry
+- 1 egg, beaten (for egg wash)",,,,,
+SL161,Fish Patties,Snack,Pescatarian,4,172,468,22.4,33.5,27.0,2.0,fish; egg; dairy; gluten,,high,"- 250g cooked fish, flaked
+- 1 onion, finely chopped
+- 1-2 green chilies, chopped
+- 1 sprig curry leaves
+- 1 tsp curry powder
+- 1/2 tsp turmeric powder
+- 1 tbsp tomato sauce
+- Salt and pepper, to taste
+- 1 sheet puff pastry
+- 1 egg, beaten (for egg wash)",,,,,
+SL162,Vegetable Patties,Snack,Vegetarian,7,98,235,4.5,21.9,14.4,2.2,egg; dairy; gluten,,high,"- 2 cups mixed vegetables (potato, carrot, peas, leeks), finely diced
+- 1 onion, finely chopped
+- 1-2 green chilies, chopped
+- 1 sprig curry leaves
+- 1 tsp curry powder
+- 1/2 tsp turmeric powder
+- Salt and pepper, to taste
+- 1 sheet puff pastry
+- 1 egg or milk, for glazing",,,,,
+SL163,Ulundu Wade (Lentil Fritters),Snack,Vegetarian,4,110,325,18.4,45.7,8.7,13.6,,assumed_quantities,medium,"- 1 1/2 cups urad dal, soaked 3-4 hours and drained
+- 1 onion, finely chopped
+- 2 green chilies, chopped
+- 1 sprig curry leaves, chopped
+- 1 tsp whole or crushed black peppercorns
+- Salt, to taste
+- Oil, for deep frying",,,,,
+SL164,Parippu Wade,Snack,Vegetarian,5,107,339,18.7,50.8,7.6,8.9,,assumed_quantities,medium,"- 2 cups red lentils, soaked 1-2 hours and drained
+- 1 onion, finely chopped
+- 2 green chilies, chopped
+- 1 sprig curry leaves, chopped
+- 1/2 tsp turmeric powder
+- Salt, to taste
+- Oil, for deep frying",,,,,
+SL165,Isso Wade (Prawn Fritters),Snack,Pescatarian,8,92,194,16.7,22.7,4.5,6.8,shellfish,assumed_quantities,medium,"- 1 1/2 cups urad dal or red lentils, soaked and drained
+- 300g small prawns, cleaned
+- 1 onion, finely chopped
+- 2 green chilies, chopped
+- 1 sprig curry leaves, chopped
+- Salt and pepper, to taste
+- Oil, for deep frying",,,,,
+SL166,Maalu Paan (Fish Bun),Snack,Pescatarian,7,158,305,16.4,45.3,5.8,2.0,fish; gluten,,high,"- Dough: 3 cups bread flour, 1 tsp instant yeast, 1 tbsp sugar, 1 tsp salt, 2 tbsp oil, about 1 cup warm water
+- Filling: 300g cooked fish, flaked
+- 1 onion, chopped
+- 1-2 green chilies, chopped
+- 1 sprig curry leaves
+- 1 tsp curry powder
+- Salt and pepper, to taste
+- 1/2 lime, juiced",,,,,
+SL167,Kavum (Oil Cake),Snack,Vegetarian,5,152,500,4.0,92.8,12.6,1.9,coconut,assumed_quantities,medium,"- 2 cups rice flour
+- 1 cup kithul (palm) treacle
+- 1/2 cup thick coconut milk
+- Oil, for deep frying",,,,,
+SL168,Kokis,Snack,Vegetarian,8,61,204,3.3,29.3,8.0,0.9,egg; coconut,assumed_quantities,medium,"- 2 cups rice flour
+- 1/2 cup coconut milk
+- 1 egg
+- Pinch of salt
+- Pinch of turmeric (for colour)
+- Oil, for deep frying",,,,,
+SL169,Athirasa,Snack,Vegetarian,5,128,445,3.5,91.4,6.8,1.4,,assumed_quantities,medium,"- 2 cups rice flour (from soaked, ground rice)
+- 1 cup kithul treacle or jaggery
+- Oil, for deep frying",,,,,
+SL170,Aluwa,Snack,Vegetarian,7,120,397,4.2,84.4,4.7,1.3,tree_nut,,high,"- 2 cups roasted rice flour
+- 1 1/2 cups kithul treacle or jaggery syrup
+- 1/2 cup cashews, chopped
+- 1/4 tsp cardamom powder",,,,,
+SL171,Aasmi,Snack,Vegetarian,6,120,391,3.7,63.1,14.1,1.2,coconut,assumed_quantities,medium,"- 2 cups rice flour
+- 1 cup coconut milk
+- 1/2 cup sugar or treacle
+- Pinch of turmeric or saffron (for colour)
+- Oil, for deep frying
+- Sugar syrup, for coating (optional)",,,,,
+SL172,Undu Walalu,Snack,Vegetarian,6,91,332,16.7,53.9,6.2,11.8,,assumed_quantities,medium,"- 2 cups urad dal flour (or finely ground soaked urad dal)
+- 1/2 cup rice flour
+- Water, as needed
+- Oil, for deep frying
+- Sugar syrup, for coating",,,,,
+SL173,Bibikkan (Coconut Cake),Snack,Vegetarian,7,177,546,11.4,94.4,14.2,4.6,egg; gluten; tree_nut; coconut,,high,"- 2 cups semolina or rice flour
+- 2 cups grated coconut (preferably slightly aged/dark)
+- 1 1/2 cups treacle or jaggery
+- 3 eggs
+- 1/2 cup cashews, chopped
+- 1 tsp mixed spice (cinnamon, nutmeg, cardamom)
+- 1/4 cup raisins
+- 1 tsp baking powder",,,,,
+SL174,Watalappan,Snack,Vegetarian,5,212,512,7.3,73.4,22.4,1.8,egg; tree_nut; coconut,,high,"- 4 eggs
+- 1 1/2 cups kithul treacle
+- 1 1/2 cups thick coconut milk
+- 1/2 tsp cardamom powder
+- Pinch of nutmeg
+- Pinch of salt
+- Cashews, for garnish",,,,,
+SL175,Rice Payasam,Snack,Vegetarian,6,255,381,7.7,50.8,17.3,0.4,dairy; tree_nut; coconut,,high,"- 1/2 cup rice
+- 4 cups milk
+- 1 cup coconut milk
+- 3/4 cup sugar or jaggery
+- 1/4 tsp cardamom powder
+- Cashews and raisins, for garnish
+- 1 tbsp ghee",,,,,
+SL176,Semiya Payasam,Snack,Vegetarian,5,246,319,9.3,47.5,10.9,0.8,dairy; gluten; tree_nut,,high,"- 1 cup vermicelli (semiya)
+- 1 tbsp ghee
+- 4 cups milk
+- 1/2 cup sugar
+- 1/4 tsp cardamom powder
+- Cashews and raisins, for garnish",,,,,
+SL177,Curd and Treacle,Snack,Vegetarian,6,188,198,6.7,16.2,12.1,0.0,dairy,assumed_quantities,medium,"- 1 litre buffalo milk (or full-fat cow's milk)
+- 2-3 tbsp plain yogurt (as starter)
+- Kithul treacle, to serve",,,,,
+SL178,Love Cake,Snack,Vegetarian,5,313,1237,29.7,145.8,61.2,5.7,egg; dairy; gluten; tree_nut,servings_check,high,"- 500g semolina
+- 250g cashews, finely chopped
+- 250g granulated sugar
+- 6 eggs
+- 200g butter
+- 2 tbsp honey
+- 1 tsp rosewater
+- 1 tsp mixed spice (nutmeg, cardamom, cinnamon)
+- Zest of 1 lime
+- 1 tbsp brandy or a splash more rosewater",,,,,
+SL179,Wattakka Bibikkan,Snack,Vegetarian,7,189,477,9.9,82.9,12.2,3.5,egg; gluten; tree_nut; coconut,,high,"- 2 cups grated pumpkin (wattakka)
+- 1 1/2 cups semolina or rice flour
+- 1 1/2 cups grated coconut
+- 1 1/2 cups treacle or jaggery
+- 3 eggs
+- 1/2 cup cashews, chopped
+- 1 tsp mixed spice
+- 1 tsp baking powder",,,,,
+SL180,Rulan Cake,Snack,Vegetarian,8,197,695,13.9,87.4,33.0,2.7,egg; dairy; gluten; tree_nut,,high,"- 500g semolina (rulang)
+- 300g sugar
+- 4 eggs
+- 250g butter
+- 1 cup milk
+- 1/2 cup cashews, chopped
+- 1 tsp baking powder
+- 1 tsp vanilla or rosewater
+- 1/2 tsp mixed spice",,,,,
+SL181,Kola Kanda (Herbal Rice Porridge),Breakfast,Vegan,1,576,281,5.0,44.5,8.8,1.5,coconut,,high,"- 1/4 cup rice
+- 1 1/2 cups water
+- A large handful of gotukola (or other herbal greens)
+- 1/2 cup thin coconut milk
+- Salt, to taste
+- A squeeze of lime (optional)",,,,,
+SL182,Rice Kanda,Breakfast,Vegan,2,412,184,3.4,40.4,0.3,0.7,,,high,"- 1/2 cup rice
+- 3 cups water or thin coconut milk
+- Salt, to taste
+- 1-2 curry leaves (optional)",,,,,
+SL183,Kurakkan Roti,Breakfast,Vegan,1,76,257,5.1,49.0,4.1,8.2,coconut,,high,"- 1/2 cup kurakkan (finger millet) flour
+- 2 tbsp grated coconut
+- Pinch of salt
+- Warm water, as needed",,,,,
+SL184,Red Rice Congee,Breakfast,Vegan,2,412,184,3.9,38.9,1.4,1.8,,,high,"- 1/2 cup red rice
+- 3 cups water
+- Salt, to taste
+- 1-2 curry leaves (optional)",,,,,
+SL185,King Coconut Water,Snack,Vegan,1,350,88,1.8,17.5,1.8,1.8,coconut,,high,- 1 king coconut (thambili),,,,,
+SL186,Faluda,Snack,Vegetarian,1,281,538,14.5,70.9,23.1,8.6,dairy; gluten; tree_nut,diet_label_corrected; assumed_quantities,low,"- 2 tbsp basil/sabja seeds, soaked in water
+- 2 tbsp rose syrup
+- 1/2 cup milk, chilled
+- A few strands of cooked vermicelli or jelly cubes
+- A scoop of vanilla or faluda ice cream
+- Chopped nuts, for garnish",,,,,
+SL187,Belimal Tea,Snack,Vegetarian,2,246,15,0.0,4.1,0.0,0.0,,diet_label_corrected; assumed_quantities,low,"- 1 tbsp dried beli (bael) flowers
+- 2 cups water
+- Honey or sugar, to taste (optional)",,,,,
+SL188,Ranawara Herbal Tea,Snack,Vegetarian,2,246,15,0.0,4.1,0.0,0.0,,diet_label_corrected; assumed_quantities,low,"- 1 tbsp dried ranawara flowers
+- 2 cups water
+- Honey, to taste (optional)",,,,,
+SL189,Thambili Juice,Snack,Vegan,2,265,66,1.3,13.3,1.3,1.3,coconut,assumed_quantities,low,"- Flesh and water of 1-2 king coconuts
+- Ice
+- A squeeze of lime (optional)",,,,,
+SL190,Traditional Dried Sprats Curry,Dinner,Pescatarian,2,269,420,29.4,13.8,28.8,3.7,fish; coconut,,high,"- 87g Dried Sprats (Halmasso), rinsed
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL191,Negombo-style Carrot Curry,Lunch,Vegan,4,318,309,3.9,23.3,24.0,6.3,coconut,,high,"- 450g Carrot, cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL192,Low-Country Sarana Leaves Mallung,Lunch,Vegan,3,178,249,4.8,12.8,20.8,5.7,mustard; coconut,,high,"- 300g Sarana Leaves, washed and very finely shredded
+- 1 small onion, finely chopped
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1/2 tsp turmeric powder
+- 1 tsp mustard seeds
+- 1 1/4 cups fresh scraped/grated coconut
+- 2 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL193,Traditional Young Jackfruit Curry,Dinner,Vegan,2,350,352,5.8,26.3,26.6,7.4,coconut,,high,"- 250g Young Jackfruit (Polos), cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL194,Negombo-style Beef Curry,Lunch,Non-Vegetarian,2,350,539,28.3,13.8,42.5,3.7,coconut,,high,"- 250g Beef, cut into medium pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL195,Jaffna-style Chicken Curry,Dinner,Non-Vegetarian,4,318,424,26.6,12.5,30.5,3.2,coconut,,high,"- 450g Chicken, cut into medium pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL196,Classic Fish Curry,Lunch,Pescatarian,2,350,427,33.3,13.8,27.5,3.7,fish; coconut,,high,"- 250g Fish (Tuna), cut into medium pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL197,Coastal Pumpkin Curry,Dinner,Vegan,3,424,389,5.4,26.5,31.9,5.0,coconut,,high,"- 450g Pumpkin (Wattakka), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL198,Estate-style Dried Sprats Curry,Dinner,Pescatarian,4,243,380,26.4,12.4,26.1,3.2,fish; coconut,,high,"- 157g Dried Sprats (Halmasso), rinsed
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL199,Low-Country Egg Curry,Dinner,Vegetarian,2,302,397,12.8,14.5,33.4,3.7,egg; coconut,,high,"- 3 eggs, hard-boiled, peeled and lightly slit or scored
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL200,Homestyle Mukunuwenna Mallung,Lunch,Vegan,3,178,264,6.5,15.8,21.3,5.7,mustard; coconut,,high,"- 300g Mukunuwenna, washed and very finely shredded
+- 1 small onion, finely chopped
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1/2 tsp turmeric powder
+- 1 tsp mustard seeds
+- 1 1/4 cups fresh scraped/grated coconut
+- 2 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL201,Classic Manioc Curry,Lunch,Vegan,3,422,589,6.0,73.5,32.2,6.9,coconut,,high,"- 450g Manioc (Kappa), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL202,Grandma's Carrot Curry,Lunch,Vegan,3,423,411,5.2,31.0,32.0,8.4,coconut,,high,"- 450g Carrot, cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL203,Grandma's Beetroot Curry,Dinner,Vegan,2,350,343,5.3,25.8,26.5,7.2,coconut,,high,"- 250g Beetroot, cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL204,Traditional Pumpkin Curry,Lunch,Vegan,2,350,322,4.5,21.9,26.4,4.3,coconut,,high,"- 250g Pumpkin (Wattakka), cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL205,Estate-style Crab Curry,Dinner,Pescatarian,4,317,360,23.2,12.4,24.9,3.2,shellfish; coconut,,high,"- 450g Crab, cut into cleaned, cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL206,Homestyle Drumstick Curry,Dinner,Vegan,2,352,336,5.9,24.6,26.5,7.7,coconut,,high,"- 250g Drumstick (Murunga), cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL207,Southern-style Okra Curry,Dinner,Vegan,3,423,399,6.7,27.8,32.0,9.0,coconut,,high,"- 450g Okra (Bandakka), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL208,Southern-style Tofu Curry,Lunch,Vegan,2,325,433,20.3,16.8,35.2,5.7,soy; coconut,,high,"- 200g firm Tofu, cubed
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL209,Coastal Potato Curry,Dinner,Vegan,4,316,349,5.1,31.5,23.9,5.6,coconut,,high,"- 450g Potato (Ala), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL210,Village-style Okra Curry,Dinner,Vegan,3,422,399,6.7,27.7,32.0,9.0,coconut,,high,"- 450g Okra (Bandakka), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL211,Estate-style Mutton Curry,Lunch,Non-Vegetarian,4,317,465,25.4,12.4,36.2,3.2,coconut,,high,"- 450g Mutton, cut into medium pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL212,Kandyan-style Brinjal Curry,Dinner,Vegan,2,352,321,4.6,21.5,26.5,7.5,coconut,,high,"- 250g Brinjal (Eggplant), cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL213,Traditional Fish Curry,Lunch,Pescatarian,4,318,387,29.9,12.5,24.9,3.2,fish; coconut,,high,"- 450g Fish (Tuna), cut into medium pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL214,Homestyle Jackfruit Seed Curry,Dinner,Vegan,3,424,628,13.8,73.7,32.3,6.5,coconut,,high,"- 450g Jackfruit Seed (Kos Ata), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL215,Kandyan-style Tofu Curry,Lunch,Vegan,2,325,433,20.3,16.8,35.2,5.7,soy; coconut,,high,"- 200g firm Tofu, cubed
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL216,Jaffna-style Okra Curry,Dinner,Vegan,3,424,400,6.8,28.0,32.0,9.0,coconut,,high,"- 450g Okra (Bandakka), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL217,Homestyle Snake Gourd Curry,Lunch,Vegan,2,350,312,4.0,17.9,26.6,4.4,coconut,,high,"- 250g Snake Gourd (Pathola), cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL218,Jaffna-style Green Mango Curry,Lunch,Vegan,4,317,330,3.8,29.3,24.2,5.0,coconut,,high,"- 450g Green Mango, cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL219,Kandyan-style Okra Curry,Dinner,Vegan,4,316,299,5.0,20.8,24.0,6.8,coconut,,high,"- 450g Okra (Bandakka), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL220,Kandyan-style Pork Curry,Dinner,Non-Vegetarian,4,317,500,23.2,12.4,40.7,3.2,coconut,,high,"- 450g Pork, cut into medium pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL221,Kandyan-style Potato Curry,Lunch,Vegan,4,318,349,5.2,31.7,23.9,5.7,coconut,,high,"- 450g Potato (Ala), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL222,Kandyan-style Carrot Curry,Dinner,Vegan,2,350,340,4.4,25.8,26.5,7.2,coconut,,high,"- 250g Carrot, cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL223,Estate-style Gotukola Mallung,Dinner,Vegan,3,175,248,3.8,13.5,20.7,5.7,mustard; coconut,,high,"- 300g Gotukola, washed and very finely shredded
+- 1 small onion, finely chopped
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1/2 tsp turmeric powder
+- 1 tsp mustard seeds
+- 1 1/4 cups fresh scraped/grated coconut
+- 2 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL224,Coastal Tofu Curry,Dinner,Vegan,4,280,370,15.7,14.7,30.5,4.7,soy; coconut,,high,"- 300g firm Tofu, cubed
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL225,Homestyle Spinach Mallung,Lunch,Vegan,3,175,241,4.7,12.1,20.9,5.9,mustard; coconut,,high,"- 300g Spinach (Nivithi), washed and very finely shredded
+- 1 small onion, finely chopped
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1/2 tsp turmeric powder
+- 1 tsp mustard seeds
+- 1 1/4 cups fresh scraped/grated coconut
+- 2 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL226,Low-Country Green Mango Curry,Dinner,Vegan,3,424,440,5.1,39.2,32.3,6.6,coconut,,high,"- 450g Green Mango, cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL227,Grandma's Dried Fish Curry,Dinner,Pescatarian,3,324,501,36.8,16.5,33.3,4.2,fish; coconut,,high,"- 157g Dried Fish (Karawala), rinsed
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL228,Traditional Pork Curry,Lunch,Non-Vegetarian,4,317,500,23.2,12.4,40.7,3.2,coconut,,high,"- 450g Pork, cut into medium pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL229,Jaffna-style Pumpkin Curry,Dinner,Vegan,4,317,292,4.0,19.8,23.9,3.7,coconut,,high,"- 450g Pumpkin (Wattakka), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL230,Low-Country Pumpkin Curry,Lunch,Vegan,2,352,322,4.6,22.1,26.4,4.3,coconut,,high,"- 250g Pumpkin (Wattakka), cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL231,Jaffna-style Beef Curry,Dinner,Non-Vegetarian,2,350,539,28.3,13.8,42.5,3.7,coconut,,high,"- 250g Beef, cut into medium pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL232,Coastal Dried Fish Curry,Dinner,Pescatarian,2,269,415,30.7,13.8,27.5,3.7,fish; coconut,,high,"- 87g Dried Fish (Karawala), rinsed
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL233,Coastal Brinjal Curry,Lunch,Vegan,4,316,290,4.0,19.1,24.0,6.5,coconut,,high,"- 450g Brinjal (Eggplant), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL234,Traditional Tofu Curry,Lunch,Vegan,2,327,434,20.3,17.0,35.2,5.7,soy; coconut,,high,"- 200g firm Tofu, cubed
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL235,Negombo-style Soya Meat Curry,Dinner,Vegan,2,327,635,55.3,47.0,27.2,21.7,soy; coconut,,high,"- 200g dried Soya Meat chunks, soaked in hot water 10 minutes and squeezed dry
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL236,Classic Snake Gourd Curry,Dinner,Vegan,4,316,282,3.6,16.1,24.1,3.8,coconut,,high,"- 450g Snake Gourd (Pathola), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL237,Negombo-style Fish Curry,Lunch,Pescatarian,4,316,386,29.9,12.4,24.9,3.2,fish; coconut,,high,"- 450g Fish (Tuna), cut into medium pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL238,Southern-style Chickpea Curry,Lunch,Vegan,3,338,459,9.8,34.5,33.5,9.3,coconut,,high,"- 200g Chickpea (Kadala), soaked 1-2 hours and drained
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL239,Village-style Sarana Leaves Mallung,Dinner,Vegan,4,132,186,3.6,9.4,15.6,4.3,mustard; coconut,,high,"- 300g Sarana Leaves, washed and very finely shredded
+- 1 small onion, finely chopped
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1/2 tsp turmeric powder
+- 1 tsp mustard seeds
+- 1 1/4 cups fresh scraped/grated coconut
+- 2 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL240,Coastal Elumas Curry,Lunch,Vegan,2,352,440,8.3,45.2,26.6,7.5,coconut,,high,"- 250g Elumas (Jackfruit Seed & Skin), cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL241,Traditional Prawns Curry,Dinner,Pescatarian,4,316,358,25.4,12.4,24.4,3.2,shellfish; coconut,,high,"- 450g Prawns, cut into cleaned and deveined
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL242,Homestyle Green Mango Curry,Lunch,Vegan,3,422,439,5.1,39.0,32.3,6.6,coconut,,high,"- 450g Green Mango, cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL243,Grandma's Mushroom Curry,Lunch,Vegan,3,424,383,8.6,21.7,32.2,5.7,coconut,,high,"- 450g Mushroom, cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL244,Homestyle Soya Meat Curry,Lunch,Vegan,3,374,695,55.9,49.7,32.7,22.2,soy; coconut,,high,"- 300g dried Soya Meat chunks, soaked in hot water 10 minutes and squeezed dry
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL245,Classic Okra Curry,Dinner,Vegan,3,422,399,6.7,27.7,32.0,9.0,coconut,,high,"- 450g Okra (Bandakka), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL246,Homestyle Cashew Nut Curry,Lunch,Vegan,4,243,470,9.7,23.8,40.3,4.4,tree_nut; coconut,,high,"- 150g Cashew Nut, soaked 30 minutes
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL247,Village-style Snake Gourd Curry,Lunch,Vegan,3,424,377,4.8,21.7,32.2,5.1,coconut,,high,"- 450g Snake Gourd (Pathola), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL248,Low-Country Gotukola Mallung,Dinner,Vegan,4,133,187,2.9,10.2,15.5,4.3,mustard; coconut,,high,"- 300g Gotukola, washed and very finely shredded
+- 1 small onion, finely chopped
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1/2 tsp turmeric powder
+- 1 tsp mustard seeds
+- 1 1/4 cups fresh scraped/grated coconut
+- 2 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL249,Jaffna-style Winged Bean Curry,Lunch,Vegan,3,422,423,14.4,22.9,33.1,8.7,coconut,,high,"- 450g Winged Bean (Dara Dambala), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL250,Low-Country Cabbage Mallung,Dinner,Vegan,2,185,215,3.0,15.1,17.1,6.0,mustard; coconut,,high,"- 200g Cabbage, washed and very finely shredded
+- 1 small onion, finely chopped
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1/4 tsp turmeric powder
+- 1/2 tsp mustard seeds
+- 3/4 cups fresh scraped/grated coconut
+- 1 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL251,Classic Pumpkin Curry,Lunch,Vegan,4,317,292,4.0,19.8,23.9,3.7,coconut,,high,"- 450g Pumpkin (Wattakka), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL252,Low-Country Breadfruit Curry,Lunch,Vegan,2,350,418,4.6,47.5,26.5,9.8,coconut,,high,"- 250g Breadfruit (Del), cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL253,Coastal Young Jackfruit Curry,Dinner,Vegan,2,352,352,5.8,26.5,26.6,7.5,coconut,,high,"- 250g Young Jackfruit (Polos), cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL254,Village-style Green Mango Curry,Lunch,Vegan,3,422,439,5.1,39.0,32.3,6.6,coconut,,high,"- 450g Green Mango, cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL255,Classic Spinach Mallung,Dinner,Vegan,2,185,213,4.6,12.9,17.4,5.7,mustard; coconut,,high,"- 200g Spinach (Nivithi), washed and very finely shredded
+- 1 small onion, finely chopped
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1/4 tsp turmeric powder
+- 1/2 tsp mustard seeds
+- 3/4 cups fresh scraped/grated coconut
+- 1 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL256,Traditional Soya Meat Curry,Dinner,Vegan,4,280,521,41.9,37.2,24.5,16.7,soy; coconut,,high,"- 300g dried Soya Meat chunks, soaked in hot water 10 minutes and squeezed dry
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL257,Village-style Crab Curry,Lunch,Pescatarian,3,423,480,30.9,16.6,33.2,4.2,shellfish; coconut,,high,"- 450g Crab, cut into cleaned, cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL258,Coastal Manioc Curry,Lunch,Vegan,3,422,589,6.0,73.5,32.2,6.9,coconut,,high,"- 450g Manioc (Kappa), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL259,Kandyan-style Pumpkin Curry,Lunch,Vegan,3,422,388,5.4,26.2,31.9,5.0,coconut,,high,"- 450g Pumpkin (Wattakka), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL260,Grandma's Soya Meat Curry,Lunch,Vegan,4,279,521,41.9,37.1,24.5,16.7,soy; coconut,,high,"- 300g dried Soya Meat chunks, soaked in hot water 10 minutes and squeezed dry
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL261,Village-style Carrot Curry,Lunch,Vegan,3,423,411,5.2,31.0,32.0,8.4,coconut,,high,"- 450g Carrot, cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL262,Jaffna-style Egg Curry,Dinner,Vegetarian,2,302,397,12.8,14.5,33.4,3.7,egg; coconut,,high,"- 3 eggs, hard-boiled, peeled and lightly slit or scored
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL263,Traditional Mushroom Curry,Lunch,Vegan,2,350,317,7.1,17.9,26.6,4.9,coconut,,high,"- 250g Mushroom, cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL264,Village-style Beef Curry,Dinner,Non-Vegetarian,2,350,539,28.3,13.8,42.5,3.7,coconut,,high,"- 250g Beef, cut into medium pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL265,Traditional Cashew Nut Curry,Lunch,Vegan,4,243,470,9.7,23.8,40.3,4.4,tree_nut; coconut,,high,"- 150g Cashew Nut, soaked 30 minutes
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL266,Kandyan-style Jackfruit Seed Curry,Lunch,Vegan,3,422,627,13.8,73.5,32.3,6.5,coconut,,high,"- 450g Jackfruit Seed (Kos Ata), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL267,Traditional Kankun Mallung,Lunch,Vegan,3,177,242,4.7,12.3,20.9,5.9,mustard; coconut,,high,"- 300g Kankun (Water Spinach), washed and very finely shredded
+- 1 small onion, finely chopped
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1/2 tsp turmeric powder
+- 1 tsp mustard seeds
+- 1 1/4 cups fresh scraped/grated coconut
+- 2 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL268,Grandma's Prawns Curry,Lunch,Pescatarian,3,423,477,33.9,16.6,32.5,4.2,shellfish; coconut,,high,"- 450g Prawns, cut into cleaned and deveined
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL269,Low-Country Ash Plantain Curry,Lunch,Vegan,4,280,354,3.9,36.4,24.1,4.9,coconut,,high,"- 300g Ash Plantain (Alu Kesel), washed and very finely shredded
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL270,Coastal Snake Gourd Curry,Lunch,Vegan,2,350,312,4.0,17.9,26.6,4.4,coconut,,high,"- 250g Snake Gourd (Pathola), cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL271,Southern-style Mushroom Curry,Lunch,Vegan,2,352,317,7.2,18.1,26.6,5.0,coconut,,high,"- 250g Mushroom, cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL272,Coastal Chicken Curry,Lunch,Non-Vegetarian,4,318,424,26.6,12.5,30.5,3.2,coconut,,high,"- 450g Chicken, cut into medium pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL273,Jaffna-style Sarana Leaves Mallung,Dinner,Vegan,3,177,249,4.8,12.7,20.8,5.7,mustard; coconut,,high,"- 300g Sarana Leaves, washed and very finely shredded
+- 1 small onion, finely chopped
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1/2 tsp turmeric powder
+- 1 tsp mustard seeds
+- 1 1/4 cups fresh scraped/grated coconut
+- 2 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL274,Homestyle Beef Curry,Dinner,Non-Vegetarian,2,352,540,28.3,14.0,42.5,3.7,coconut,,high,"- 250g Beef, cut into medium pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL275,Estate-style Winged Bean Curry,Dinner,Vegan,2,350,350,12.0,19.2,27.4,7.4,coconut,,high,"- 250g Winged Bean (Dara Dambala), cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL276,Negombo-style Beetroot Curry,Lunch,Vegan,2,350,343,5.3,25.8,26.5,7.2,coconut,,high,"- 250g Beetroot, cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL277,Traditional Winged Bean Curry,Dinner,Vegan,4,318,318,10.8,17.4,24.8,6.6,coconut,,high,"- 450g Winged Bean (Dara Dambala), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL278,Jaffna-style Carrot Curry,Dinner,Vegan,4,317,309,3.9,23.2,24.0,6.3,coconut,,high,"- 450g Carrot, cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL279,Kandyan-style Green Beans Curry,Lunch,Vegan,4,317,297,4.9,20.3,24.0,6.2,coconut,,high,"- 450g Green Beans (Bonchi), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL280,Village-style Soya Meat Curry,Lunch,Vegan,4,281,522,41.9,37.3,24.5,16.7,soy; coconut,,high,"- 300g dried Soya Meat chunks, soaked in hot water 10 minutes and squeezed dry
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL281,Classic Mutton Curry,Dinner,Non-Vegetarian,3,423,620,33.9,16.6,48.2,4.2,coconut,,high,"- 450g Mutton, cut into medium pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL282,Jaffna-style Pork Curry,Lunch,Non-Vegetarian,3,424,667,30.9,16.7,54.2,4.2,coconut,,high,"- 450g Pork, cut into medium pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL283,Low-Country Bitter Gourd Curry,Dinner,Vegan,4,317,282,4.0,16.6,24.0,6.3,coconut,,high,"- 450g Bitter Gourd (Karawila), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL284,Estate-style Cabbage Mallung,Lunch,Vegan,3,177,244,3.1,14.5,20.6,6.2,mustard; coconut,,high,"- 300g Cabbage, washed and very finely shredded
+- 1 small onion, finely chopped
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1/2 tsp turmeric powder
+- 1 tsp mustard seeds
+- 1 1/4 cups fresh scraped/grated coconut
+- 2 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL285,Grandma's Pineapple Curry,Dinner,Vegan,3,423,425,4.6,36.1,31.9,6.3,coconut,,high,"- 450g Pineapple, cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL286,Estate-style Ash Plantain Curry,Dinner,Vegan,4,281,354,3.9,36.5,24.1,4.9,coconut,,high,"- 300g Ash Plantain (Alu Kesel), washed and very finely shredded
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL287,Estate-style Green Mango Curry,Lunch,Vegan,2,352,365,4.3,32.7,26.7,5.7,coconut,,high,"- 250g Green Mango, cut into curry pieces
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL288,Traditional Snake Gourd Curry,Lunch,Vegan,3,422,376,4.8,21.4,32.2,5.1,coconut,,high,"- 450g Snake Gourd (Pathola), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL289,Southern-style Prawns Curry,Lunch,Pescatarian,3,424,478,33.9,16.7,32.5,4.2,shellfish; coconut,,high,"- 450g Prawns, cut into cleaned and deveined
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL290,Classic Tofu Curry,Lunch,Vegan,2,325,433,20.3,16.8,35.2,5.7,soy; coconut,,high,"- 200g firm Tofu, cubed
+- 1 medium onion, sliced
+- 3 cloves garlic, minced
+- 1/2-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 1 sprig curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 1 1/2 tsp roasted curry powder
+- 1/4 tsp turmeric powder
+- 200ml thin coconut milk (second extract)
+- 100ml thick coconut milk (first extract)
+- 1 tbsp coconut oil
+- Salt, to taste",,,,,
+SL291,Classic Mukunuwenna Mallung,Lunch,Vegan,3,178,264,6.5,15.8,21.3,5.7,mustard; coconut,,high,"- 300g Mukunuwenna, washed and very finely shredded
+- 1 small onion, finely chopped
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1/2 tsp turmeric powder
+- 1 tsp mustard seeds
+- 1 1/4 cups fresh scraped/grated coconut
+- 2 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL292,Negombo-style Spinach Mallung,Lunch,Vegan,3,178,242,4.7,12.4,20.9,5.9,mustard; coconut,,high,"- 300g Spinach (Nivithi), washed and very finely shredded
+- 1 small onion, finely chopped
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1/2 tsp turmeric powder
+- 1 tsp mustard seeds
+- 1 1/4 cups fresh scraped/grated coconut
+- 2 tbsp coconut oil
+- Salt, to taste
+- 1/2-1 lime, juiced",,,,,
+SL293,Grandma's Mutton Curry,Dinner,Non-Vegetarian,4,317,465,25.4,12.4,36.2,3.2,coconut,,high,"- 450g Mutton, cut into medium pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL294,Kandyan-style Fish Curry,Dinner,Pescatarian,4,317,386,29.9,12.4,24.9,3.2,fish; coconut,,high,"- 450g Fish (Tuna), cut into medium pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL295,Homestyle Pineapple Curry,Lunch,Vegan,3,422,424,4.6,36.0,31.9,6.3,coconut,,high,"- 450g Pineapple, cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL296,Coastal Soya Meat Curry,Lunch,Vegan,4,281,522,41.9,37.3,24.5,16.7,soy; coconut,,high,"- 300g dried Soya Meat chunks, soaked in hot water 10 minutes and squeezed dry
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL297,Coastal Mutton Curry,Dinner,Non-Vegetarian,3,424,620,33.9,16.7,48.2,4.2,coconut,,high,"- 450g Mutton, cut into medium pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 3 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL298,Estate-style Young Jackfruit Curry,Lunch,Vegan,3,423,425,6.9,31.6,32.2,8.7,coconut,,high,"- 450g Young Jackfruit (Polos), cut into curry pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL299,Homestyle Cuttlefish Curry,Lunch,Pescatarian,3,423,468,27.9,17.8,32.8,4.2,mollusc; coconut,,high,"- 450g Cuttlefish, cut into cleaned, cut into rings/pieces
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 2 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
+SL300,Traditional Egg Curry,Dinner,Vegetarian,4,266,351,10.8,12.8,29.7,3.2,egg; coconut,,high,"- 5 eggs, hard-boiled, peeled and lightly slit or scored
+- 2 medium onions, sliced
+- 5 cloves garlic, minced
+- 1-inch piece ginger, minced
+- 1 green chilies, slit lengthwise
+- 2 sprigs curry leaves
+- 1 piece rampe (pandan) leaf
+- 1 small cinnamon stick
+- 2 1/2 tsp roasted curry powder
+- 1/2 tsp turmeric powder
+- 350ml thin coconut milk (second extract)
+- 175ml thick coconut milk (first extract)
+- 2 tbsp coconut oil
+- Salt, to taste",,,,,
