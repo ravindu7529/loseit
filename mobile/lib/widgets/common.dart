@@ -591,3 +591,36 @@ class ModelSourceBanner extends StatelessWidget {
     );
   }
 }
+
+/// Colour for a planner safety tier, used everywhere a tier is shown so
+/// "assertive" always looks the same.
+Color tierColorOf(String tier) => switch (tier) {
+      'gentle' => const Color(0xFF2E7D5B),
+      'standard' => AppColors.primary,
+      'assertive' => AppColors.accent,
+      'maintain' => AppColors.textSecondary,
+      _ => AppColors.danger,
+    };
+
+/// Small badge naming the planner tier (Gentle / Standard / Assertive ...).
+class TierBadge extends StatelessWidget {
+  const TierBadge({super.key, required this.tier, required this.label});
+
+  final String tier;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = tierColorOf(tier);
+    return Pill(
+      '$label pace',
+      background: c.withValues(alpha: 0.12),
+      foreground: c,
+      icon: tier == 'infeasible'
+          ? Icons.block_rounded
+          : tier == 'assertive'
+              ? Icons.warning_amber_rounded
+              : Icons.speed_rounded,
+    );
+  }
+}

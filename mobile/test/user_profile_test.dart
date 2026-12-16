@@ -34,7 +34,7 @@ void main() {
       expect(p.bmr, closeTo(1420.25, 0.001));
     });
 
-    test("'Other' uses the lower (female) constant as the safer estimate", () {
+    test("'Other' uses the midpoint of the male and female constants", () {
       const other = UserProfile(
         age: 30,
         gender: 'Other',
@@ -55,13 +55,15 @@ void main() {
         dietaryPref: 'Vegan',
         spicePref: 'Hot',
       );
-      expect(other.bmr, female.bmr);
+      // female constant is -161, male +5, midpoint -78: 83 kcal above female
+      expect(other.bmr, closeTo(female.bmr + 83, 0.001));
     });
   });
 
   group('calorie targets', () {
-    test('applies the activity multiplier then a 500 kcal deficit', () {
-      const p = UserProfile(
+    test('target comes from the goal date, not a fixed deficit', () {
+      final p = UserProfile(
+        goalDate: DateTime.now().add(const Duration(days: 70)),
         age: 30,
         gender: 'Male',
         heightCm: 180,
@@ -72,8 +74,10 @@ void main() {
         spicePref: 'Medium',
       );
       expect(p.maintenanceCalories, closeTo(1780 * 1.55, 0.001));
-      expect(p.dailyCalorieTarget, closeTo(1780 * 1.55 - 500, 0.001));
-      expect(p.perMealTarget, closeTo(p.dailyCalorieTarget * 0.30, 0.001));
+      // 5 kg x 7700 kcal / 70 days = 550 kcal/day deficit
+      expect(p.dailyCalorieTarget, closeTo(1780 * 1.55 - 550, 1));
+      expect(p.energyPlan().tier, 'standard');
+      expect(p.perMealTarget, closeTo(p.dailyCalorieTarget * 0.30, 0.5));
     });
 
     test('never drops below the safe floor', () {

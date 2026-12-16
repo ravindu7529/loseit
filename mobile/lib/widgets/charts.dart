@@ -185,34 +185,66 @@ class WeightBarChart extends StatelessWidget {
     final range = (maxV - minV).abs() < 0.6 ? 0.6 : (maxV - minV);
     final floor = minV - range * 0.35;
 
+    const gap = 8.0;
+    const maxBarWidth = 32.0;
+
     return SizedBox(
       height: height,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          for (var i = 0; i < values.length; i++) ...[
-            Expanded(
-              child: TweenAnimationBuilder<double>(
-                tween: Tween(
-                  begin: 0,
-                  end: ((values[i] - floor) / (maxV - floor)).clamp(0.15, 1.0),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          // Cap bar width so one or two weigh-ins don't render as a
+          // full-width slab.
+          final n = values.length;
+          final barWidth = ((constraints.maxWidth - gap * (n - 1)) / n)
+              .clamp(4.0, maxBarWidth);
+          final bars = Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              for (var i = 0; i < n; i++) ...[
+                TweenAnimationBuilder<double>(
+                  tween: Tween(
+                    begin: 0,
+                    end: n == 1
+                        ? 0.6
+                        : ((values[i] - floor) / (maxV - floor))
+                            .clamp(0.15, 1.0),
+                  ),
+                  duration: Duration(milliseconds: 450 + i * 60),
+                  curve: Curves.easeOutCubic,
+                  builder: (context, t, _) => Container(
+                    width: barWidth,
+                    height: height * t,
+                    decoration: BoxDecoration(
+                      color: i == n - 1 ? AppColors.primary : AppColors.mint,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                  ),
                 ),
-                duration: Duration(milliseconds: 450 + i * 60),
-                curve: Curves.easeOutCubic,
-                builder: (context, t, _) => Container(
-                  height: height * t,
-                  decoration: BoxDecoration(
-                    color: i == values.length - 1
-                        ? AppColors.primary
-                        : AppColors.mint,
-                    borderRadius: BorderRadius.circular(6),
+                if (i != n - 1) const SizedBox(width: gap),
+              ],
+            ],
+          );
+          if (n > 1) {
+            return Align(alignment: Alignment.bottomCenter, child: bars);
+          }
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Log another weigh-in to see your trend',
+                    style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ),
               ),
-            ),
-            if (i != values.length - 1) const SizedBox(width: 8),
-          ],
-        ],
+              const SizedBox(width: 12),
+              bars,
+            ],
+          );
+        },
       ),
     );
   }

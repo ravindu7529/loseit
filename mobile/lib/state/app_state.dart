@@ -6,6 +6,7 @@ import '../models/tracking.dart';
 import '../models/user_profile.dart';
 import '../services/assistant_service.dart';
 import '../services/auth_service.dart';
+import '../services/energy_planner.dart';
 import '../services/personalization_service.dart';
 import '../services/recipe_service.dart';
 import '../services/storage_service.dart';
@@ -57,6 +58,14 @@ class AppState extends ChangeNotifier {
 
   UserProfile _profile = UserProfile.initial();
   UserProfile get profile => _profile;
+
+  /// Today's timeline-aware plan. Every calorie figure on screen comes
+  /// from here so the dashboard, recipes and progress pages agree.
+  EnergyPlan get plan => _profile.energyPlan();
+
+  /// Outcome of the most recent weekly re-plan, shown on the dashboard.
+  ReplanResult? _lastReplan;
+  ReplanResult? get lastReplan => _lastReplan;
 
   List<Recipe> _allRecipes = const [];
   List<Recipe> get allRecipes => _allRecipes;
@@ -169,6 +178,8 @@ class AppState extends ChangeNotifier {
           ));
           await _storage.saveWeights(_userId, _weights);
         }
+
+        if (_onboarded) await maybeReplan();
 
         // Trigger background sync with backend for registered users
         if (!_isGuest && !_userId!.startsWith('guest')) {
@@ -667,10 +678,10 @@ class AppState extends ChangeNotifier {
   double get fatToday => todaysMeals.fold(0.0, (s, m) => s + m.fat);
 
   int get caloriesRemainingToday =>
-      _profile.dailyCalorieTarget.round() - caloriesConsumedToday;
+      plan.dailyTargetKcal - caloriesConsumedToday;
 
   double get calorieProgress {
-    final target = _profile.dailyCalorieTarget;
+    final target = plan.dailyTargetKcal;
     if (target <= 0) return 0;
     return (caloriesConsumedToday / target).clamp(0.0, 1.0);
   }
@@ -755,9 +766,10 @@ class AppState extends ChangeNotifier {
       unawaited(_auth.saveWeight(_userId!, entry));
     }
 
-    // Keep profile in step
+    // Keep profile in step, then see if a weekly re-plan is due.
     _profile = _profile.copyWith(weightKg: kg);
     await _storage.saveProfile(_userId, _profile);
+    await maybeReplan();
     if (_userId != null && !_isGuest && !_userId!.startsWith('guest')) {
       unawaited(_auth.saveUserProfile(_userId!, _profile));
     }
@@ -765,6 +777,58 @@ class AppState extends ChangeNotifier {
     notifyListeners();
     await refreshRecommendations();
   }
+
+  // -------------------- weekly re-planning --------------------
+
+  /// Calories logged per calendar day, used by the re-planner's "intake"
+  /// method when meals were logged on most days.
+  Map<DateTime, double> get dailyIntake {
+    final out = <DateTime, double>{};
+    for (final m in _meals) {
+      final d = EnergyPlanner.day(m.loggedAt);
+      out[d] = (out[d] ?? 0) + m.calories;
+    }
+    return out;
+  }
+
+  /// Re-estimates maintenance energy from the weight trend at most once a
+  /// week (proposal section 3.3.2). Safe to call any time: it does nothing
+  /// until there are two weeks of weigh-ins, and the planner's floors and
+  /// rate cap still apply to the new target.
+  Future<void> maybeReplan({bool force = false}) async {
+    final now = DateTime.now();
+    final last = _profile.lastReplanAt;
+    if (!force && last != null && now.difference(last).inDays < 7) return;
+
+    final result = EnergyPlanner.replan(
+      _profile.plannerProfile,
+      _profile.goalDateOrDefault(now),
+      now,
+      weighIns: [for (final w in _weights) (w.recordedAt, w.weightKg)],
+      dailyIntake: dailyIntake,
+      previousAdjustment: _profile.tdeeAdjustment,
+      acknowledgedAssertive: _profile.acknowledgedAssertive,
+    );
+    _lastReplan = result;
+    if (!result.applied) {
+      notifyListeners();
+      return;
+    }
+    _profile = _profile.copyWith(
+      tdeeAdjustment: result.tdeeAdjustmentKcal.toDouble(),
+      lastReplanAt: now,
+    );
+    await _storage.saveProfile(_userId, _profile);
+    if (_userId != null && !_isGuest && !_userId!.startsWith('guest')) {
+      unawaited(_auth.saveUserProfile(_userId!, _profile));
+    }
+    notifyListeners();
+  }
+
+  /// Calories logged today in one meal slot.
+  int caloriesInSlotToday(String slot) => todaysMeals
+      .where((m) => m.mealType == slot)
+      .fold(0, (sum, m) => sum + m.calories);
 
   // -------------------- favourites --------------------
 

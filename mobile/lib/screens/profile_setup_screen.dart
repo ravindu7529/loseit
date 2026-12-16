@@ -3,13 +3,20 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../models/user_profile.dart';
+import '../services/energy_planner.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 
-/// Collects the inputs the recommender needs: age, gender, height,
-/// weight, target weight, activity level, dietary preference and spice
-/// preference. These map one-to-one onto the model's input features.
+/// Onboarding / profile editing in five steps:
+///
+///  0. Safety screening (proposal section 3.5) - adults only, and not for
+///     pregnancy, eating disorders or conditions needing a supervised diet.
+///  1. Body: age, sex, height, weight, activity.
+///  2. Goal & timeline: target weight and goal date, with a live preview of
+///     the timeline-aware plan (tier, daily target, earliest safe date).
+///  3. Diet and spice preference.
+///  4. Allergies and foods to avoid.
 class ProfileSetupScreen extends StatefulWidget {
   const ProfileSetupScreen({super.key, this.isEditing = false});
 
@@ -25,7 +32,8 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   final _formKey = GlobalKey<FormState>();
   final _pageController = PageController();
 
-  int _currentStep = 0; // 0: Body & Goals, 1: Diet & Spice, 2: Allergies & Avoidances
+  static const int _lastStep = 4;
+  int _currentStep = 0;
 
   late TextEditingController _age;
   late TextEditingController _height;
@@ -37,6 +45,13 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   late String _activity;
   late String _diet;
   late String _spice;
+
+  DateTime? _goalDate;
+  bool _ackAssertive = false;
+  bool _pregnant = false;
+  bool _eatingDisorder = false;
+  bool _medical = false;
+  bool _disclaimer = false;
 
   bool _busy = false;
 
@@ -66,6 +81,87 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     _activity = p.activityLevel;
     _diet = p.dietaryPref;
     _spice = p.spicePref;
+    _goalDate = p.goalDate;
+    _ackAssertive = p.acknowledgedAssertive;
+    _pregnant = p.isPregnantOrBreastfeeding;
+    _eatingDisorder = p.hasEatingDisorder;
+    _medical = p.hasMedicalCondition;
+    _disclaimer = p.acceptedDisclaimer;
+    for (final c in [_age, _height, _weight, _targetWeight]) {
+      c.addListener(_refresh);
+    }
+    // Editing an existing profile skips the screening the user already did.
+    if (widget.isEditing && _disclaimer) _currentStep = 1;
+  }
+
+  void _refresh() {
+    if (mounted) setState(() {});
+  }
+
+  /// Profile built from whatever is in the form right now.
+  UserProfile get _draft {
+    final p = context.read<AppState>().profile;
+    return p.copyWith(
+      age: int.tryParse(_age.text.trim()) ?? p.age,
+      gender: _gender,
+      heightCm: double.tryParse(_height.text.trim()) ?? p.heightCm,
+      weightKg: double.tryParse(_weight.text.trim()) ?? p.weightKg,
+      targetWeightKg:
+          double.tryParse(_targetWeight.text.trim()) ?? p.targetWeightKg,
+      activityLevel: _activity,
+      goalDate: _goalDate,
+      acknowledgedAssertive: _ackAssertive,
+      isPregnantOrBreastfeeding: _pregnant,
+      hasEatingDisorder: _eatingDisorder,
+      hasMedicalCondition: _medical,
+      acceptedDisclaimer: _disclaimer,
+    );
+  }
+
+  /// Live preview of the plan; null while the form is incomplete.
+  EnergyPlan? get _previewPlan {
+    try {
+      return _draft.energyPlan();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  bool get _screeningPassed =>
+      _disclaimer && !_pregnant && !_eatingDisorder && !_medical;
+
+  bool get _goalStepOk {
+    final plan = _previewPlan;
+    if (plan == null || plan.isBlocked) return false;
+    if (plan.requiresAcknowledgement && !_ackAssertive) return false;
+    return true;
+  }
+
+  bool get _canContinue => switch (_currentStep) {
+        0 => _screeningPassed,
+        2 => _goalStepOk,
+        _ => true,
+      };
+
+  Future<void> _pickGoalDate() async {
+    final today = DateTime.now();
+    final plan = _previewPlan;
+    final initial = _goalDate ??
+        plan?.standardPaceDate ??
+        today.add(const Duration(days: 90));
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initial.isAfter(today) ? initial : today.add(const Duration(days: 30)),
+      firstDate: today.add(const Duration(days: 1)),
+      lastDate: today.add(const Duration(days: 3 * 365)),
+      helpText: 'Reach my goal by',
+    );
+    if (picked != null) {
+      setState(() {
+        _goalDate = picked;
+        _ackAssertive = false;
+      });
+    }
   }
 
   static String _trim(double v) =>
@@ -74,6 +170,9 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   @override
   void dispose() {
     _pageController.dispose();
+    for (final c in [_age, _height, _weight, _targetWeight]) {
+      c.removeListener(_refresh);
+    }
     _age.dispose();
     _height.dispose();
     _weight.dispose();
@@ -109,10 +208,11 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
 
   void _nextStep() {
     FocusManager.instance.primaryFocus?.unfocus();
-    if (_currentStep == 0) {
+    if (_currentStep == 1 || _currentStep == 2) {
       if (!_formKey.currentState!.validate()) return;
     }
-    if (_currentStep < 2) {
+    if (!_canContinue) return;
+    if (_currentStep < _lastStep) {
       setState(() => _currentStep++);
     } else {
       _submit();
@@ -121,7 +221,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
 
   void _prevStep() {
     FocusManager.instance.primaryFocus?.unfocus();
-    if (_currentStep > 0) {
+    if (_currentStep > (widget.isEditing && _disclaimer ? 1 : 0)) {
       setState(() => _currentStep--);
     }
   }
@@ -130,24 +230,18 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     setState(() => _busy = true);
 
     final appState = context.read<AppState>();
-    final age = int.tryParse(_age.text.trim()) ?? 25;
-    final height = double.tryParse(_height.text.trim()) ?? 170.0;
-    final weight = double.tryParse(_weight.text.trim()) ?? 70.0;
-    final target = double.tryParse(_targetWeight.text.trim()) ?? 65.0;
-
-    final prevProfile = appState.profile;
-    final updated = prevProfile.copyWith(
-      name: prevProfile.name,
-      email: prevProfile.email,
-      age: age,
-      gender: _gender,
-      heightCm: height,
-      weightKg: weight,
-      targetWeightKg: target,
-      activityLevel: _activity,
+    var updated = _draft.copyWith(
       dietaryPref: _diet,
       spicePref: _spice,
       allergies: _allergies.text.trim(),
+    );
+    // An unsafe date is never kept: adopt the planner's earliest safe date
+    // (the preview has already explained why) so the saved goal and the
+    // plan the user sees always agree.
+    final plan = updated.energyPlan();
+    updated = updated.copyWith(
+      goalDate: plan.effectiveGoalDate,
+      acknowledgedAssertive: plan.requiresAcknowledgement ? true : null,
     );
 
     await appState.saveProfile(updated, completeOnboarding: !widget.isEditing);
@@ -165,8 +259,14 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final stepTitles = ['Body & Goals', 'Diet & Spice', 'Allergies & Avoidances'];
-    final progressValue = (_currentStep + 1) / 3.0;
+    final stepTitles = [
+      'Safety check',
+      'About you',
+      'Goal & timeline',
+      'Diet & spice',
+      'Allergies',
+    ];
+    final progressValue = (_currentStep + 1) / (_lastStep + 1);
 
     return Scaffold(
       appBar: widget.isEditing
@@ -185,7 +285,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                     Row(
                       children: [
                         Text(
-                          'Step ${_currentStep + 1} of 3 • ${stepTitles[_currentStep]}',
+                          'Step ${_currentStep + 1} of ${_lastStep + 1} • ${stepTitles[_currentStep]}',
                           style: Theme.of(context).textTheme.titleMedium?.copyWith(
                                 fontSize: 14.5,
                                 fontWeight: FontWeight.w700,
@@ -238,9 +338,71 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       // =================================================
-                      // STEP 1: Body & Goals
+                      // STEP 0: Safety screening
                       // =================================================
                       if (_currentStep == 0) ...[
+                        Text('Before we start',
+                            style: Theme.of(context).textTheme.displayLarge),
+                        const SizedBox(height: 8),
+                        Text(
+                          'Spice & Scale is for healthy adults who want to lose '
+                          'weight. A few questions make sure it is safe for you.',
+                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                color: AppColors.textSecondary,
+                              ),
+                        ),
+                        const SizedBox(height: 20),
+                        _ScreeningQuestion(
+                          key: const ValueKey('screen_pregnant'),
+                          question: 'Are you pregnant or breastfeeding?',
+                          value: _pregnant,
+                          onChanged: (v) => setState(() => _pregnant = v),
+                        ),
+                        _ScreeningQuestion(
+                          key: const ValueKey('screen_eating'),
+                          question:
+                              'Do you have, or have you had, an eating disorder?',
+                          value: _eatingDisorder,
+                          onChanged: (v) => setState(() => _eatingDisorder = v),
+                        ),
+                        _ScreeningQuestion(
+                          key: const ValueKey('screen_medical'),
+                          question:
+                              'Has a doctor asked you to follow a special diet '
+                              '(for example for diabetes or kidney disease)?',
+                          value: _medical,
+                          onChanged: (v) => setState(() => _medical = v),
+                        ),
+                        if (_pregnant || _eatingDisorder || _medical) ...[
+                          const SizedBox(height: 8),
+                          _NoticeCard(
+                            icon: Icons.health_and_safety_outlined,
+                            color: AppColors.danger,
+                            title: 'This app is not the right tool for you',
+                            body: _draft.exclusionReason ?? '',
+                          ),
+                        ],
+                        const SizedBox(height: 16),
+                        CheckboxListTile(
+                          key: const ValueKey('screen_disclaimer'),
+                          contentPadding: EdgeInsets.zero,
+                          controlAffinity: ListTileControlAffinity.leading,
+                          value: _disclaimer,
+                          onChanged: (v) =>
+                              setState(() => _disclaimer = v ?? false),
+                          title: const Text(
+                            'I understand Spice & Scale gives general guidance '
+                            'only. It is not medical advice and does not replace '
+                            'a doctor or dietitian.',
+                            style: TextStyle(fontSize: 13.5),
+                          ),
+                        ),
+                      ],
+
+                      // =================================================
+                      // STEP 1: About you
+                      // =================================================
+                      if (_currentStep == 1) ...[
                         Text('Tell us about yourself',
                             style: Theme.of(context).textTheme.displayLarge),
                         const SizedBox(height: 8),
@@ -266,7 +428,8 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                                   inputFormatters: [
                                     FilteringTextInputFormatter.digitsOnly
                                   ],
-                                  validator: (v) => _validateRange(v, 13, 100, 'age'),
+                                  validator: (v) => _validateRange(
+                                      v, UserProfile.minAge, 100, 'age'),
                                 ),
                               ),
                             ),
@@ -318,17 +481,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                         ),
                         const SizedBox(height: 18),
 
-                        // --- Target weight ---
-                        _Field(
-                          label: 'Target Weight (kg)',
-                          child: TextFormField(
-                            controller: _targetWeight,
-                            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                            inputFormatters: [_decimalFormatter],
-                            validator: (v) => _validateRange(v, 25, 300, 'target weight'),
-                          ),
-                        ),
-                        const SizedBox(height: 24),
+                        const SizedBox(height: 6),
 
                         // --- Activity Level ---
                         Text('Activity Level',
@@ -345,9 +498,77 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                       ],
 
                       // =================================================
-                      // STEP 2: Diet & Spice Preferences
+                      // STEP 2: Goal & timeline (RQ1)
                       // =================================================
-                      if (_currentStep == 1) ...[
+                      if (_currentStep == 2) ...[
+                        Text('Your goal and your deadline',
+                            style: Theme.of(context).textTheme.displayLarge),
+                        const SizedBox(height: 8),
+                        Text(
+                          'Pick the weight you want to reach and when. Your daily '
+                          'calories are worked out from both, and unsafe dates '
+                          'are moved to the earliest safe one.',
+                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                color: AppColors.textSecondary,
+                              ),
+                        ),
+                        const SizedBox(height: 22),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: _Field(
+                                label: 'Goal weight (kg)',
+                                child: TextFormField(
+                                  key: const ValueKey('goal_weight_field'),
+                                  controller: _targetWeight,
+                                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                                  inputFormatters: [_decimalFormatter],
+                                  validator: (v) => _validateRange(v, 30, 300, 'goal weight'),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: _Field(
+                                label: 'Reach it by',
+                                child: OutlinedButton.icon(
+                                  key: const ValueKey('goal_date_button'),
+                                  style: OutlinedButton.styleFrom(
+                                    minimumSize: const Size.fromHeight(54),
+                                    alignment: Alignment.centerLeft,
+                                  ),
+                                  onPressed: _pickGoalDate,
+                                  icon: const Icon(Icons.event_rounded, size: 18),
+                                  label: Text(
+                                    _goalDate == null
+                                        ? 'Choose date'
+                                        : _formatDate(_goalDate!),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 18),
+                        if (_previewPlan case final plan?)
+                          _PlanPreview(
+                            plan: plan,
+                            userPickedDate: _goalDate != null,
+                            acknowledged: _ackAssertive,
+                            onAcknowledge: (v) =>
+                                setState(() => _ackAssertive = v),
+                            onUseDate: (d) => setState(() {
+                              _goalDate = d;
+                              _ackAssertive = false;
+                            }),
+                          ),
+                      ],
+
+                      // =================================================
+                      // STEP 3: Diet & Spice Preferences
+                      // =================================================
+                      if (_currentStep == 3) ...[
                         Text('Taste & Dietary Rules',
                             style: Theme.of(context).textTheme.displayLarge),
                         const SizedBox(height: 8),
@@ -412,9 +633,9 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                       ],
 
                       // =================================================
-                      // STEP 3: Allergies & Food Avoidances
+                      // STEP 4: Allergies & Food Avoidances
                       // =================================================
-                      if (_currentStep == 2) ...[
+                      if (_currentStep == 4) ...[
                         Text('Allergies & Avoidances',
                             style: Theme.of(context).textTheme.displayLarge),
                         const SizedBox(height: 8),
@@ -500,7 +721,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                 ),
                 child: Row(
                   children: [
-                    if (_currentStep > 0) ...[
+                    if (_currentStep > (widget.isEditing && _disclaimer ? 1 : 0)) ...[
                       OutlinedButton(
                         style: OutlinedButton.styleFrom(
                           minimumSize: const Size(0, 50),
@@ -526,7 +747,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                         ),
-                        onPressed: _busy ? null : _nextStep,
+                        onPressed: _busy || !_canContinue ? null : _nextStep,
                         child: _busy
                             ? const SizedBox(
                                 width: 22,
@@ -540,12 +761,12 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Text(
-                                    _currentStep < 2
+                                    _currentStep < _lastStep
                                         ? 'Next'
                                         : (widget.isEditing ? 'Save Changes' : 'Calculate My Plan'),
                                     style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
                                   ),
-                                  if (_currentStep < 2) ...[
+                                  if (_currentStep < _lastStep) ...[
                                     const SizedBox(width: 6),
                                     const Icon(Icons.arrow_forward_rounded, size: 18),
                                   ],
@@ -565,6 +786,14 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
 
   static final _decimalFormatter =
       FilteringTextInputFormatter.allow(RegExp(r'^\d{0,3}\.?\d{0,1}'));
+
+  static const _months = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+  ];
+
+  static String _formatDate(DateTime d) =>
+      '${d.day} ${_months[d.month - 1]} ${d.year}';
 
   static String? _validateRange(String? v, num lo, num hi, String label) {
     final value = double.tryParse((v ?? '').trim());
@@ -802,4 +1031,211 @@ class _AllergenChip extends StatelessWidget {
       ),
     );
   }
+}
+
+/// One yes/no screening question.
+class _ScreeningQuestion extends StatelessWidget {
+  const _ScreeningQuestion({
+    super.key,
+    required this.question,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final String question;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: AppCard(
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(question,
+                  style: const TextStyle(
+                      fontSize: 14, fontWeight: FontWeight.w600)),
+            ),
+            const SizedBox(width: 10),
+            SegmentedButton<bool>(
+              showSelectedIcon: false,
+              segments: const [
+                ButtonSegment(value: false, label: Text('No')),
+                ButtonSegment(value: true, label: Text('Yes')),
+              ],
+              selected: {value},
+              onSelectionChanged: (s) => onChanged(s.first),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _NoticeCard extends StatelessWidget {
+  const _NoticeCard({
+    required this.icon,
+    required this.color,
+    required this.title,
+    required this.body,
+  });
+
+  final IconData icon;
+  final Color color;
+  final String title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.08),
+        borderRadius: AppRadius.card,
+        border: Border.all(color: color.withValues(alpha: 0.35)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: color, size: 22),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title,
+                    style: TextStyle(
+                        fontWeight: FontWeight.w800, color: color)),
+                const SizedBox(height: 4),
+                Text(body, style: const TextStyle(fontSize: 13.5, height: 1.4)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Live result of the timeline-aware planner for the goal being entered.
+class _PlanPreview extends StatelessWidget {
+  const _PlanPreview({
+    required this.plan,
+    required this.userPickedDate,
+    required this.acknowledged,
+    required this.onAcknowledge,
+    required this.onUseDate,
+  });
+
+  final EnergyPlan plan;
+  final bool userPickedDate;
+  final bool acknowledged;
+  final ValueChanged<bool> onAcknowledge;
+  final ValueChanged<DateTime> onUseDate;
+
+  @override
+  Widget build(BuildContext context) {
+    final tierColor = tierColorOf(plan.tier);
+    return AppCard(
+      key: const ValueKey('plan_preview'),
+      border: Border.all(color: tierColor.withValues(alpha: 0.5), width: 1.4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              TierBadge(tier: plan.tier, label: plan.tierLabel),
+              const Spacer(),
+              if (!plan.isBlocked)
+                Text('${plan.dailyTargetKcal} kcal/day',
+                    key: const ValueKey('plan_preview_target'),
+                    style: const TextStyle(
+                        fontSize: 18, fontWeight: FontWeight.w800)),
+            ],
+          ),
+          const SizedBox(height: 10),
+          if (!userPickedDate)
+            const Padding(
+              padding: EdgeInsets.only(bottom: 6),
+              child: Text(
+                'No date chosen yet - showing a steady 0.5 kg/week pace.',
+                style: TextStyle(
+                    fontSize: 12.5, color: AppColors.textSecondary),
+              ),
+            ),
+          for (final m in plan.messages)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Text(m, style: const TextStyle(fontSize: 13.5, height: 1.4)),
+            ),
+          if (!plan.isBlocked && plan.tier != 'maintain') ...[
+            const Divider(height: 18),
+            Wrap(
+              spacing: 16,
+              runSpacing: 6,
+              children: [
+                _mini('Maintenance', '${plan.maintenanceKcal} kcal'),
+                _mini('Deficit', '${plan.dailyDeficitKcal} kcal'),
+                _mini('Pace', '${plan.weeklyRateKg.toStringAsFixed(2)} kg/wk'),
+                _mini('Goal date', EnergyPlanner.iso(plan.effectiveGoalDate)),
+              ],
+            ),
+          ],
+          if (plan.wasAdjusted || (plan.standardPaceDate != null &&
+              plan.tier == 'assertive')) ...[
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                if (plan.earliestSafeDate != null && plan.wasAdjusted)
+                  OutlinedButton(
+                    key: const ValueKey('use_earliest_date'),
+                    onPressed: () => onUseDate(plan.earliestSafeDate!),
+                    child: Text(
+                        'Use ${EnergyPlanner.iso(plan.earliestSafeDate!)}'),
+                  ),
+                if (plan.standardPaceDate != null)
+                  OutlinedButton(
+                    key: const ValueKey('use_standard_date'),
+                    onPressed: () => onUseDate(plan.standardPaceDate!),
+                    child: Text(
+                        'Steadier: ${EnergyPlanner.iso(plan.standardPaceDate!)}'),
+                  ),
+              ],
+            ),
+          ],
+          if (plan.requiresAcknowledgement) ...[
+            const SizedBox(height: 6),
+            CheckboxListTile(
+              key: const ValueKey('ack_assertive'),
+              contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
+              value: acknowledged,
+              onChanged: (v) => onAcknowledge(v ?? false),
+              title: const Text(
+                'I understand this is a demanding pace (0.75-1 kg a week) '
+                'and will stop and seek advice if I feel unwell.',
+                style: TextStyle(fontSize: 13),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _mini(String label, String value) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label,
+              style: const TextStyle(
+                  fontSize: 11.5, color: AppColors.textSecondary)),
+          Text(value,
+              style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700)),
+        ],
+      );
 }

@@ -100,7 +100,8 @@ void main() {
     await tester.tap(find.text('Log In'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Tell us about yourself'), findsOneWidget);
+    // New users start onboarding with the safety screening step.
+    expect(find.text('Before we start'), findsOneWidget);
   });
 
   testWidgets('guest -> setup -> dashboard -> log meal -> tabs',
@@ -115,31 +116,49 @@ void main() {
     // --- Guest sign-in ---------------------------------------------
     await tester.tap(find.text('Continue as Guest'));
     await tester.pumpAndSettle();
-    expect(find.text('Tell us about yourself'), findsOneWidget);
 
-    // --- Fill the multi-step profile form -------------------------
+    // --- Step 0: safety screening -----------------------------------
+    expect(find.text('Before we start'), findsOneWidget);
+    final next = find.byKey(const ValueKey('wizard_next_button'));
+    expect(tester.widget<ElevatedButton>(next).onPressed, isNull,
+        reason: 'cannot continue before accepting the disclaimer');
+    await tester.tap(find.byKey(const ValueKey('screen_disclaimer')));
+    await tester.pumpAndSettle();
+    await tester.tap(next);
+    await tester.pumpAndSettle();
+
+    // --- Step 1: about you ------------------------------------------
+    expect(find.text('Tell us about yourself'), findsOneWidget);
     final fields = find.byType(TextFormField);
     await tester.enterText(fields.at(0), '29'); // age
     await tester.enterText(fields.at(1), '178'); // height
     await tester.enterText(fields.at(2), '92'); // weight
-    await tester.enterText(fields.at(3), '80'); // target
     await tester.testTextInput.receiveAction(TextInputAction.done);
     FocusManager.instance.primaryFocus?.unfocus();
     await tester.pumpAndSettle();
-
-    // Step 1 -> Step 2
-    await tester.tap(find.byKey(const ValueKey('wizard_next_button')));
+    await tester.tap(next);
     await tester.pumpAndSettle();
 
-    // Step 2: Dietary & Spice
+    // --- Step 2: goal & timeline ------------------------------------
+    expect(find.text('Your goal and your deadline'), findsOneWidget);
+    await tester.enterText(
+        find.byKey(const ValueKey('goal_weight_field')), '80');
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('plan_preview')), findsOneWidget);
+    expect(find.byKey(const ValueKey('plan_preview_target')), findsOneWidget);
+    await tester.tap(next);
+    await tester.pumpAndSettle();
+
+    // --- Step 3: diet & spice ---------------------------------------
     await tester.tap(find.byKey(const ValueKey('diet_Vegetarian')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('spice_Hot')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('wizard_next_button')));
+    await tester.tap(next);
     await tester.pumpAndSettle();
 
-    // Step 3: Allergies & Avoidances -> Calculate My Plan
+    // --- Step 4: allergies -> Calculate My Plan ---------------------
     await tester.tap(find.text('Calculate My Plan'));
     await tester.pumpAndSettle();
 
@@ -148,7 +167,10 @@ void main() {
     expect(state.profile.age, 29);
     expect(state.profile.dietaryPref, 'Vegetarian');
     expect(state.profile.weightKg, 92);
-    expect(state.profile.dailyCalorieTarget, greaterThan(1500));
+    expect(state.profile.dailyCalorieTarget, greaterThanOrEqualTo(1500));
+    expect(state.profile.goalDate, isNotNull,
+        reason: 'the plan date is saved with the profile');
+    expect(state.profile.acceptedDisclaimer, isTrue);
 
     // --- Dashboard rendered ----------------------------------------
     expect(find.textContaining('Ayubowan'), findsWidgets);
@@ -256,7 +278,7 @@ void main() {
     expect(find.textContaining('Ayubowan'), findsWidgets);
   });
 
-  testWidgets('weigh-in lowers the calorie target', (tester) async {
+  testWidgets('weigh-in updates the timeline plan', (tester) async {
     final state = await newState(tester);
     await tester.runAsync(() async {
       await state.continueAsGuest();
@@ -266,12 +288,14 @@ void main() {
       );
     });
 
-    final targetBefore = state.profile.dailyCalorieTarget;
+    final before = state.plan;
     await tester.runAsync(() => state.logWeight(90));
-    final targetAfter = state.profile.dailyCalorieTarget;
+    final after = state.plan;
 
-    // Losing weight lowers BMR, so the target drops with it.
-    expect(targetAfter, lessThan(targetBefore));
+    // Same goal date, 5 kg less to lose: the plan is recomputed from the
+    // new weight and still respects the floor.
+    expect(after.weightToLoseKg, closeTo(before.weightToLoseKg - 5, 0.01));
+    expect(after.dailyTargetKcal, greaterThanOrEqualTo(after.intakeFloorKcal));
     expect(state.latestWeight, 90);
     expect(state.totalWeightChange, closeTo(-5, 0.001));
   });

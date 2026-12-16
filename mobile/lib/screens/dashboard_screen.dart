@@ -10,7 +10,9 @@ import '../theme/app_theme.dart';
 import '../widgets/ai_recipe_generator_sheet.dart';
 import '../widgets/charts.dart';
 import '../widgets/common.dart';
+import '../widgets/plan_widgets.dart';
 import 'log_meal_sheet.dart';
+import 'profile_setup_screen.dart';
 import 'progress_screen.dart';
 import 'recipe_details_screen.dart';
 
@@ -131,9 +133,25 @@ class DashboardScreen extends StatelessWidget {
                     remaining: remaining,
                     overBudget: overBudget,
                     consumed: state.caloriesConsumedToday,
-                    target: profile.dailyCalorieTarget.round(),
+                    target: state.plan.dailyTargetKcal,
                     progress: state.calorieProgress,
                   ),
+                  const SizedBox(height: 14),
+
+                  // --- Goal & timeline (planner) --------------------------
+                  GoalTimelineCard(
+                    state: state,
+                    onEdit: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            const ProfileSetupScreen(isEditing: true),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+
+                  // --- Meal-slot budgets ----------------------------------
+                  MealSlotBudgets(state: state),
                   const SizedBox(height: 14),
 
                   // --- Macros (single card) --------------------------------

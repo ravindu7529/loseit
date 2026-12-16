@@ -1,11 +1,18 @@
 import 'package:flutter/foundation.dart';
 
+import '../services/energy_planner.dart';
 import 'recipe.dart';
 
 /// Values must match the strings the trained model was fitted on -
 /// they are sent verbatim to the API and one-hot encoded there.
 const List<String> kGenders = ['Male', 'Female', 'Other'];
-const List<String> kActivityLevels = ['Sedentary', 'Light', 'Moderate', 'Active'];
+const List<String> kActivityLevels = [
+  'Sedentary',
+  'Light',
+  'Moderate',
+  'Active',
+  'Very Active',
+];
 const List<String> kDietaryPrefs = [
   'Non-Vegetarian',
   'Pescatarian',
@@ -14,19 +21,18 @@ const List<String> kDietaryPrefs = [
 ];
 const List<String> kSpicePrefs = ['Mild', 'Medium', 'Hot'];
 
-const Map<String, double> kActivityMultiplier = {
-  'Sedentary': 1.2,
-  'Light': 1.375,
-  'Moderate': 1.55,
-  'Active': 1.725,
-};
+const Map<String, double> kActivityMultiplier = EnergyPlanner.activityFactors;
 
 const Map<String, String> kActivityBlurb = {
   'Sedentary': 'Office job, very little exercise',
   'Light': 'Light movement, 1-2 workouts/week',
   'Moderate': 'Daily movement, 3-4 workouts/week',
-  'Active': 'Physical job, daily intense exercise',
+  'Active': 'Physical job or hard exercise most days',
+  'Very Active': 'Hard physical work plus daily training',
 };
+
+/// Meal slots in display order, matching the planner's split.
+const List<String> kMealSlots = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
 
 /// Diets ranked from most to least restrictive. A recipe is eligible when
 /// its tag rank is <= the user's preference rank. Used by the on-device
@@ -52,6 +58,27 @@ class UserProfile {
   final String spicePref;
   final String allergies;
 
+  /// The date the user wants to reach [targetWeightKg] by. Null only for
+  /// profiles saved before timeline planning existed; see [goalDateOrDefault].
+  final DateTime? goalDate;
+
+  /// The user confirmed they accept an assertive (0.75-1 kg/week) pace.
+  final bool acknowledgedAssertive;
+
+  /// Correction to estimated maintenance energy learned by weekly
+  /// re-planning from logged weights (kcal/day, capped by the planner).
+  final double tdeeAdjustment;
+
+  /// When re-planning last ran, so it happens at most once a week.
+  final DateTime? lastReplanAt;
+
+  // Safety screening (proposal section 3.5). Any "yes" means the app is
+  // not suitable and the user is pointed to professional help instead.
+  final bool isPregnantOrBreastfeeding;
+  final bool hasEatingDisorder;
+  final bool hasMedicalCondition;
+  final bool acceptedDisclaimer;
+
   const UserProfile({
     this.name = 'Guest',
     this.email = '',
@@ -64,6 +91,14 @@ class UserProfile {
     required this.dietaryPref,
     required this.spicePref,
     this.allergies = '',
+    this.goalDate,
+    this.acknowledgedAssertive = false,
+    this.tdeeAdjustment = 0,
+    this.lastReplanAt,
+    this.isPregnantOrBreastfeeding = false,
+    this.hasEatingDisorder = false,
+    this.hasMedicalCondition = false,
+    this.acceptedDisclaimer = false,
   });
 
   /// A neutral starting point for the profile form.
@@ -80,35 +115,87 @@ class UserProfile {
       );
 
   // ---------------------------------------------------------------
-  // Nutrition maths. Mifflin-St Jeor BMR -> TDEE -> 500 kcal deficit.
-  // These formulas are documented and defended in the report; do not
-  // change them without updating it (see spec section 6).
+  // Nutrition maths. Every calorie number in the app comes from the
+  // timeline-aware planner (services/energy_planner.dart), which mirrors
+  // backend/planner.py and is documented in the report (RQ1).
   // ---------------------------------------------------------------
 
-  /// Mifflin-St Jeor basal metabolic rate.
-  ///
-  /// The equation only defines male and female constants. 'Other' uses the
-  /// female constant, which yields the lower (more conservative) calorie
-  /// target - the safer direction to err in for a weight-loss app.
-  double get bmr {
-    final base = 10 * weightKg + 6.25 * heightCm - 5 * age;
-    return gender == 'Male' ? base + 5 : base - 161;
+  /// Users must be adults (proposal scope: 18-65).
+  static const int minAge = 18;
+
+  /// Why the app should not plan for this person, or null if it may.
+  String? get exclusionReason {
+    if (age < minAge) {
+      return 'Spice & Scale is for adults aged 18 and over.';
+    }
+    if (isPregnantOrBreastfeeding) {
+      return 'Calorie restriction during pregnancy or breastfeeding needs '
+          'supervision from your doctor or midwife.';
+    }
+    if (hasEatingDisorder) {
+      return 'Calorie counting can be harmful with a current or past eating '
+          'disorder. Please talk to a doctor or a specialist dietitian.';
+    }
+    if (hasMedicalCondition) {
+      return 'Conditions such as diabetes or kidney disease need a diet '
+          'planned by your doctor or a dietitian.';
+    }
+    return null;
   }
 
-  /// Total daily energy expenditure - BMR scaled by activity level.
+  bool get isExcluded => exclusionReason != null;
+
+  PlannerProfile get plannerProfile => PlannerProfile(
+        sex: gender,
+        age: age,
+        heightCm: heightCm,
+        weightKg: weightKg,
+        targetWeightKg: targetWeightKg,
+        activityLevel: activityLevel,
+      );
+
+  /// The user's goal date, or (for legacy profiles with none) the date a
+  /// steady 0.5 kg/week pace would reach the goal.
+  DateTime goalDateOrDefault([DateTime? today]) {
+    final now = EnergyPlanner.day(today ?? DateTime.now());
+    final g = goalDate;
+    if (g != null && EnergyPlanner.daysBetween(now, g) >= 1) {
+      return EnergyPlanner.day(g);
+    }
+    final days = (weightToLose / 0.5 * 7).ceil();
+    return now.add(Duration(days: days < 7 ? 7 : days));
+  }
+
+  /// The safe, timeline-aware plan for today.
+  EnergyPlan energyPlan([DateTime? today]) {
+    final now = today ?? DateTime.now();
+    return EnergyPlanner.plan(
+      plannerProfile,
+      goalDateOrDefault(now),
+      now,
+      tdeeAdjustment: tdeeAdjustment,
+      acknowledgedAssertive: acknowledgedAssertive,
+    );
+  }
+
+  /// Mifflin-St Jeor resting energy (planner constants).
+  double get bmr =>
+      EnergyPlanner.mifflinStJeor(gender, age, heightCm, weightKg);
+
+  /// Maintenance energy, including any re-planning correction.
   double get maintenanceCalories =>
-      bmr * (kActivityMultiplier[activityLevel] ?? 1.2);
+      bmr * (kActivityMultiplier[activityLevel] ?? 1.2) + tdeeAdjustment;
 
-  /// 500 kcal/day deficit ≈ 0.5 kg/week of loss, floored at a safe
-  /// minimum intake so the target never drops into unsafe territory.
-  double get dailyCalorieTarget {
-    final safeMin = gender == 'Male' ? 1500.0 : 1200.0;
-    final target = maintenanceCalories - 500;
-    return target < safeMin ? safeMin : target;
-  }
+  /// Today's safe daily target from the planner (never below the floor).
+  double get dailyCalorieTarget => energyPlan().dailyTargetKcal.toDouble();
 
-  /// A main meal is budgeted at 30% of the daily target.
-  double get perMealTarget => dailyCalorieTarget * 0.30;
+  /// Budget for one meal slot (Breakfast 25%, Lunch 35%, Dinner 30%,
+  /// Snack 10% of the daily target).
+  double mealTarget(String slot) =>
+      energyPlan().mealTarget(slot).toDouble();
+
+  /// A main meal (dinner slot, 30%) - used where no slot is known.
+  double get perMealTarget => mealTarget('Dinner');
 
   double get bmi => weightKg / ((heightCm / 100) * (heightCm / 100));
 
@@ -125,8 +212,12 @@ class UserProfile {
     return diff < 0 ? 0 : diff;
   }
 
-  /// Estimated weeks to goal at the 0.5 kg/week the 500 kcal deficit implies.
-  int get estimatedWeeksToGoal => (weightToLose / 0.5).ceil();
+  /// Weeks until the plan's (possibly adjusted) goal date.
+  int get estimatedWeeksToGoal {
+    final now = DateTime.now();
+    final days = EnergyPlanner.daysBetween(now, energyPlan(now).effectiveGoalDate);
+    return days <= 0 ? 0 : (days / 7).ceil();
+  }
 
   /// Macro split: 30% protein, 40% carbs, 30% fat, converted from kcal to
   /// grams (protein/carbs 4 kcal/g, fat 9 kcal/g).
@@ -190,6 +281,15 @@ class UserProfile {
     String? dietaryPref,
     String? spicePref,
     String? allergies,
+    DateTime? goalDate,
+    bool clearGoalDate = false,
+    bool? acknowledgedAssertive,
+    double? tdeeAdjustment,
+    DateTime? lastReplanAt,
+    bool? isPregnantOrBreastfeeding,
+    bool? hasEatingDisorder,
+    bool? hasMedicalCondition,
+    bool? acceptedDisclaimer,
   }) {
     return UserProfile(
       name: name ?? this.name,
@@ -203,6 +303,16 @@ class UserProfile {
       dietaryPref: dietaryPref ?? this.dietaryPref,
       spicePref: spicePref ?? this.spicePref,
       allergies: allergies ?? this.allergies,
+      goalDate: clearGoalDate ? null : (goalDate ?? this.goalDate),
+      acknowledgedAssertive:
+          acknowledgedAssertive ?? this.acknowledgedAssertive,
+      tdeeAdjustment: tdeeAdjustment ?? this.tdeeAdjustment,
+      lastReplanAt: lastReplanAt ?? this.lastReplanAt,
+      isPregnantOrBreastfeeding:
+          isPregnantOrBreastfeeding ?? this.isPregnantOrBreastfeeding,
+      hasEatingDisorder: hasEatingDisorder ?? this.hasEatingDisorder,
+      hasMedicalCondition: hasMedicalCondition ?? this.hasMedicalCondition,
+      acceptedDisclaimer: acceptedDisclaimer ?? this.acceptedDisclaimer,
     );
   }
 
@@ -218,6 +328,17 @@ class UserProfile {
         'dietary_pref': dietaryPref,
         'spice_pref': spicePref,
         'allergies': allergies,
+        if (goalDate != null) 'goal_date': EnergyPlanner.iso(goalDate!),
+        'acknowledged_assertive': acknowledgedAssertive,
+        'tdee_adjustment': tdeeAdjustment,
+        if (lastReplanAt != null)
+          'last_replan_at': lastReplanAt!.toIso8601String(),
+        'screening': {
+          'pregnant_or_breastfeeding': isPregnantOrBreastfeeding,
+          'eating_disorder': hasEatingDisorder,
+          'medical_condition': hasMedicalCondition,
+          'accepted_disclaimer': acceptedDisclaimer,
+        },
       };
 
   /// The exact payload shape `POST /recommend` expects.
@@ -233,6 +354,10 @@ class UserProfile {
         'avoid_ingredients': avoidList,
         'top_n': topN,
         'meal_type': ?mealType,
+        'target_weight_kg': targetWeightKg,
+        'goal_date': EnergyPlanner.iso(goalDateOrDefault()),
+        'acknowledged_assertive': acknowledgedAssertive,
+        'tdee_adjustment': tdeeAdjustment,
       };
 
   factory UserProfile.fromJson(Map<String, dynamic> json) {
@@ -247,6 +372,10 @@ class UserProfile {
       return (v is String && allowed.contains(v)) ? v : fallback;
     }
 
+    final screening = json['screening'] is Map
+        ? (json['screening'] as Map).cast<String, dynamic>()
+        : const <String, dynamic>{};
+
     return UserProfile(
       name: json['name'] as String? ?? 'Guest',
       email: json['email'] as String? ?? '',
@@ -259,6 +388,14 @@ class UserProfile {
       dietaryPref: s('dietary_pref', 'Non-Vegetarian', kDietaryPrefs),
       spicePref: s('spice_pref', 'Medium', kSpicePrefs),
       allergies: json['allergies'] as String? ?? '',
+      goalDate: DateTime.tryParse('${json['goal_date'] ?? ''}'),
+      acknowledgedAssertive: json['acknowledged_assertive'] == true,
+      tdeeAdjustment: d('tdee_adjustment', 0),
+      lastReplanAt: DateTime.tryParse('${json['last_replan_at'] ?? ''}'),
+      isPregnantOrBreastfeeding: screening['pregnant_or_breastfeeding'] == true,
+      hasEatingDisorder: screening['eating_disorder'] == true,
+      hasMedicalCondition: screening['medical_condition'] == true,
+      acceptedDisclaimer: screening['accepted_disclaimer'] == true,
     );
   }
 }
