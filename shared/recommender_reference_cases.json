@@ -1,0 +1,5904 @@
+{
+ "cases": [
+  {
+   "slot": "Breakfast",
+   "budget": 246.0,
+   "avoid_items": [],
+   "dietary_pref": "Non-Vegetarian",
+   "spice_pref": "Medium",
+   "allergen_tags": [],
+   "eligible": {
+    "SL148": 0.75,
+    "SL155": 0.75,
+    "SL147": 0.5,
+    "SL183": 1.0,
+    "SL154": 0.5,
+    "SL151": 0.5,
+    "SL150": 0.75,
+    "SL181": 1.0,
+    "SL149": 0.5,
+    "SL184": 1.0,
+    "SL182": 1.0
+   },
+   "top": [
+    {
+     "id": "SL148",
+     "score": 72.266616,
+     "reasons": [
+      "A ¾ portion (234 kcal) keeps you within your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL155",
+     "score": 71.66936,
+     "reasons": [
+      "A ¾ portion (236 kcal) keeps you within your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL147",
+     "score": 71.389736,
+     "reasons": [
+      "A ½ portion (241 kcal) keeps you within your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL183",
+     "score": 70.694919,
+     "reasons": [
+      "Fits your breakfast budget: 257 of 246 kcal",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL154",
+     "score": 67.180996,
+     "reasons": [
+      "A ½ portion (227 kcal) keeps you within your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL151",
+     "score": 65.788008,
+     "reasons": [
+      "A ½ portion (223 kcal) keeps you within your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL150",
+     "score": 65.366159,
+     "reasons": [
+      "A ¾ portion (274 kcal) keeps you within your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL181",
+     "score": 63.79065,
+     "reasons": [
+      "Fits your breakfast budget: 281 of 246 kcal",
+      "Low energy density: a filling plate for fewer calories",
+      "Quick: ready in about 24 minutes"
+     ]
+    },
+    {
+     "id": "SL149",
+     "score": 55.835264,
+     "reasons": [
+      "A ½ portion (190 kcal) keeps you within your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL184",
+     "score": 55.282724,
+     "reasons": [
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 184 kcal leaves room in your breakfast budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Dinner",
+   "budget": 601.0,
+   "avoid_items": [],
+   "dietary_pref": "Pescatarian",
+   "spice_pref": "Mild",
+   "allergen_tags": [],
+   "eligible": {
+    "SL235": 1.0,
+    "SL256": 1.0,
+    "SL103": 0.75,
+    "SL015": 1.0,
+    "SL014": 0.75,
+    "SL104": 1.0,
+    "SL056": 1.0,
+    "SL227": 1.0,
+    "SL048": 1.0,
+    "SL108": 0.75,
+    "SL105": 0.5,
+    "SL214": 1.0,
+    "SL098": 1.0,
+    "SL049": 1.0,
+    "SL232": 1.0,
+    "SL190": 1.0,
+    "SL099": 1.0,
+    "SL294": 1.0,
+    "SL144": 1.0,
+    "SL198": 1.0,
+    "SL146": 1.0,
+    "SL241": 1.0,
+    "SL028": 1.0,
+    "SL205": 1.0,
+    "SL011": 1.0,
+    "SL027": 1.0,
+    "SL057": 1.0,
+    "SL069": 1.0,
+    "SL199": 1.0,
+    "SL262": 1.0,
+    "SL029": 1.0,
+    "SL226": 1.0,
+    "SL106": 1.0,
+    "SL224": 1.0,
+    "SL102": 1.0,
+    "SL285": 1.0,
+    "SL079": 1.0,
+    "SL088": 1.0,
+    "SL026": 1.0,
+    "SL075": 1.0,
+    "SL216": 1.0,
+    "SL100": 1.0,
+    "SL207": 1.0,
+    "SL210": 1.0,
+    "SL245": 1.0,
+    "SL019": 1.0,
+    "SL107": 1.0,
+    "SL275": 1.0,
+    "SL197": 1.0,
+    "SL058": 1.0,
+    "SL300": 1.0,
+    "SL123": 1.0,
+    "SL072": 1.0,
+    "SL193": 1.0,
+    "SL253": 1.0,
+    "SL115": 1.0,
+    "SL277": 1.0,
+    "SL209": 1.0,
+    "SL074": 1.0,
+    "SL286": 1.0,
+    "SL203": 1.0,
+    "SL206": 1.0,
+    "SL222": 1.0,
+    "SL062": 1.0,
+    "SL145": 1.0,
+    "SL109": 1.0,
+    "SL071": 1.0,
+    "SL212": 1.0,
+    "SL059": 1.0,
+    "SL017": 1.0,
+    "SL081": 1.0,
+    "SL278": 1.0,
+    "SL051": 1.0,
+    "SL219": 1.0,
+    "SL229": 1.0,
+    "SL066": 1.0,
+    "SL283": 1.0,
+    "SL125": 1.0,
+    "SL090": 1.0,
+    "SL236": 1.0,
+    "SL089": 1.0,
+    "SL096": 1.0,
+    "SL273": 1.0,
+    "SL223": 1.0,
+    "SL110": 1.0,
+    "SL255": 1.0,
+    "SL097": 1.0,
+    "SL250": 1.0,
+    "SL121": 1.0,
+    "SL080": 1.0,
+    "SL239": 1.0,
+    "SL248": 1.0,
+    "SL086": 1.0,
+    "SL112": 1.0,
+    "SL063": 1.0,
+    "SL120": 1.0,
+    "SL091": 1.0,
+    "SL118": 1.0
+   },
+   "top": [
+    {
+     "id": "SL235",
+     "score": 96.039933,
+     "reasons": [
+      "Fits your dinner budget: 635 of 601 kcal",
+      "High in protein (55 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL256",
+     "score": 90.682196,
+     "reasons": [
+      "Fits your dinner budget: 521 of 601 kcal",
+      "High in protein (42 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL103",
+     "score": 90.62396,
+     "reasons": [
+      "A ¾ portion (521 kcal) keeps you within your dinner budget",
+      "High in protein (42 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL015",
+     "score": 90.007196,
+     "reasons": [
+      "Fits your dinner budget: 521 of 601 kcal",
+      "High in protein (39 g) to keep you full",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL014",
+     "score": 89.945466,
+     "reasons": [
+      "A ¾ portion (539 kcal) keeps you within your dinner budget",
+      "High in protein (36 g) to keep you full",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL104",
+     "score": 87.304493,
+     "reasons": [
+      "Fits your dinner budget: 492 of 601 kcal",
+      "High in protein (55 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL056",
+     "score": 86.144218,
+     "reasons": [
+      "Fits your dinner budget: 502 of 601 kcal",
+      "High in protein (37 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL227",
+     "score": 85.952745,
+     "reasons": [
+      "Fits your dinner budget: 501 of 601 kcal",
+      "High in protein (37 g) to keep you full",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL048",
+     "score": 85.787022,
+     "reasons": [
+      "Fits your dinner budget: 582 of 601 kcal",
+      "High in protein (24 g) to keep you full",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL108",
+     "score": 83.244447,
+     "reasons": [
+      "A ¾ portion (544 kcal) keeps you within your dinner budget",
+      "High in protein (27 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Lunch",
+   "budget": 260.0,
+   "avoid_items": [
+    "dairy"
+   ],
+   "dietary_pref": "Vegetarian",
+   "spice_pref": "Hot",
+   "allergen_tags": [
+    "dairy"
+   ],
+   "eligible": {
+    "SL260": 0.5,
+    "SL280": 0.5,
+    "SL296": 0.5,
+    "SL101": 0.5,
+    "SL200": 1.0,
+    "SL291": 1.0,
+    "SL064": 1.0,
+    "SL221": 0.75,
+    "SL276": 0.75,
+    "SL111": 0.75,
+    "SL269": 0.75,
+    "SL192": 1.0,
+    "SL076": 0.75,
+    "SL078": 0.75,
+    "SL218": 0.75,
+    "SL287": 0.75,
+    "SL267": 1.0,
+    "SL292": 1.0,
+    "SL122": 1.0,
+    "SL225": 1.0,
+    "SL271": 0.75,
+    "SL284": 1.0,
+    "SL095": 0.75,
+    "SL263": 0.75,
+    "SL077": 0.5,
+    "SL230": 0.75,
+    "SL065": 0.75,
+    "SL204": 0.75,
+    "SL243": 0.75,
+    "SL068": 0.75,
+    "SL047": 0.75,
+    "SL246": 0.5,
+    "SL265": 0.5,
+    "SL288": 0.75,
+    "SL247": 0.75,
+    "SL234": 0.5,
+    "SL208": 0.5,
+    "SL215": 0.5,
+    "SL290": 0.5,
+    "SL238": 0.5,
+    "SL217": 0.75,
+    "SL270": 0.75,
+    "SL085": 0.5,
+    "SL092": 0.75,
+    "SL233": 1.0,
+    "SL259": 0.75,
+    "SL114": 1.0,
+    "SL191": 0.75,
+    "SL251": 1.0,
+    "SL083": 0.75,
+    "SL279": 1.0,
+    "SL201": 0.5,
+    "SL258": 0.5,
+    "SL127": 1.0,
+    "SL240": 0.5,
+    "SL249": 0.5,
+    "SL073": 0.5,
+    "SL113": 0.5,
+    "SL242": 0.5,
+    "SL254": 0.5,
+    "SL119": 1.0,
+    "SL298": 0.5,
+    "SL295": 0.5,
+    "SL252": 0.5,
+    "SL087": 0.5,
+    "SL202": 0.5,
+    "SL261": 0.5,
+    "SL060": 1.0,
+    "SL117": 1.0,
+    "SL082": 1.0,
+    "SL124": 1.0,
+    "SL094": 1.0,
+    "SL084": 1.0,
+    "SL116": 1.0,
+    "SL061": 1.0,
+    "SL126": 1.0,
+    "SL067": 1.0,
+    "SL093": 1.0
+   },
+   "top": [
+    {
+     "id": "SL260",
+     "score": 85.577885,
+     "reasons": [
+      "A ½ portion (261 kcal) keeps you within your lunch budget",
+      "High in protein (21 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL280",
+     "score": 85.443269,
+     "reasons": [
+      "A ½ portion (261 kcal) keeps you within your lunch budget",
+      "High in protein (21 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL296",
+     "score": 85.443269,
+     "reasons": [
+      "A ½ portion (261 kcal) keeps you within your lunch budget",
+      "High in protein (21 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL101",
+     "score": 74.483654,
+     "reasons": [
+      "A ½ portion (252 kcal) keeps you within your lunch budget",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL200",
+     "score": 73.798077,
+     "reasons": [
+      "Fits your lunch budget: 264 of 260 kcal",
+      "Rich in fibre for its calories",
+      "Matches your hot spice preference"
+     ]
+    },
+    {
+     "id": "SL291",
+     "score": 73.798077,
+     "reasons": [
+      "Fits your lunch budget: 264 of 260 kcal",
+      "Rich in fibre for its calories",
+      "Matches your hot spice preference"
+     ]
+    },
+    {
+     "id": "SL064",
+     "score": 72.598077,
+     "reasons": [
+      "Fits your lunch budget: 256 of 260 kcal",
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories"
+     ]
+    },
+    {
+     "id": "SL221",
+     "score": 72.453846,
+     "reasons": [
+      "A ¾ portion (262 kcal) keeps you within your lunch budget",
+      "Rich in fibre for its calories",
+      "Matches your hot spice preference"
+     ]
+    },
+    {
+     "id": "SL276",
+     "score": 72.240865,
+     "reasons": [
+      "A ¾ portion (257 kcal) keeps you within your lunch budget",
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories"
+     ]
+    },
+    {
+     "id": "SL111",
+     "score": 71.116827,
+     "reasons": [
+      "A ¾ portion (264 kcal) keeps you within your lunch budget",
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Dinner",
+   "budget": 202.0,
+   "avoid_items": [
+    "prawns",
+    " crab"
+   ],
+   "dietary_pref": "Pescatarian",
+   "spice_pref": "Mild",
+   "allergen_tags": [
+    "shellfish"
+   ],
+   "eligible": {
+    "SL011": 0.75,
+    "SL057": 0.75,
+    "SL026": 0.75,
+    "SL232": 0.5,
+    "SL190": 0.5,
+    "SL017": 1.0,
+    "SL294": 0.5,
+    "SL198": 0.5,
+    "SL199": 0.5,
+    "SL262": 0.5,
+    "SL051": 0.75,
+    "SL088": 0.5,
+    "SL121": 1.0,
+    "SL216": 0.5,
+    "SL027": 0.5,
+    "SL207": 0.5,
+    "SL210": 0.5,
+    "SL245": 0.5,
+    "SL097": 1.0,
+    "SL107": 0.75,
+    "SL089": 0.75,
+    "SL079": 0.5,
+    "SL100": 0.5,
+    "SL075": 0.5,
+    "SL106": 0.5,
+    "SL224": 0.5,
+    "SL066": 0.75,
+    "SL255": 1.0,
+    "SL197": 0.5,
+    "SL125": 0.75,
+    "SL058": 0.5,
+    "SL283": 0.75,
+    "SL090": 0.75,
+    "SL236": 0.75,
+    "SL102": 0.5,
+    "SL110": 0.75,
+    "SL285": 0.5,
+    "SL250": 1.0,
+    "SL273": 0.75,
+    "SL080": 1.0,
+    "SL239": 1.0,
+    "SL072": 0.5,
+    "SL071": 0.75,
+    "SL123": 0.5,
+    "SL248": 1.0,
+    "SL096": 0.75,
+    "SL223": 0.75,
+    "SL229": 0.75,
+    "SL226": 0.5,
+    "SL275": 0.5,
+    "SL219": 0.75,
+    "SL069": 0.5,
+    "SL300": 0.5,
+    "SL146": 0.5,
+    "SL086": 1.0,
+    "SL193": 0.5,
+    "SL253": 0.5,
+    "SL074": 0.5,
+    "SL286": 0.5,
+    "SL209": 0.5,
+    "SL059": 0.75,
+    "SL081": 0.75,
+    "SL278": 0.75,
+    "SL203": 0.5,
+    "SL112": 1.0,
+    "SL222": 0.5,
+    "SL206": 0.5,
+    "SL062": 0.5,
+    "SL115": 0.5,
+    "SL277": 0.5,
+    "SL109": 0.5,
+    "SL212": 0.5,
+    "SL145": 0.5,
+    "SL063": 1.0,
+    "SL120": 1.0,
+    "SL091": 1.0,
+    "SL118": 1.0
+   },
+   "top": [
+    {
+     "id": "SL011",
+     "score": 90.582983,
+     "reasons": [
+      "A ¾ portion (203 kcal) keeps you within your dinner budget",
+      "High in protein (28 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL057",
+     "score": 88.34078,
+     "reasons": [
+      "A ¾ portion (205 kcal) keeps you within your dinner budget",
+      "High in protein (26 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL026",
+     "score": 82.653775,
+     "reasons": [
+      "A ¾ portion (209 kcal) keeps you within your dinner budget",
+      "Good protein for its calories",
+      "Low energy density: a filling plate for fewer calories"
+     ]
+    },
+    {
+     "id": "SL232",
+     "score": 79.606559,
+     "reasons": [
+      "A ½ portion (208 kcal) keeps you within your dinner budget",
+      "Good protein for its calories"
+     ]
+    },
+    {
+     "id": "SL190",
+     "score": 78.252723,
+     "reasons": [
+      "A ½ portion (210 kcal) keeps you within your dinner budget",
+      "Good protein for its calories"
+     ]
+    },
+    {
+     "id": "SL017",
+     "score": 78.110891,
+     "reasons": [
+      "Fits your dinner budget: 170 of 202 kcal",
+      "High in protein (26 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL294",
+     "score": 78.093688,
+     "reasons": [
+      "A ½ portion (193 kcal) keeps you within your dinner budget",
+      "Good protein for its calories"
+     ]
+    },
+    {
+     "id": "SL198",
+     "score": 75.741584,
+     "reasons": [
+      "A ½ portion (190 kcal) keeps you within your dinner budget",
+      "Good protein for its calories",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL199",
+     "score": 73.587129,
+     "reasons": [
+      "A ½ portion (199 kcal) keeps you within your dinner budget"
+     ]
+    },
+    {
+     "id": "SL262",
+     "score": 73.587129,
+     "reasons": [
+      "A ½ portion (199 kcal) keeps you within your dinner budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Snack",
+   "budget": 861.0,
+   "avoid_items": [
+    "wheat"
+   ],
+   "dietary_pref": "Non-Vegetarian",
+   "spice_pref": "Medium",
+   "allergen_tags": [
+    "gluten"
+   ],
+   "eligible": {
+    "SL055": 1.0,
+    "SL021": 1.0,
+    "SL174": 1.0,
+    "SL052": 1.0,
+    "SL167": 1.0,
+    "SL164": 1.0,
+    "SL163": 1.0,
+    "SL172": 1.0,
+    "SL169": 1.0,
+    "SL175": 1.0,
+    "SL170": 1.0,
+    "SL171": 1.0,
+    "SL165": 1.0,
+    "SL134": 1.0,
+    "SL177": 1.0,
+    "SL168": 1.0,
+    "SL130": 1.0,
+    "SL132": 1.0,
+    "SL138": 1.0,
+    "SL185": 1.0,
+    "SL128": 1.0,
+    "SL189": 1.0,
+    "SL135": 1.0,
+    "SL133": 1.0,
+    "SL139": 1.0,
+    "SL137": 1.0,
+    "SL136": 1.0,
+    "SL129": 1.0,
+    "SL131": 1.0,
+    "SL187": 1.0,
+    "SL188": 1.0
+   },
+   "top": [
+    {
+     "id": "SL055",
+     "score": 49.609146,
+     "reasons": [
+      "High in protein (33 g) to keep you full",
+      "Matches your medium spice preference",
+      "Light option: 303 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL021",
+     "score": 49.563008,
+     "reasons": [
+      "High in protein (25 g) to keep you full",
+      "Rich in fibre for its calories",
+      "Matches your medium spice preference"
+     ]
+    },
+    {
+     "id": "SL174",
+     "score": 47.101016,
+     "reasons": [
+      "Light option: 512 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL052",
+     "score": 45.820122,
+     "reasons": [
+      "High in protein (32 g) to keep you full",
+      "Light option: 273 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL167",
+     "score": 43.650407,
+     "reasons": [
+      "Light option: 500 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL164",
+     "score": 41.585976,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Matches your medium spice preference",
+      "Light option: 339 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL163",
+     "score": 40.222764,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Matches your medium spice preference",
+      "Light option: 325 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL172",
+     "score": 39.51687,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Light option: 332 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL169",
+     "score": 38.803862,
+     "reasons": [
+      "Light option: 445 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL175",
+     "score": 36.75061,
+     "reasons": [
+      "Light option: 381 kcal leaves room in your snack budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Snack",
+   "budget": 426.0,
+   "avoid_items": [
+    "nuts"
+   ],
+   "dietary_pref": "Vegan",
+   "spice_pref": "Medium",
+   "allergen_tags": [
+    "peanut",
+    "tree_nut"
+   ],
+   "eligible": {
+    "SL132": 1.0,
+    "SL138": 1.0,
+    "SL185": 1.0,
+    "SL189": 1.0,
+    "SL135": 1.0,
+    "SL133": 1.0,
+    "SL139": 1.0,
+    "SL137": 1.0,
+    "SL136": 1.0
+   },
+   "top": [
+    {
+     "id": "SL132",
+     "score": 31.077465,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Light option: 180 kcal leaves room in your snack budget",
+      "Quick: ready in about 13 minutes"
+     ]
+    },
+    {
+     "id": "SL138",
+     "score": 24.594014,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 141 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL185",
+     "score": 15.810094,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 88 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL189",
+     "score": 11.82007,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 66 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL135",
+     "score": 11.68439,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Light option: 67 kcal leaves room in your snack budget",
+      "Quick: ready in about 7 minutes"
+     ]
+    },
+    {
+     "id": "SL133",
+     "score": 11.430751,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 65 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL139",
+     "score": 10.384155,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Matches your medium spice preference"
+     ]
+    },
+    {
+     "id": "SL137",
+     "score": 8.069366,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Matches your medium spice preference"
+     ]
+    },
+    {
+     "id": "SL136",
+     "score": 7.994366,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Matches your medium spice preference"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Lunch",
+   "budget": 647.0,
+   "avoid_items": [
+    "egg"
+   ],
+   "dietary_pref": "Non-Vegetarian",
+   "spice_pref": "Mild",
+   "allergen_tags": [
+    "egg"
+   ],
+   "eligible": {
+    "SL244": 1.0,
+    "SL038": 1.0,
+    "SL282": 1.0,
+    "SL007": 0.5,
+    "SL280": 1.0,
+    "SL296": 1.0,
+    "SL260": 1.0,
+    "SL053": 1.0,
+    "SL194": 1.0,
+    "SL024": 1.0,
+    "SL070": 1.0,
+    "SL266": 1.0,
+    "SL289": 1.0,
+    "SL268": 1.0,
+    "SL030": 1.0,
+    "SL002": 1.0,
+    "SL140": 1.0,
+    "SL257": 1.0,
+    "SL031": 1.0,
+    "SL299": 1.0,
+    "SL228": 1.0,
+    "SL010": 1.0,
+    "SL196": 1.0,
+    "SL042": 1.0,
+    "SL211": 1.0,
+    "SL201": 1.0,
+    "SL258": 1.0,
+    "SL101": 1.0,
+    "SL041": 1.0,
+    "SL272": 1.0,
+    "SL001": 1.0,
+    "SL141": 1.0,
+    "SL213": 1.0,
+    "SL237": 1.0,
+    "SL018": 1.0,
+    "SL016": 1.0,
+    "SL234": 1.0,
+    "SL208": 1.0,
+    "SL215": 1.0,
+    "SL290": 1.0,
+    "SL008": 1.0,
+    "SL025": 1.0,
+    "SL054": 1.0,
+    "SL246": 1.0,
+    "SL265": 1.0,
+    "SL238": 1.0,
+    "SL077": 1.0,
+    "SL249": 1.0,
+    "SL142": 1.0,
+    "SL085": 1.0,
+    "SL012": 1.0,
+    "SL240": 1.0,
+    "SL113": 1.0,
+    "SL073": 1.0,
+    "SL242": 1.0,
+    "SL254": 1.0,
+    "SL298": 1.0,
+    "SL004": 1.0,
+    "SL295": 1.0,
+    "SL087": 1.0,
+    "SL252": 1.0,
+    "SL020": 1.0,
+    "SL202": 1.0,
+    "SL261": 1.0,
+    "SL243": 1.0,
+    "SL083": 1.0,
+    "SL259": 1.0,
+    "SL247": 1.0,
+    "SL288": 1.0,
+    "SL287": 1.0,
+    "SL078": 1.0,
+    "SL221": 1.0,
+    "SL269": 1.0,
+    "SL276": 1.0,
+    "SL111": 1.0,
+    "SL271": 1.0,
+    "SL095": 1.0,
+    "SL263": 1.0,
+    "SL076": 1.0,
+    "SL218": 1.0,
+    "SL068": 1.0,
+    "SL230": 1.0,
+    "SL065": 1.0,
+    "SL204": 1.0,
+    "SL092": 1.0,
+    "SL217": 1.0,
+    "SL270": 1.0,
+    "SL191": 1.0,
+    "SL279": 1.0,
+    "SL251": 1.0,
+    "SL233": 1.0,
+    "SL200": 1.0,
+    "SL291": 1.0,
+    "SL064": 1.0,
+    "SL192": 1.0,
+    "SL267": 1.0,
+    "SL292": 1.0,
+    "SL122": 1.0,
+    "SL225": 1.0,
+    "SL284": 1.0,
+    "SL114": 1.0,
+    "SL127": 1.0,
+    "SL119": 1.0,
+    "SL060": 1.0,
+    "SL116": 1.0,
+    "SL117": 1.0,
+    "SL082": 1.0,
+    "SL094": 1.0,
+    "SL124": 1.0,
+    "SL084": 1.0,
+    "SL061": 1.0,
+    "SL126": 1.0,
+    "SL067": 1.0,
+    "SL093": 1.0
+   },
+   "top": [
+    {
+     "id": "SL244",
+     "score": 94.806801,
+     "reasons": [
+      "Fits your lunch budget: 695 of 647 kcal",
+      "High in protein (56 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL038",
+     "score": 91.119359,
+     "reasons": [
+      "Fits your lunch budget: 666 of 647 kcal",
+      "High in protein (31 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL282",
+     "score": 91.011167,
+     "reasons": [
+      "Fits your lunch budget: 667 of 647 kcal",
+      "High in protein (31 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL007",
+     "score": 86.543721,
+     "reasons": [
+      "A ½ portion (662 kcal) keeps you within your lunch budget",
+      "High in protein (24 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL280",
+     "score": 86.476043,
+     "reasons": [
+      "Fits your lunch budget: 522 of 647 kcal",
+      "High in protein (42 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL296",
+     "score": 86.476043,
+     "reasons": [
+      "Fits your lunch budget: 522 of 647 kcal",
+      "High in protein (42 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL260",
+     "score": 86.367852,
+     "reasons": [
+      "Fits your lunch budget: 521 of 647 kcal",
+      "High in protein (42 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL053",
+     "score": 81.219977,
+     "reasons": [
+      "High in protein (35 g) to keep you full",
+      "Matches your mild spice preference",
+      "Light option: 506 kcal leaves room in your lunch budget"
+     ]
+    },
+    {
+     "id": "SL194",
+     "score": 79.540301,
+     "reasons": [
+      "Fits your lunch budget: 539 of 647 kcal",
+      "High in protein (28 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL024",
+     "score": 79.046252,
+     "reasons": [
+      "High in protein (34 g) to keep you full",
+      "Light option: 497 kcal leaves room in your lunch budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Snack",
+   "budget": 253.0,
+   "avoid_items": [
+    "fish"
+   ],
+   "dietary_pref": "Vegetarian",
+   "spice_pref": "Hot",
+   "allergen_tags": [
+    "fish"
+   ],
+   "eligible": {
+    "SL164": 0.75,
+    "SL172": 0.75,
+    "SL163": 0.75,
+    "SL050": 0.5,
+    "SL159": 0.5,
+    "SL174": 0.5,
+    "SL176": 0.75,
+    "SL186": 0.5,
+    "SL167": 0.5,
+    "SL179": 0.5,
+    "SL158": 1.0,
+    "SL173": 0.5,
+    "SL162": 1.0,
+    "SL175": 0.75,
+    "SL169": 0.5,
+    "SL177": 1.0,
+    "SL168": 1.0,
+    "SL170": 0.5,
+    "SL171": 0.5,
+    "SL132": 1.0,
+    "SL138": 1.0,
+    "SL185": 1.0,
+    "SL189": 1.0,
+    "SL135": 1.0,
+    "SL133": 1.0,
+    "SL139": 1.0,
+    "SL137": 1.0,
+    "SL136": 1.0,
+    "SL187": 1.0,
+    "SL188": 1.0
+   },
+   "top": [
+    {
+     "id": "SL164",
+     "score": 80.1729,
+     "reasons": [
+      "A ¾ portion (254 kcal) keeps you within your snack budget",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL172",
+     "score": 78.287031,
+     "reasons": [
+      "A ¾ portion (249 kcal) keeps you within your snack budget",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL163",
+     "score": 77.790711,
+     "reasons": [
+      "A ¾ portion (244 kcal) keeps you within your snack budget",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL050",
+     "score": 75.429941,
+     "reasons": [
+      "A ½ portion (249 kcal) keeps you within your snack budget",
+      "Matches your hot spice preference"
+     ]
+    },
+    {
+     "id": "SL159",
+     "score": 72.646443,
+     "reasons": [
+      "A ½ portion (236 kcal) keeps you within your snack budget"
+     ]
+    },
+    {
+     "id": "SL174",
+     "score": 71.90746,
+     "reasons": [
+      "A ½ portion (256 kcal) keeps you within your snack budget"
+     ]
+    },
+    {
+     "id": "SL176",
+     "score": 71.426902,
+     "reasons": [
+      "A ¾ portion (239 kcal) keeps you within your snack budget"
+     ]
+    },
+    {
+     "id": "SL186",
+     "score": 71.010623,
+     "reasons": [
+      "A ½ portion (269 kcal) keeps you within your snack budget",
+      "Rich in fibre for its calories",
+      "Quick: ready in about 11 minutes"
+     ]
+    },
+    {
+     "id": "SL167",
+     "score": 70.66996,
+     "reasons": [
+      "A ½ portion (250 kcal) keeps you within your snack budget"
+     ]
+    },
+    {
+     "id": "SL179",
+     "score": 69.700642,
+     "reasons": [
+      "A ½ portion (239 kcal) keeps you within your snack budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Breakfast",
+   "budget": 652.0,
+   "avoid_items": [
+    "coconut"
+   ],
+   "dietary_pref": "Vegetarian",
+   "spice_pref": "Medium",
+   "allergen_tags": [
+    "coconut"
+   ],
+   "eligible": {
+    "SL153": 1.0,
+    "SL150": 1.0,
+    "SL184": 1.0,
+    "SL182": 1.0
+   },
+   "top": [
+    {
+     "id": "SL153",
+     "score": 73.620092,
+     "reasons": [
+      "Fits your breakfast budget: 707 of 652 kcal"
+     ]
+    },
+    {
+     "id": "SL150",
+     "score": 43.537117,
+     "reasons": [
+      "Light option: 365 kcal leaves room in your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL184",
+     "score": 22.679601,
+     "reasons": [
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 184 kcal leaves room in your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL182",
+     "score": 22.304601,
+     "reasons": [
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 184 kcal leaves room in your breakfast budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Snack",
+   "budget": 762.0,
+   "avoid_items": [
+    "mushroom",
+    " kithul"
+   ],
+   "dietary_pref": "Non-Vegetarian",
+   "spice_pref": "Medium",
+   "allergen_tags": [],
+   "eligible": {
+    "SL160": 1.0,
+    "SL186": 1.0,
+    "SL161": 1.0,
+    "SL050": 1.0,
+    "SL159": 1.0,
+    "SL021": 1.0,
+    "SL055": 1.0,
+    "SL013": 1.0,
+    "SL052": 1.0,
+    "SL157": 1.0,
+    "SL164": 1.0,
+    "SL163": 1.0,
+    "SL166": 1.0,
+    "SL156": 1.0,
+    "SL158": 1.0,
+    "SL165": 1.0,
+    "SL134": 1.0,
+    "SL162": 1.0,
+    "SL130": 1.0,
+    "SL132": 1.0,
+    "SL138": 1.0,
+    "SL185": 1.0,
+    "SL128": 1.0,
+    "SL189": 1.0,
+    "SL135": 1.0,
+    "SL133": 1.0,
+    "SL139": 1.0,
+    "SL137": 1.0,
+    "SL136": 1.0,
+    "SL129": 1.0,
+    "SL131": 1.0,
+    "SL187": 1.0,
+    "SL188": 1.0
+   },
+   "top": [
+    {
+     "id": "SL160",
+     "score": 62.714895,
+     "reasons": [
+      "High in protein (23 g) to keep you full",
+      "Light option: 499 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL186",
+     "score": 60.297572,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Light option: 538 kcal leaves room in your snack budget",
+      "Quick: ready in about 11 minutes"
+     ]
+    },
+    {
+     "id": "SL161",
+     "score": 59.792126,
+     "reasons": [
+      "High in protein (22 g) to keep you full",
+      "Matches your medium spice preference",
+      "Light option: 468 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL050",
+     "score": 59.006168,
+     "reasons": [
+      "Light option: 497 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL159",
+     "score": 58.05958,
+     "reasons": [
+      "Light option: 472 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL021",
+     "score": 53.566273,
+     "reasons": [
+      "High in protein (25 g) to keep you full",
+      "Rich in fibre for its calories",
+      "Matches your medium spice preference"
+     ]
+    },
+    {
+     "id": "SL055",
+     "score": 52.809646,
+     "reasons": [
+      "High in protein (33 g) to keep you full",
+      "Matches your medium spice preference",
+      "Light option: 303 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL013",
+     "score": 52.070276,
+     "reasons": [
+      "High in protein (26 g) to keep you full",
+      "Matches your medium spice preference",
+      "Light option: 357 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL052",
+     "score": 48.70374,
+     "reasons": [
+      "High in protein (32 g) to keep you full",
+      "Light option: 273 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL157",
+     "score": 46.273097,
+     "reasons": [
+      "High in protein (21 g) to keep you full",
+      "Light option: 329 kcal leaves room in your snack budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Snack",
+   "budget": 885.0,
+   "avoid_items": [
+    "soy sauce"
+   ],
+   "dietary_pref": "Vegan",
+   "spice_pref": "Mild",
+   "allergen_tags": [],
+   "eligible": {
+    "SL132": 1.0,
+    "SL138": 1.0,
+    "SL185": 1.0,
+    "SL189": 1.0,
+    "SL135": 1.0,
+    "SL133": 1.0,
+    "SL139": 1.0,
+    "SL137": 1.0,
+    "SL136": 1.0
+   },
+   "top": [
+    {
+     "id": "SL132",
+     "score": 15.737288,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Light option: 180 kcal leaves room in your snack budget",
+      "Quick: ready in about 13 minutes"
+     ]
+    },
+    {
+     "id": "SL138",
+     "score": 12.577542,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 141 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL185",
+     "score": 8.310452,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL189",
+     "score": 6.195339,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL135",
+     "score": 5.974435,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Light option: 67 kcal leaves room in your snack budget",
+      "Quick: ready in about 7 minutes"
+     ]
+    },
+    {
+     "id": "SL133",
+     "score": 5.891243,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 65 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL139",
+     "score": 5.270763,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 60 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL137",
+     "score": 4.234322,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 45 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL136",
+     "score": 4.159322,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 45 kcal leaves room in your snack budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Lunch",
+   "budget": 565.0,
+   "avoid_items": [
+    "bitter gourd"
+   ],
+   "dietary_pref": "Non-Vegetarian",
+   "spice_pref": "Medium",
+   "allergen_tags": [],
+   "eligible": {
+    "SL022": 1.0,
+    "SL280": 1.0,
+    "SL296": 1.0,
+    "SL244": 0.75,
+    "SL260": 1.0,
+    "SL053": 1.0,
+    "SL194": 1.0,
+    "SL034": 0.75,
+    "SL023": 1.0,
+    "SL024": 1.0,
+    "SL044": 0.75,
+    "SL030": 1.0,
+    "SL002": 1.0,
+    "SL289": 1.0,
+    "SL268": 1.0,
+    "SL257": 1.0,
+    "SL031": 1.0,
+    "SL282": 0.75,
+    "SL228": 1.0,
+    "SL038": 0.75,
+    "SL299": 1.0,
+    "SL010": 1.0,
+    "SL196": 1.0,
+    "SL042": 1.0,
+    "SL211": 1.0,
+    "SL101": 1.0,
+    "SL041": 1.0,
+    "SL141": 1.0,
+    "SL070": 1.0,
+    "SL266": 1.0,
+    "SL272": 1.0,
+    "SL001": 1.0,
+    "SL201": 1.0,
+    "SL258": 1.0,
+    "SL213": 1.0,
+    "SL018": 1.0,
+    "SL237": 1.0,
+    "SL016": 1.0,
+    "SL234": 1.0,
+    "SL208": 1.0,
+    "SL215": 1.0,
+    "SL290": 1.0,
+    "SL140": 1.0,
+    "SL008": 1.0,
+    "SL025": 1.0,
+    "SL246": 1.0,
+    "SL265": 1.0,
+    "SL054": 1.0,
+    "SL077": 1.0,
+    "SL238": 1.0,
+    "SL249": 1.0,
+    "SL142": 1.0,
+    "SL085": 1.0,
+    "SL240": 1.0,
+    "SL113": 1.0,
+    "SL012": 1.0,
+    "SL073": 1.0,
+    "SL047": 1.0,
+    "SL242": 1.0,
+    "SL254": 1.0,
+    "SL298": 1.0,
+    "SL295": 1.0,
+    "SL087": 1.0,
+    "SL252": 1.0,
+    "SL202": 1.0,
+    "SL261": 1.0,
+    "SL083": 1.0,
+    "SL243": 1.0,
+    "SL004": 1.0,
+    "SL259": 1.0,
+    "SL020": 1.0,
+    "SL247": 1.0,
+    "SL288": 1.0,
+    "SL287": 1.0,
+    "SL078": 1.0,
+    "SL221": 1.0,
+    "SL269": 1.0,
+    "SL111": 1.0,
+    "SL276": 1.0,
+    "SL271": 1.0,
+    "SL095": 1.0,
+    "SL263": 1.0,
+    "SL076": 1.0,
+    "SL218": 1.0,
+    "SL068": 1.0,
+    "SL230": 1.0,
+    "SL065": 1.0,
+    "SL204": 1.0,
+    "SL217": 1.0,
+    "SL270": 1.0,
+    "SL191": 1.0,
+    "SL279": 1.0,
+    "SL251": 1.0,
+    "SL233": 1.0,
+    "SL200": 1.0,
+    "SL291": 1.0,
+    "SL064": 1.0,
+    "SL192": 1.0,
+    "SL267": 1.0,
+    "SL292": 1.0,
+    "SL122": 1.0,
+    "SL225": 1.0,
+    "SL284": 1.0,
+    "SL114": 1.0,
+    "SL127": 1.0,
+    "SL119": 1.0,
+    "SL060": 1.0,
+    "SL117": 1.0,
+    "SL082": 1.0,
+    "SL116": 1.0,
+    "SL124": 1.0,
+    "SL084": 1.0,
+    "SL061": 1.0,
+    "SL126": 1.0,
+    "SL067": 1.0
+   },
+   "top": [
+    {
+     "id": "SL022",
+     "score": 96.100442,
+     "reasons": [
+      "Fits your lunch budget: 588 of 565 kcal",
+      "High in protein (39 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL280",
+     "score": 94.672566,
+     "reasons": [
+      "Fits your lunch budget: 522 of 565 kcal",
+      "High in protein (42 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL296",
+     "score": 94.672566,
+     "reasons": [
+      "Fits your lunch budget: 522 of 565 kcal",
+      "High in protein (42 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL244",
+     "score": 94.579646,
+     "reasons": [
+      "A ¾ portion (521 kcal) keeps you within your lunch budget",
+      "High in protein (42 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL260",
+     "score": 94.548673,
+     "reasons": [
+      "Fits your lunch budget: 521 of 565 kcal",
+      "High in protein (42 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL053",
+     "score": 89.165265,
+     "reasons": [
+      "Fits your lunch budget: 506 of 565 kcal",
+      "High in protein (35 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL194",
+     "score": 88.003761,
+     "reasons": [
+      "Fits your lunch budget: 539 of 565 kcal",
+      "High in protein (28 g) to keep you full",
+      "Matches your medium spice preference"
+     ]
+    },
+    {
+     "id": "SL034",
+     "score": 87.195686,
+     "reasons": [
+      "A ¾ portion (623 kcal) keeps you within your lunch budget",
+      "High in protein (33 g) to keep you full",
+      "Matches your medium spice preference"
+     ]
+    },
+    {
+     "id": "SL023",
+     "score": 87.029646,
+     "reasons": [
+      "Fits your lunch budget: 493 of 565 kcal",
+      "High in protein (35 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL024",
+     "score": 86.850221,
+     "reasons": [
+      "Fits your lunch budget: 497 of 565 kcal",
+      "High in protein (34 g) to keep you full"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Snack",
+   "budget": 414.0,
+   "avoid_items": [
+    "seafood"
+   ],
+   "dietary_pref": "Non-Vegetarian",
+   "spice_pref": "Medium",
+   "allergen_tags": [
+    "fish",
+    "mollusc",
+    "shellfish"
+   ],
+   "eligible": {
+    "SL186": 0.75,
+    "SL160": 0.75,
+    "SL173": 0.75,
+    "SL159": 1.0,
+    "SL050": 0.75,
+    "SL164": 1.0,
+    "SL170": 1.0,
+    "SL175": 1.0,
+    "SL174": 0.75,
+    "SL171": 1.0,
+    "SL163": 1.0,
+    "SL172": 1.0,
+    "SL169": 1.0,
+    "SL179": 0.75,
+    "SL167": 0.75,
+    "SL180": 0.5,
+    "SL176": 1.0,
+    "SL158": 1.0,
+    "SL162": 1.0,
+    "SL177": 1.0,
+    "SL168": 1.0,
+    "SL132": 1.0,
+    "SL138": 1.0,
+    "SL185": 1.0,
+    "SL189": 1.0,
+    "SL135": 1.0,
+    "SL133": 1.0,
+    "SL139": 1.0,
+    "SL137": 1.0,
+    "SL136": 1.0,
+    "SL187": 1.0,
+    "SL188": 1.0
+   },
+   "top": [
+    {
+     "id": "SL186",
+     "score": 76.380888,
+     "reasons": [
+      "A ¾ portion (404 kcal) keeps you within your snack budget",
+      "Rich in fibre for its calories",
+      "Quick: ready in about 11 minutes"
+     ]
+    },
+    {
+     "id": "SL160",
+     "score": 75.935236,
+     "reasons": [
+      "A ¾ portion (374 kcal) keeps you within your snack budget"
+     ]
+    },
+    {
+     "id": "SL173",
+     "score": 75.65163,
+     "reasons": [
+      "A ¾ portion (410 kcal) keeps you within your snack budget"
+     ]
+    },
+    {
+     "id": "SL159",
+     "score": 74.893237,
+     "reasons": [
+      "Fits your snack budget: 472 of 414 kcal"
+     ]
+    },
+    {
+     "id": "SL050",
+     "score": 73.037862,
+     "reasons": [
+      "A ¾ portion (373 kcal) keeps you within your snack budget"
+     ]
+    },
+    {
+     "id": "SL164",
+     "score": 71.343841,
+     "reasons": [
+      "Fits your snack budget: 339 of 414 kcal",
+      "Rich in fibre for its calories",
+      "Matches your medium spice preference"
+     ]
+    },
+    {
+     "id": "SL170",
+     "score": 70.275604,
+     "reasons": [
+      "Fits your snack budget: 397 of 414 kcal"
+     ]
+    },
+    {
+     "id": "SL175",
+     "score": 70.19529,
+     "reasons": [
+      "Fits your snack budget: 381 of 414 kcal"
+     ]
+    },
+    {
+     "id": "SL174",
+     "score": 69.033786,
+     "reasons": [
+      "A ¾ portion (384 kcal) keeps you within your snack budget"
+     ]
+    },
+    {
+     "id": "SL171",
+     "score": 68.886111,
+     "reasons": [
+      "Fits your snack budget: 391 of 414 kcal"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Dinner",
+   "budget": 326.0,
+   "avoid_items": [
+    "milk",
+    " gluten"
+   ],
+   "dietary_pref": "Pescatarian",
+   "spice_pref": "Hot",
+   "allergen_tags": [
+    "dairy",
+    "gluten"
+   ],
+   "eligible": {
+    "SL235": 0.5,
+    "SL103": 0.5,
+    "SL011": 1.0,
+    "SL057": 1.0,
+    "SL190": 0.75,
+    "SL232": 0.75,
+    "SL241": 1.0,
+    "SL028": 1.0,
+    "SL205": 1.0,
+    "SL294": 0.75,
+    "SL027": 1.0,
+    "SL115": 1.0,
+    "SL277": 1.0,
+    "SL198": 0.75,
+    "SL102": 1.0,
+    "SL275": 1.0,
+    "SL062": 1.0,
+    "SL300": 1.0,
+    "SL214": 0.5,
+    "SL212": 1.0,
+    "SL106": 1.0,
+    "SL224": 1.0,
+    "SL206": 1.0,
+    "SL098": 0.5,
+    "SL146": 0.75,
+    "SL226": 0.75,
+    "SL109": 1.0,
+    "SL069": 0.75,
+    "SL256": 0.5,
+    "SL199": 0.75,
+    "SL262": 0.75,
+    "SL285": 0.75,
+    "SL071": 1.0,
+    "SL203": 1.0,
+    "SL222": 1.0,
+    "SL079": 0.75,
+    "SL075": 0.75,
+    "SL059": 1.0,
+    "SL081": 1.0,
+    "SL278": 1.0,
+    "SL088": 0.75,
+    "SL209": 1.0,
+    "SL193": 1.0,
+    "SL253": 1.0,
+    "SL216": 0.75,
+    "SL207": 0.75,
+    "SL210": 0.75,
+    "SL245": 0.75,
+    "SL219": 1.0,
+    "SL056": 0.5,
+    "SL227": 0.5,
+    "SL100": 0.75,
+    "SL074": 1.0,
+    "SL286": 1.0,
+    "SL229": 1.0,
+    "SL197": 0.75,
+    "SL058": 0.75,
+    "SL123": 1.0,
+    "SL283": 1.0,
+    "SL066": 1.0,
+    "SL125": 1.0,
+    "SL090": 1.0,
+    "SL236": 1.0,
+    "SL072": 0.75,
+    "SL099": 0.5,
+    "SL089": 1.0,
+    "SL144": 0.5,
+    "SL273": 1.0,
+    "SL110": 1.0,
+    "SL096": 1.0,
+    "SL223": 1.0,
+    "SL017": 1.0,
+    "SL255": 1.0,
+    "SL250": 1.0,
+    "SL121": 1.0,
+    "SL080": 1.0,
+    "SL239": 1.0,
+    "SL248": 1.0,
+    "SL086": 1.0,
+    "SL112": 1.0,
+    "SL063": 1.0,
+    "SL120": 1.0,
+    "SL091": 1.0,
+    "SL118": 1.0
+   },
+   "top": [
+    {
+     "id": "SL235",
+     "score": 88.912347,
+     "reasons": [
+      "A ½ portion (318 kcal) keeps you within your dinner budget",
+      "High in protein (28 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL103",
+     "score": 86.453298,
+     "reasons": [
+      "A ½ portion (347 kcal) keeps you within your dinner budget",
+      "High in protein (28 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL011",
+     "score": 85.65046,
+     "reasons": [
+      "Fits your dinner budget: 270 of 326 kcal",
+      "High in protein (37 g) to keep you full",
+      "Matches your hot spice preference"
+     ]
+    },
+    {
+     "id": "SL057",
+     "score": 84.344632,
+     "reasons": [
+      "Fits your dinner budget: 273 of 326 kcal",
+      "High in protein (34 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL190",
+     "score": 84.175537,
+     "reasons": [
+      "A ¾ portion (315 kcal) keeps you within your dinner budget",
+      "High in protein (22 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL232",
+     "score": 84.101572,
+     "reasons": [
+      "A ¾ portion (311 kcal) keeps you within your dinner budget",
+      "High in protein (23 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL241",
+     "score": 82.178834,
+     "reasons": [
+      "Fits your dinner budget: 358 of 326 kcal",
+      "High in protein (25 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL028",
+     "score": 80.099387,
+     "reasons": [
+      "Fits your dinner budget: 360 of 326 kcal",
+      "High in protein (23 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL205",
+     "score": 80.099387,
+     "reasons": [
+      "Fits your dinner budget: 360 of 326 kcal",
+      "High in protein (23 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL294",
+     "score": 78.981327,
+     "reasons": [
+      "A ¾ portion (290 kcal) keeps you within your dinner budget",
+      "High in protein (22 g) to keep you full"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Snack",
+   "budget": 800.0,
+   "avoid_items": [
+    "karawila"
+   ],
+   "dietary_pref": "Non-Vegetarian",
+   "spice_pref": "Mild",
+   "allergen_tags": [],
+   "eligible": {
+    "SL180": 1.0,
+    "SL178": 0.5,
+    "SL160": 1.0,
+    "SL186": 1.0,
+    "SL161": 1.0,
+    "SL050": 1.0,
+    "SL173": 1.0,
+    "SL159": 1.0,
+    "SL021": 1.0,
+    "SL055": 1.0,
+    "SL013": 1.0,
+    "SL174": 1.0,
+    "SL179": 1.0,
+    "SL052": 1.0,
+    "SL167": 1.0,
+    "SL157": 1.0,
+    "SL164": 1.0,
+    "SL163": 1.0,
+    "SL172": 1.0,
+    "SL169": 1.0,
+    "SL175": 1.0,
+    "SL156": 1.0,
+    "SL166": 1.0,
+    "SL170": 1.0,
+    "SL171": 1.0,
+    "SL176": 1.0,
+    "SL158": 1.0,
+    "SL165": 1.0,
+    "SL134": 1.0,
+    "SL162": 1.0,
+    "SL177": 1.0,
+    "SL168": 1.0,
+    "SL130": 1.0,
+    "SL132": 1.0,
+    "SL138": 1.0,
+    "SL185": 1.0,
+    "SL128": 1.0,
+    "SL189": 1.0,
+    "SL135": 1.0,
+    "SL133": 1.0,
+    "SL139": 1.0,
+    "SL137": 1.0,
+    "SL136": 1.0,
+    "SL129": 1.0,
+    "SL131": 1.0,
+    "SL187": 1.0,
+    "SL188": 1.0
+   },
+   "top": [
+    {
+     "id": "SL180",
+     "score": 71.2375,
+     "reasons": [
+      "Fits your snack budget: 695 of 800 kcal",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL178",
+     "score": 65.25625,
+     "reasons": [
+      "A ½ portion (619 kcal) keeps you within your snack budget",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL160",
+     "score": 60.5375,
+     "reasons": [
+      "High in protein (23 g) to keep you full",
+      "Matches your mild spice preference",
+      "Light option: 499 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL186",
+     "score": 57.95,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Matches your mild spice preference",
+      "Light option: 538 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL161",
+     "score": 57.75,
+     "reasons": [
+      "High in protein (22 g) to keep you full",
+      "Light option: 468 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL050",
+     "score": 56.8375,
+     "reasons": [
+      "Light option: 497 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL173",
+     "score": 56.325,
+     "reasons": [
+      "Matches your mild spice preference",
+      "Light option: 546 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL159",
+     "score": 56.0,
+     "reasons": [
+      "Matches your mild spice preference",
+      "Light option: 472 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL021",
+     "score": 51.9125,
+     "reasons": [
+      "High in protein (25 g) to keep you full",
+      "Rich in fibre for its calories",
+      "Light option: 379 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL055",
+     "score": 51.4875,
+     "reasons": [
+      "High in protein (33 g) to keep you full",
+      "Light option: 303 kcal leaves room in your snack budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Snack",
+   "budget": 500.0,
+   "avoid_items": [],
+   "dietary_pref": "Pescatarian",
+   "spice_pref": "Mild",
+   "allergen_tags": [],
+   "eligible": {
+    "SL050": 1.0,
+    "SL161": 1.0,
+    "SL159": 1.0,
+    "SL186": 1.0,
+    "SL180": 0.75,
+    "SL179": 1.0,
+    "SL174": 1.0,
+    "SL167": 1.0,
+    "SL173": 1.0,
+    "SL021": 1.0,
+    "SL013": 1.0,
+    "SL055": 1.0,
+    "SL169": 1.0,
+    "SL157": 1.0,
+    "SL052": 1.0,
+    "SL164": 1.0,
+    "SL163": 1.0,
+    "SL175": 1.0,
+    "SL172": 1.0,
+    "SL170": 1.0,
+    "SL171": 1.0,
+    "SL166": 1.0,
+    "SL156": 1.0,
+    "SL176": 1.0,
+    "SL158": 1.0,
+    "SL165": 1.0,
+    "SL162": 1.0,
+    "SL177": 1.0,
+    "SL134": 1.0,
+    "SL168": 1.0,
+    "SL130": 1.0,
+    "SL132": 1.0,
+    "SL138": 1.0,
+    "SL185": 1.0,
+    "SL128": 1.0,
+    "SL189": 1.0,
+    "SL135": 1.0,
+    "SL133": 1.0,
+    "SL139": 1.0,
+    "SL137": 1.0,
+    "SL136": 1.0,
+    "SL129": 1.0,
+    "SL131": 1.0,
+    "SL187": 1.0,
+    "SL188": 1.0
+   },
+   "top": [
+    {
+     "id": "SL050",
+     "score": 82.93,
+     "reasons": [
+      "Fits your snack budget: 497 of 500 kcal"
+     ]
+    },
+    {
+     "id": "SL161",
+     "score": 82.32,
+     "reasons": [
+      "Fits your snack budget: 468 of 500 kcal",
+      "High in protein (22 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL159",
+     "score": 80.78,
+     "reasons": [
+      "Fits your snack budget: 472 of 500 kcal",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL186",
+     "score": 75.555,
+     "reasons": [
+      "Fits your snack budget: 538 of 500 kcal",
+      "Rich in fibre for its calories",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL180",
+     "score": 74.84375,
+     "reasons": [
+      "A ¾ portion (521 kcal) keeps you within your snack budget",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL179",
+     "score": 74.205,
+     "reasons": [
+      "Fits your snack budget: 477 of 500 kcal",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL174",
+     "score": 73.795,
+     "reasons": [
+      "Fits your snack budget: 512 of 500 kcal",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL167",
+     "score": 73.0,
+     "reasons": [
+      "Fits your snack budget: 500 of 500 kcal",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL173",
+     "score": 72.11,
+     "reasons": [
+      "Fits your snack budget: 546 of 500 kcal",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL021",
+     "score": 71.81,
+     "reasons": [
+      "High in protein (25 g) to keep you full",
+      "Rich in fibre for its calories",
+      "Light option: 379 kcal leaves room in your snack budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Breakfast",
+   "budget": 212.0,
+   "avoid_items": [],
+   "dietary_pref": "Non-Vegetarian",
+   "spice_pref": "Hot",
+   "allergen_tags": [],
+   "eligible": {
+    "SL181": 0.75,
+    "SL151": 0.5,
+    "SL148": 0.75,
+    "SL154": 0.5,
+    "SL183": 0.75,
+    "SL155": 0.75,
+    "SL149": 0.5,
+    "SL184": 1.0,
+    "SL182": 1.0,
+    "SL147": 0.5,
+    "SL150": 0.5
+   },
+   "top": [
+    {
+     "id": "SL181",
+     "score": 72.399764,
+     "reasons": [
+      "A ¾ portion (211 kcal) keeps you within your breakfast budget",
+      "Low energy density: a filling plate for fewer calories",
+      "Quick: ready in about 24 minutes"
+     ]
+    },
+    {
+     "id": "SL151",
+     "score": 69.008019,
+     "reasons": [
+      "A ½ portion (223 kcal) keeps you within your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL148",
+     "score": 68.417099,
+     "reasons": [
+      "A ¾ portion (234 kcal) keeps you within your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL154",
+     "score": 67.63467,
+     "reasons": [
+      "A ½ portion (227 kcal) keeps you within your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL183",
+     "score": 66.512618,
+     "reasons": [
+      "A ¾ portion (193 kcal) keeps you within your breakfast budget",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL155",
+     "score": 66.436675,
+     "reasons": [
+      "A ¾ portion (236 kcal) keeps you within your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL149",
+     "score": 64.483255,
+     "reasons": [
+      "A ½ portion (190 kcal) keeps you within your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL184",
+     "score": 63.679717,
+     "reasons": [
+      "Fits your breakfast budget: 184 of 212 kcal",
+      "Low energy density: a filling plate for fewer calories"
+     ]
+    },
+    {
+     "id": "SL182",
+     "score": 63.304717,
+     "reasons": [
+      "Fits your breakfast budget: 184 of 212 kcal",
+      "Low energy density: a filling plate for fewer calories"
+     ]
+    },
+    {
+     "id": "SL147",
+     "score": 63.237028,
+     "reasons": [
+      "A ½ portion (241 kcal) keeps you within your breakfast budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Lunch",
+   "budget": 472.0,
+   "avoid_items": [
+    "dairy"
+   ],
+   "dietary_pref": "Vegan",
+   "spice_pref": "Mild",
+   "allergen_tags": [
+    "dairy"
+   ],
+   "eligible": {
+    "SL260": 1.0,
+    "SL244": 0.75,
+    "SL280": 1.0,
+    "SL296": 1.0,
+    "SL234": 1.0,
+    "SL208": 1.0,
+    "SL215": 1.0,
+    "SL290": 1.0,
+    "SL101": 1.0,
+    "SL070": 0.75,
+    "SL266": 0.75,
+    "SL246": 1.0,
+    "SL265": 1.0,
+    "SL238": 1.0,
+    "SL085": 1.0,
+    "SL249": 1.0,
+    "SL240": 1.0,
+    "SL113": 1.0,
+    "SL077": 1.0,
+    "SL073": 1.0,
+    "SL242": 1.0,
+    "SL254": 1.0,
+    "SL201": 0.75,
+    "SL258": 0.75,
+    "SL298": 1.0,
+    "SL295": 1.0,
+    "SL087": 1.0,
+    "SL252": 1.0,
+    "SL202": 1.0,
+    "SL261": 1.0,
+    "SL083": 1.0,
+    "SL243": 1.0,
+    "SL259": 1.0,
+    "SL247": 1.0,
+    "SL288": 1.0,
+    "SL287": 1.0,
+    "SL078": 1.0,
+    "SL221": 1.0,
+    "SL269": 1.0,
+    "SL111": 1.0,
+    "SL276": 1.0,
+    "SL076": 1.0,
+    "SL271": 1.0,
+    "SL095": 1.0,
+    "SL263": 1.0,
+    "SL218": 1.0,
+    "SL068": 1.0,
+    "SL230": 1.0,
+    "SL065": 1.0,
+    "SL204": 1.0,
+    "SL092": 1.0,
+    "SL217": 1.0,
+    "SL270": 1.0,
+    "SL191": 1.0,
+    "SL279": 1.0,
+    "SL251": 1.0,
+    "SL233": 1.0,
+    "SL200": 1.0,
+    "SL291": 1.0,
+    "SL064": 1.0,
+    "SL192": 1.0,
+    "SL267": 1.0,
+    "SL292": 1.0,
+    "SL122": 1.0,
+    "SL225": 1.0,
+    "SL284": 1.0,
+    "SL114": 1.0,
+    "SL127": 1.0,
+    "SL119": 1.0,
+    "SL060": 1.0,
+    "SL117": 1.0,
+    "SL082": 1.0,
+    "SL124": 1.0,
+    "SL094": 1.0,
+    "SL116": 1.0,
+    "SL084": 1.0,
+    "SL061": 1.0,
+    "SL126": 1.0,
+    "SL067": 1.0,
+    "SL093": 1.0
+   },
+   "top": [
+    {
+     "id": "SL260",
+     "score": 92.733051,
+     "reasons": [
+      "Fits your lunch budget: 521 of 472 kcal",
+      "High in protein (42 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL244",
+     "score": 92.695975,
+     "reasons": [
+      "A ¾ portion (521 kcal) keeps you within your lunch budget",
+      "High in protein (42 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL280",
+     "score": 92.584746,
+     "reasons": [
+      "Fits your lunch budget: 522 of 472 kcal",
+      "High in protein (42 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL296",
+     "score": 92.584746,
+     "reasons": [
+      "Fits your lunch budget: 522 of 472 kcal",
+      "High in protein (42 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL234",
+     "score": 79.589407,
+     "reasons": [
+      "Fits your lunch budget: 434 of 472 kcal",
+      "High in protein (20 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL208",
+     "score": 79.441102,
+     "reasons": [
+      "Fits your lunch budget: 433 of 472 kcal",
+      "High in protein (20 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL215",
+     "score": 79.441102,
+     "reasons": [
+      "Fits your lunch budget: 433 of 472 kcal",
+      "High in protein (20 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL290",
+     "score": 79.441102,
+     "reasons": [
+      "Fits your lunch budget: 433 of 472 kcal",
+      "High in protein (20 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL101",
+     "score": 78.529237,
+     "reasons": [
+      "Fits your lunch budget: 504 of 472 kcal",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL070",
+     "score": 77.502966,
+     "reasons": [
+      "A ¾ portion (470 kcal) keeps you within your lunch budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Snack",
+   "budget": 655.0,
+   "avoid_items": [
+    "prawns",
+    " crab"
+   ],
+   "dietary_pref": "Vegan",
+   "spice_pref": "Mild",
+   "allergen_tags": [
+    "shellfish"
+   ],
+   "eligible": {
+    "SL132": 1.0,
+    "SL138": 1.0,
+    "SL185": 1.0,
+    "SL189": 1.0,
+    "SL135": 1.0,
+    "SL133": 1.0,
+    "SL139": 1.0,
+    "SL137": 1.0,
+    "SL136": 1.0
+   },
+   "top": [
+    {
+     "id": "SL132",
+     "score": 20.736641,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Light option: 180 kcal leaves room in your snack budget",
+      "Quick: ready in about 13 minutes"
+     ]
+    },
+    {
+     "id": "SL138",
+     "score": 16.493702,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 141 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL185",
+     "score": 10.75458,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL189",
+     "score": 8.028435,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL135",
+     "score": 7.835305,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Light option: 67 kcal leaves room in your snack budget",
+      "Quick: ready in about 7 minutes"
+     ]
+    },
+    {
+     "id": "SL133",
+     "score": 7.696565,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 65 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL139",
+     "score": 6.937214,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 60 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL137",
+     "score": 5.48416,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 45 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL136",
+     "score": 5.40916,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 45 kcal leaves room in your snack budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Dinner",
+   "budget": 826.0,
+   "avoid_items": [
+    "wheat"
+   ],
+   "dietary_pref": "Non-Vegetarian",
+   "spice_pref": "Mild",
+   "allergen_tags": [
+    "gluten"
+   ],
+   "eligible": {
+    "SL143": 1.0,
+    "SL103": 1.0,
+    "SL235": 1.0,
+    "SL039": 1.0,
+    "SL043": 1.0,
+    "SL281": 1.0,
+    "SL297": 1.0,
+    "SL009": 1.0,
+    "SL045": 0.5,
+    "SL256": 1.0,
+    "SL032": 1.0,
+    "SL056": 1.0,
+    "SL227": 1.0,
+    "SL274": 1.0,
+    "SL231": 1.0,
+    "SL264": 1.0,
+    "SL214": 1.0,
+    "SL098": 1.0,
+    "SL220": 1.0,
+    "SL293": 1.0,
+    "SL003": 1.0,
+    "SL232": 1.0,
+    "SL190": 1.0,
+    "SL037": 1.0,
+    "SL195": 1.0,
+    "SL294": 1.0,
+    "SL099": 1.0,
+    "SL198": 1.0,
+    "SL011": 1.0,
+    "SL144": 1.0,
+    "SL241": 1.0,
+    "SL057": 1.0,
+    "SL146": 1.0,
+    "SL028": 1.0,
+    "SL205": 1.0,
+    "SL027": 1.0,
+    "SL069": 1.0,
+    "SL199": 1.0,
+    "SL262": 1.0,
+    "SL102": 1.0,
+    "SL106": 1.0,
+    "SL224": 1.0,
+    "SL226": 1.0,
+    "SL079": 1.0,
+    "SL088": 1.0,
+    "SL285": 1.0,
+    "SL100": 1.0,
+    "SL216": 1.0,
+    "SL207": 1.0,
+    "SL210": 1.0,
+    "SL245": 1.0,
+    "SL075": 1.0,
+    "SL275": 1.0,
+    "SL300": 1.0,
+    "SL197": 1.0,
+    "SL058": 1.0,
+    "SL123": 1.0,
+    "SL072": 1.0,
+    "SL115": 1.0,
+    "SL277": 1.0,
+    "SL193": 1.0,
+    "SL253": 1.0,
+    "SL017": 1.0,
+    "SL209": 1.0,
+    "SL203": 1.0,
+    "SL074": 1.0,
+    "SL286": 1.0,
+    "SL206": 1.0,
+    "SL062": 1.0,
+    "SL222": 1.0,
+    "SL145": 1.0,
+    "SL071": 1.0,
+    "SL109": 1.0,
+    "SL212": 1.0,
+    "SL059": 1.0,
+    "SL081": 1.0,
+    "SL278": 1.0,
+    "SL219": 1.0,
+    "SL229": 1.0,
+    "SL066": 1.0,
+    "SL283": 1.0,
+    "SL125": 1.0,
+    "SL090": 1.0,
+    "SL236": 1.0,
+    "SL089": 1.0,
+    "SL096": 1.0,
+    "SL273": 1.0,
+    "SL223": 1.0,
+    "SL110": 1.0,
+    "SL255": 1.0,
+    "SL250": 1.0,
+    "SL121": 1.0,
+    "SL080": 1.0,
+    "SL239": 1.0,
+    "SL248": 1.0,
+    "SL086": 1.0,
+    "SL112": 1.0,
+    "SL063": 1.0,
+    "SL120": 1.0,
+    "SL091": 1.0,
+    "SL118": 1.0
+   },
+   "top": [
+    {
+     "id": "SL143",
+     "score": 97.457627,
+     "reasons": [
+      "Fits your dinner budget: 856 of 826 kcal",
+      "High in protein (46 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL103",
+     "score": 88.813559,
+     "reasons": [
+      "Fits your dinner budget: 694 of 826 kcal",
+      "High in protein (56 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL235",
+     "score": 83.813559,
+     "reasons": [
+      "High in protein (55 g) to keep you full",
+      "Rich in fibre for its calories",
+      "Light option: 635 kcal leaves room in your dinner budget"
+     ]
+    },
+    {
+     "id": "SL039",
+     "score": 81.799576,
+     "reasons": [
+      "Fits your dinner budget: 690 of 826 kcal",
+      "High in protein (31 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL043",
+     "score": 80.226271,
+     "reasons": [
+      "High in protein (34 g) to keep you full",
+      "Light option: 644 kcal leaves room in your dinner budget"
+     ]
+    },
+    {
+     "id": "SL281",
+     "score": 77.967373,
+     "reasons": [
+      "High in protein (34 g) to keep you full",
+      "Light option: 620 kcal leaves room in your dinner budget"
+     ]
+    },
+    {
+     "id": "SL297",
+     "score": 77.967373,
+     "reasons": [
+      "High in protein (34 g) to keep you full",
+      "Light option: 620 kcal leaves room in your dinner budget"
+     ]
+    },
+    {
+     "id": "SL009",
+     "score": 75.80678,
+     "reasons": [
+      "High in protein (35 g) to keep you full",
+      "Light option: 583 kcal leaves room in your dinner budget"
+     ]
+    },
+    {
+     "id": "SL045",
+     "score": 75.670975,
+     "reasons": [
+      "A ½ portion (685 kcal) keeps you within your dinner budget",
+      "High in protein (24 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL256",
+     "score": 74.152542,
+     "reasons": [
+      "High in protein (42 g) to keep you full",
+      "Rich in fibre for its calories",
+      "Light option: 521 kcal leaves room in your dinner budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Dinner",
+   "budget": 174.0,
+   "avoid_items": [
+    "nuts"
+   ],
+   "dietary_pref": "Vegan",
+   "spice_pref": "Mild",
+   "allergen_tags": [
+    "peanut",
+    "tree_nut"
+   ],
+   "eligible": {
+    "SL275": 0.5,
+    "SL102": 0.5,
+    "SL209": 0.5,
+    "SL106": 0.5,
+    "SL224": 0.5,
+    "SL193": 0.5,
+    "SL253": 0.5,
+    "SL086": 1.0,
+    "SL203": 0.5,
+    "SL112": 1.0,
+    "SL074": 0.5,
+    "SL286": 0.5,
+    "SL222": 0.5,
+    "SL096": 0.75,
+    "SL206": 0.5,
+    "SL107": 0.5,
+    "SL062": 0.5,
+    "SL097": 1.0,
+    "SL115": 0.5,
+    "SL277": 0.5,
+    "SL080": 1.0,
+    "SL239": 1.0,
+    "SL109": 0.5,
+    "SL123": 0.5,
+    "SL273": 0.75,
+    "SL223": 0.75,
+    "SL248": 1.0,
+    "SL255": 0.75,
+    "SL250": 0.75,
+    "SL212": 0.5,
+    "SL072": 0.5,
+    "SL100": 0.5,
+    "SL058": 0.5,
+    "SL089": 0.75,
+    "SL121": 1.0,
+    "SL197": 0.5,
+    "SL081": 0.5,
+    "SL278": 0.5,
+    "SL059": 0.5,
+    "SL110": 0.75,
+    "SL071": 0.5,
+    "SL207": 0.5,
+    "SL210": 0.5,
+    "SL245": 0.5,
+    "SL216": 0.5,
+    "SL219": 0.5,
+    "SL229": 0.5,
+    "SL283": 0.5,
+    "SL090": 0.5,
+    "SL236": 0.5,
+    "SL125": 0.5,
+    "SL066": 0.5,
+    "SL063": 1.0,
+    "SL091": 1.0,
+    "SL120": 1.0,
+    "SL118": 1.0
+   },
+   "top": [
+    {
+     "id": "SL275",
+     "score": 74.097701,
+     "reasons": [
+      "A ½ portion (175 kcal) keeps you within your dinner budget",
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories"
+     ]
+    },
+    {
+     "id": "SL102",
+     "score": 73.923707,
+     "reasons": [
+      "A ½ portion (180 kcal) keeps you within your dinner budget",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL209",
+     "score": 71.711351,
+     "reasons": [
+      "A ½ portion (175 kcal) keeps you within your dinner budget",
+      "Rich in fibre for its calories",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL106",
+     "score": 71.462213,
+     "reasons": [
+      "A ½ portion (185 kcal) keeps you within your dinner budget"
+     ]
+    },
+    {
+     "id": "SL224",
+     "score": 71.462213,
+     "reasons": [
+      "A ½ portion (185 kcal) keeps you within your dinner budget"
+     ]
+    },
+    {
+     "id": "SL193",
+     "score": 71.370402,
+     "reasons": [
+      "A ½ portion (176 kcal) keeps you within your dinner budget",
+      "Rich in fibre for its calories",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL253",
+     "score": 71.370402,
+     "reasons": [
+      "A ½ portion (176 kcal) keeps you within your dinner budget",
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories"
+     ]
+    },
+    {
+     "id": "SL086",
+     "score": 71.193103,
+     "reasons": [
+      "Fits your dinner budget: 177 of 174 kcal",
+      "Rich in fibre for its calories",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL203",
+     "score": 70.981753,
+     "reasons": [
+      "A ½ portion (172 kcal) keeps you within your dinner budget",
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories"
+     ]
+    },
+    {
+     "id": "SL112",
+     "score": 70.722701,
+     "reasons": [
+      "Fits your dinner budget: 173 of 174 kcal",
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Lunch",
+   "budget": 409.0,
+   "avoid_items": [
+    "egg"
+   ],
+   "dietary_pref": "Pescatarian",
+   "spice_pref": "Medium",
+   "allergen_tags": [
+    "egg"
+   ],
+   "eligible": {
+    "SL010": 1.0,
+    "SL196": 1.0,
+    "SL280": 0.75,
+    "SL296": 0.75,
+    "SL260": 0.75,
+    "SL018": 1.0,
+    "SL213": 1.0,
+    "SL237": 1.0,
+    "SL016": 1.0,
+    "SL053": 0.75,
+    "SL025": 1.0,
+    "SL024": 0.75,
+    "SL030": 0.75,
+    "SL208": 1.0,
+    "SL215": 1.0,
+    "SL290": 1.0,
+    "SL234": 1.0,
+    "SL299": 1.0,
+    "SL244": 0.5,
+    "SL289": 0.75,
+    "SL268": 0.75,
+    "SL054": 1.0,
+    "SL257": 0.75,
+    "SL249": 1.0,
+    "SL087": 1.0,
+    "SL101": 0.75,
+    "SL141": 0.75,
+    "SL202": 1.0,
+    "SL261": 1.0,
+    "SL012": 1.0,
+    "SL083": 1.0,
+    "SL298": 1.0,
+    "SL243": 1.0,
+    "SL252": 1.0,
+    "SL113": 1.0,
+    "SL240": 1.0,
+    "SL295": 1.0,
+    "SL259": 1.0,
+    "SL238": 1.0,
+    "SL242": 1.0,
+    "SL254": 1.0,
+    "SL247": 1.0,
+    "SL288": 1.0,
+    "SL201": 0.75,
+    "SL258": 0.75,
+    "SL073": 1.0,
+    "SL070": 0.75,
+    "SL266": 0.75,
+    "SL246": 1.0,
+    "SL265": 1.0,
+    "SL142": 1.0,
+    "SL287": 1.0,
+    "SL085": 1.0,
+    "SL077": 0.75,
+    "SL078": 1.0,
+    "SL221": 1.0,
+    "SL269": 1.0,
+    "SL111": 1.0,
+    "SL020": 1.0,
+    "SL276": 1.0,
+    "SL076": 1.0,
+    "SL271": 1.0,
+    "SL095": 1.0,
+    "SL263": 1.0,
+    "SL218": 1.0,
+    "SL140": 0.5,
+    "SL230": 1.0,
+    "SL068": 1.0,
+    "SL065": 1.0,
+    "SL204": 1.0,
+    "SL092": 1.0,
+    "SL217": 1.0,
+    "SL270": 1.0,
+    "SL191": 1.0,
+    "SL279": 1.0,
+    "SL251": 1.0,
+    "SL233": 1.0,
+    "SL200": 1.0,
+    "SL291": 1.0,
+    "SL064": 1.0,
+    "SL192": 1.0,
+    "SL267": 1.0,
+    "SL292": 1.0,
+    "SL122": 1.0,
+    "SL225": 1.0,
+    "SL284": 1.0,
+    "SL114": 1.0,
+    "SL127": 1.0,
+    "SL119": 1.0,
+    "SL060": 1.0,
+    "SL117": 1.0,
+    "SL082": 1.0,
+    "SL124": 1.0,
+    "SL094": 1.0,
+    "SL084": 1.0,
+    "SL116": 1.0,
+    "SL061": 1.0,
+    "SL126": 1.0,
+    "SL067": 1.0,
+    "SL093": 1.0
+   },
+   "top": [
+    {
+     "id": "SL010",
+     "score": 91.894315,
+     "reasons": [
+      "Fits your lunch budget: 427 of 409 kcal",
+      "High in protein (33 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL196",
+     "score": 91.894315,
+     "reasons": [
+      "Fits your lunch budget: 427 of 409 kcal",
+      "High in protein (33 g) to keep you full",
+      "Matches your medium spice preference"
+     ]
+    },
+    {
+     "id": "SL280",
+     "score": 90.57364,
+     "reasons": [
+      "A ¾ portion (392 kcal) keeps you within your lunch budget",
+      "High in protein (31 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL296",
+     "score": 90.57364,
+     "reasons": [
+      "A ¾ portion (392 kcal) keeps you within your lunch budget",
+      "High in protein (31 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL260",
+     "score": 90.445278,
+     "reasons": [
+      "A ¾ portion (391 kcal) keeps you within your lunch budget",
+      "High in protein (31 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL018",
+     "score": 89.000061,
+     "reasons": [
+      "Fits your lunch budget: 396 of 409 kcal",
+      "High in protein (28 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL213",
+     "score": 88.659719,
+     "reasons": [
+      "Fits your lunch budget: 387 of 409 kcal",
+      "High in protein (30 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL237",
+     "score": 88.48857,
+     "reasons": [
+      "Fits your lunch budget: 386 of 409 kcal",
+      "High in protein (30 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL016",
+     "score": 86.915526,
+     "reasons": [
+      "Fits your lunch budget: 379 of 409 kcal",
+      "High in protein (29 g) to keep you full",
+      "Matches your medium spice preference"
+     ]
+    },
+    {
+     "id": "SL053",
+     "score": 84.80735,
+     "reasons": [
+      "A ¾ portion (380 kcal) keeps you within your lunch budget",
+      "High in protein (26 g) to keep you full"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Lunch",
+   "budget": 829.0,
+   "avoid_items": [
+    "fish"
+   ],
+   "dietary_pref": "Pescatarian",
+   "spice_pref": "Hot",
+   "allergen_tags": [
+    "fish"
+   ],
+   "eligible": {
+    "SL244": 1.0,
+    "SL022": 1.0,
+    "SL280": 1.0,
+    "SL296": 1.0,
+    "SL260": 1.0,
+    "SL023": 1.0,
+    "SL024": 1.0,
+    "SL289": 1.0,
+    "SL268": 1.0,
+    "SL030": 1.0,
+    "SL257": 1.0,
+    "SL070": 1.0,
+    "SL266": 1.0,
+    "SL140": 1.0,
+    "SL299": 1.0,
+    "SL101": 1.0,
+    "SL018": 1.0,
+    "SL201": 1.0,
+    "SL258": 1.0,
+    "SL234": 1.0,
+    "SL208": 1.0,
+    "SL215": 1.0,
+    "SL290": 1.0,
+    "SL141": 1.0,
+    "SL025": 1.0,
+    "SL246": 1.0,
+    "SL265": 1.0,
+    "SL249": 1.0,
+    "SL238": 1.0,
+    "SL077": 1.0,
+    "SL142": 1.0,
+    "SL085": 1.0,
+    "SL240": 1.0,
+    "SL113": 1.0,
+    "SL047": 1.0,
+    "SL020": 1.0,
+    "SL073": 1.0,
+    "SL298": 1.0,
+    "SL242": 1.0,
+    "SL254": 1.0,
+    "SL087": 1.0,
+    "SL295": 1.0,
+    "SL243": 1.0,
+    "SL252": 1.0,
+    "SL202": 1.0,
+    "SL261": 1.0,
+    "SL083": 1.0,
+    "SL259": 1.0,
+    "SL247": 1.0,
+    "SL288": 1.0,
+    "SL287": 1.0,
+    "SL221": 1.0,
+    "SL078": 1.0,
+    "SL276": 1.0,
+    "SL269": 1.0,
+    "SL111": 1.0,
+    "SL271": 1.0,
+    "SL095": 1.0,
+    "SL263": 1.0,
+    "SL076": 1.0,
+    "SL068": 1.0,
+    "SL218": 1.0,
+    "SL230": 1.0,
+    "SL065": 1.0,
+    "SL204": 1.0,
+    "SL092": 1.0,
+    "SL217": 1.0,
+    "SL270": 1.0,
+    "SL191": 1.0,
+    "SL279": 1.0,
+    "SL251": 1.0,
+    "SL233": 1.0,
+    "SL200": 1.0,
+    "SL291": 1.0,
+    "SL064": 1.0,
+    "SL192": 1.0,
+    "SL267": 1.0,
+    "SL292": 1.0,
+    "SL122": 1.0,
+    "SL225": 1.0,
+    "SL114": 1.0,
+    "SL284": 1.0,
+    "SL127": 1.0,
+    "SL119": 1.0,
+    "SL116": 1.0,
+    "SL060": 1.0,
+    "SL117": 1.0,
+    "SL094": 1.0,
+    "SL082": 1.0,
+    "SL084": 1.0,
+    "SL124": 1.0,
+    "SL061": 1.0,
+    "SL126": 1.0,
+    "SL067": 1.0,
+    "SL093": 1.0
+   },
+   "top": [
+    {
+     "id": "SL244",
+     "score": 88.685163,
+     "reasons": [
+      "Fits your lunch budget: 695 of 829 kcal",
+      "High in protein (56 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL022",
+     "score": 78.600181,
+     "reasons": [
+      "High in protein (39 g) to keep you full",
+      "Light option: 588 kcal leaves room in your lunch budget"
+     ]
+    },
+    {
+     "id": "SL280",
+     "score": 74.077201,
+     "reasons": [
+      "High in protein (42 g) to keep you full",
+      "Rich in fibre for its calories",
+      "Matches your hot spice preference"
+     ]
+    },
+    {
+     "id": "SL296",
+     "score": 74.077201,
+     "reasons": [
+      "High in protein (42 g) to keep you full",
+      "Rich in fibre for its calories",
+      "Matches your hot spice preference"
+     ]
+    },
+    {
+     "id": "SL260",
+     "score": 73.992762,
+     "reasons": [
+      "High in protein (42 g) to keep you full",
+      "Rich in fibre for its calories",
+      "Light option: 521 kcal leaves room in your lunch budget"
+     ]
+    },
+    {
+     "id": "SL023",
+     "score": 67.578468,
+     "reasons": [
+      "High in protein (35 g) to keep you full",
+      "Light option: 493 kcal leaves room in your lunch budget"
+     ]
+    },
+    {
+     "id": "SL024",
+     "score": 67.241224,
+     "reasons": [
+      "High in protein (34 g) to keep you full",
+      "Matches your hot spice preference",
+      "Light option: 497 kcal leaves room in your lunch budget"
+     ]
+    },
+    {
+     "id": "SL289",
+     "score": 65.786882,
+     "reasons": [
+      "High in protein (34 g) to keep you full",
+      "Matches your hot spice preference",
+      "Light option: 478 kcal leaves room in your lunch budget"
+     ]
+    },
+    {
+     "id": "SL268",
+     "score": 65.702443,
+     "reasons": [
+      "High in protein (34 g) to keep you full",
+      "Light option: 477 kcal leaves room in your lunch budget"
+     ]
+    },
+    {
+     "id": "SL030",
+     "score": 65.160103,
+     "reasons": [
+      "High in protein (31 g) to keep you full",
+      "Light option: 499 kcal leaves room in your lunch budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Dinner",
+   "budget": 404.0,
+   "avoid_items": [
+    "coconut"
+   ],
+   "dietary_pref": "Non-Vegetarian",
+   "spice_pref": "Mild",
+   "allergen_tags": [
+    "coconut"
+   ],
+   "eligible": {
+    "SL104": 0.75,
+    "SL033": 1.0,
+    "SL015": 0.75,
+    "SL006": 0.75,
+    "SL105": 0.5,
+    "SL046": 1.0,
+    "SL005": 0.5,
+    "SL014": 0.5,
+    "SL049": 0.75,
+    "SL040": 1.0,
+    "SL048": 0.75,
+    "SL108": 0.5,
+    "SL102": 1.0,
+    "SL036": 1.0,
+    "SL029": 1.0,
+    "SL035": 0.5,
+    "SL026": 1.0,
+    "SL107": 1.0,
+    "SL019": 1.0,
+    "SL145": 1.0,
+    "SL051": 1.0,
+    "SL017": 1.0,
+    "SL110": 1.0,
+    "SL097": 1.0,
+    "SL112": 1.0
+   },
+   "top": [
+    {
+     "id": "SL104",
+     "score": 93.935644,
+     "reasons": [
+      "A ¾ portion (369 kcal) keeps you within your dinner budget",
+      "High in protein (41 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL033",
+     "score": 90.405198,
+     "reasons": [
+      "Fits your dinner budget: 401 of 404 kcal",
+      "High in protein (28 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL015",
+     "score": 89.697958,
+     "reasons": [
+      "A ¾ portion (391 kcal) keeps you within your dinner budget",
+      "High in protein (29 g) to keep you full",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL006",
+     "score": 87.495173,
+     "reasons": [
+      "A ¾ portion (419 kcal) keeps you within your dinner budget",
+      "High in protein (27 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL105",
+     "score": 86.177228,
+     "reasons": [
+      "A ½ portion (463 kcal) keeps you within your dinner budget",
+      "High in protein (35 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL046",
+     "score": 85.230446,
+     "reasons": [
+      "Fits your dinner budget: 372 of 404 kcal",
+      "High in protein (28 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL005",
+     "score": 84.292946,
+     "reasons": [
+      "A ½ portion (436 kcal) keeps you within your dinner budget",
+      "High in protein (26 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL014",
+     "score": 80.35297,
+     "reasons": [
+      "A ½ portion (359 kcal) keeps you within your dinner budget",
+      "High in protein (24 g) to keep you full",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL049",
+     "score": 79.299505,
+     "reasons": [
+      "A ¾ portion (386 kcal) keeps you within your dinner budget"
+     ]
+    },
+    {
+     "id": "SL040",
+     "score": 78.431436,
+     "reasons": [
+      "Fits your dinner budget: 357 of 404 kcal",
+      "High in protein (22 g) to keep you full"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Lunch",
+   "budget": 269.0,
+   "avoid_items": [
+    "mushroom",
+    " kithul"
+   ],
+   "dietary_pref": "Vegan",
+   "spice_pref": "Hot",
+   "allergen_tags": [],
+   "eligible": {
+    "SL280": 0.5,
+    "SL296": 0.5,
+    "SL260": 0.5,
+    "SL200": 1.0,
+    "SL291": 1.0,
+    "SL101": 0.5,
+    "SL269": 0.75,
+    "SL078": 0.75,
+    "SL287": 0.75,
+    "SL221": 0.75,
+    "SL111": 0.75,
+    "SL064": 1.0,
+    "SL276": 0.75,
+    "SL288": 0.75,
+    "SL247": 0.75,
+    "SL192": 1.0,
+    "SL076": 0.75,
+    "SL233": 1.0,
+    "SL259": 0.75,
+    "SL251": 1.0,
+    "SL218": 0.75,
+    "SL267": 1.0,
+    "SL292": 1.0,
+    "SL083": 0.75,
+    "SL279": 1.0,
+    "SL122": 1.0,
+    "SL225": 1.0,
+    "SL284": 1.0,
+    "SL201": 0.5,
+    "SL258": 0.5,
+    "SL077": 0.5,
+    "SL230": 0.75,
+    "SL065": 0.75,
+    "SL204": 0.75,
+    "SL068": 0.75,
+    "SL246": 0.5,
+    "SL265": 0.5,
+    "SL087": 0.75,
+    "SL234": 0.5,
+    "SL208": 0.5,
+    "SL215": 0.5,
+    "SL290": 0.5,
+    "SL238": 0.5,
+    "SL217": 0.75,
+    "SL270": 0.75,
+    "SL085": 0.5,
+    "SL092": 0.75,
+    "SL202": 0.75,
+    "SL261": 0.75,
+    "SL114": 1.0,
+    "SL191": 1.0,
+    "SL127": 1.0,
+    "SL249": 0.5,
+    "SL240": 0.5,
+    "SL073": 0.5,
+    "SL113": 0.5,
+    "SL242": 0.5,
+    "SL254": 0.5,
+    "SL119": 1.0,
+    "SL298": 0.5,
+    "SL295": 0.5,
+    "SL252": 0.5,
+    "SL060": 1.0,
+    "SL117": 1.0,
+    "SL082": 1.0,
+    "SL124": 1.0,
+    "SL094": 1.0,
+    "SL084": 1.0,
+    "SL116": 1.0,
+    "SL061": 1.0,
+    "SL126": 1.0,
+    "SL067": 1.0,
+    "SL093": 1.0
+   },
+   "top": [
+    {
+     "id": "SL280",
+     "score": 83.630716,
+     "reasons": [
+      "A ½ portion (261 kcal) keeps you within your lunch budget",
+      "High in protein (21 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL296",
+     "score": 83.630716,
+     "reasons": [
+      "A ½ portion (261 kcal) keeps you within your lunch budget",
+      "High in protein (21 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL260",
+     "score": 83.500604,
+     "reasons": [
+      "A ½ portion (261 kcal) keeps you within your lunch budget",
+      "High in protein (21 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL200",
+     "score": 73.573885,
+     "reasons": [
+      "Fits your lunch budget: 264 of 269 kcal",
+      "Rich in fibre for its calories",
+      "Matches your hot spice preference"
+     ]
+    },
+    {
+     "id": "SL291",
+     "score": 73.573885,
+     "reasons": [
+      "Fits your lunch budget: 264 of 269 kcal",
+      "Rich in fibre for its calories",
+      "Matches your hot spice preference"
+     ]
+    },
+    {
+     "id": "SL101",
+     "score": 72.213708,
+     "reasons": [
+      "A ½ portion (252 kcal) keeps you within your lunch budget",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL269",
+     "score": 71.282969,
+     "reasons": [
+      "A ¾ portion (266 kcal) keeps you within your lunch budget"
+     ]
+    },
+    {
+     "id": "SL078",
+     "score": 71.261942,
+     "reasons": [
+      "A ¾ portion (272 kcal) keeps you within your lunch budget",
+      "Matches your hot spice preference"
+     ]
+    },
+    {
+     "id": "SL287",
+     "score": 71.182691,
+     "reasons": [
+      "A ¾ portion (274 kcal) keeps you within your lunch budget",
+      "Rich in fibre for its calories",
+      "Matches your hot spice preference"
+     ]
+    },
+    {
+     "id": "SL221",
+     "score": 71.038383,
+     "reasons": [
+      "A ¾ portion (262 kcal) keeps you within your lunch budget",
+      "Rich in fibre for its calories",
+      "Matches your hot spice preference"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Breakfast",
+   "budget": 494.0,
+   "avoid_items": [
+    "soy sauce"
+   ],
+   "dietary_pref": "Non-Vegetarian",
+   "spice_pref": "Hot",
+   "allergen_tags": [],
+   "eligible": {
+    "SL147": 1.0,
+    "SL153": 0.75,
+    "SL152": 0.75,
+    "SL154": 1.0,
+    "SL151": 1.0,
+    "SL149": 1.0,
+    "SL150": 1.0,
+    "SL148": 1.0,
+    "SL155": 1.0,
+    "SL181": 1.0,
+    "SL183": 1.0,
+    "SL184": 1.0,
+    "SL182": 1.0
+   },
+   "top": [
+    {
+     "id": "SL147",
+     "score": 73.924595,
+     "reasons": [
+      "Fits your breakfast budget: 482 of 494 kcal"
+     ]
+    },
+    {
+     "id": "SL153",
+     "score": 72.00711,
+     "reasons": [
+      "A ¾ portion (530 kcal) keeps you within your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL152",
+     "score": 71.381908,
+     "reasons": [
+      "A ¾ portion (536 kcal) keeps you within your breakfast budget",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL154",
+     "score": 69.506984,
+     "reasons": [
+      "Fits your breakfast budget: 454 of 494 kcal"
+     ]
+    },
+    {
+     "id": "SL151",
+     "score": 68.00668,
+     "reasons": [
+      "Fits your breakfast budget: 445 of 494 kcal"
+     ]
+    },
+    {
+     "id": "SL149",
+     "score": 57.529453,
+     "reasons": [
+      "Light option: 379 kcal leaves room in your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL150",
+     "score": 56.070648,
+     "reasons": [
+      "Light option: 365 kcal leaves room in your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL148",
+     "score": 51.785526,
+     "reasons": [
+      "Light option: 312 kcal leaves room in your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL155",
+     "score": 50.560628,
+     "reasons": [
+      "Light option: 315 kcal leaves room in your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL181",
+     "score": 43.567814,
+     "reasons": [
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 281 kcal leaves room in your breakfast budget",
+      "Quick: ready in about 24 minutes"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Snack",
+   "budget": 191.0,
+   "avoid_items": [
+    "bitter gourd"
+   ],
+   "dietary_pref": "Vegetarian",
+   "spice_pref": "Mild",
+   "allergen_tags": [],
+   "eligible": {
+    "SL175": 0.5,
+    "SL177": 1.0,
+    "SL171": 0.5,
+    "SL164": 0.5,
+    "SL170": 0.5,
+    "SL168": 1.0,
+    "SL158": 0.75,
+    "SL132": 1.0,
+    "SL162": 0.75,
+    "SL172": 0.5,
+    "SL163": 0.5,
+    "SL176": 0.5,
+    "SL138": 1.0,
+    "SL185": 1.0,
+    "SL135": 1.0,
+    "SL189": 1.0,
+    "SL133": 1.0,
+    "SL139": 1.0,
+    "SL137": 1.0,
+    "SL136": 1.0,
+    "SL187": 1.0,
+    "SL188": 1.0
+   },
+   "top": [
+    {
+     "id": "SL175",
+     "score": 72.704254,
+     "reasons": [
+      "A ½ portion (191 kcal) keeps you within your snack budget",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL177",
+     "score": 72.459555,
+     "reasons": [
+      "Fits your snack budget: 198 of 191 kcal",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL171",
+     "score": 69.738285,
+     "reasons": [
+      "A ½ portion (196 kcal) keeps you within your snack budget",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL164",
+     "score": 69.132919,
+     "reasons": [
+      "A ½ portion (170 kcal) keeps you within your snack budget",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL170",
+     "score": 68.826309,
+     "reasons": [
+      "A ½ portion (199 kcal) keeps you within your snack budget",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL168",
+     "score": 67.710602,
+     "reasons": [
+      "Fits your snack budget: 204 of 191 kcal",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL158",
+     "score": 67.612042,
+     "reasons": [
+      "A ¾ portion (212 kcal) keeps you within your snack budget"
+     ]
+    },
+    {
+     "id": "SL132",
+     "score": 67.468586,
+     "reasons": [
+      "Fits your snack budget: 180 of 191 kcal",
+      "Rich in fibre for its calories",
+      "Quick: ready in about 13 minutes"
+     ]
+    },
+    {
+     "id": "SL162",
+     "score": 67.125491,
+     "reasons": [
+      "A ¾ portion (176 kcal) keeps you within your snack budget"
+     ]
+    },
+    {
+     "id": "SL172",
+     "score": 67.100196,
+     "reasons": [
+      "A ½ portion (166 kcal) keeps you within your snack budget",
+      "Rich in fibre for its calories",
+      "Matches your mild spice preference"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Breakfast",
+   "budget": 784.0,
+   "avoid_items": [
+    "seafood"
+   ],
+   "dietary_pref": "Vegan",
+   "spice_pref": "Medium",
+   "allergen_tags": [
+    "fish",
+    "mollusc",
+    "shellfish"
+   ],
+   "eligible": {
+    "SL152": 1.0,
+    "SL153": 1.0,
+    "SL147": 1.0,
+    "SL154": 1.0,
+    "SL151": 1.0,
+    "SL149": 1.0,
+    "SL150": 1.0,
+    "SL181": 1.0,
+    "SL183": 1.0,
+    "SL184": 1.0,
+    "SL182": 1.0
+   },
+   "top": [
+    {
+     "id": "SL152",
+     "score": 73.664286,
+     "reasons": [
+      "Fits your breakfast budget: 715 of 784 kcal",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL153",
+     "score": 72.65,
+     "reasons": [
+      "Fits your breakfast budget: 707 of 784 kcal"
+     ]
+    },
+    {
+     "id": "SL147",
+     "score": 48.660714,
+     "reasons": [
+      "Light option: 482 kcal leaves room in your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL154",
+     "score": 45.710714,
+     "reasons": [
+      "Light option: 454 kcal leaves room in your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL151",
+     "score": 44.682143,
+     "reasons": [
+      "Light option: 445 kcal leaves room in your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL149",
+     "score": 37.664286,
+     "reasons": [
+      "Light option: 379 kcal leaves room in your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL150",
+     "score": 36.939286,
+     "reasons": [
+      "Light option: 365 kcal leaves room in your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL181",
+     "score": 28.839286,
+     "reasons": [
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 281 kcal leaves room in your breakfast budget",
+      "Quick: ready in about 24 minutes"
+     ]
+    },
+    {
+     "id": "SL183",
+     "score": 26.771429,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Light option: 257 kcal leaves room in your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL184",
+     "score": 19.353571,
+     "reasons": [
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 184 kcal leaves room in your breakfast budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Breakfast",
+   "budget": 381.0,
+   "avoid_items": [
+    "milk",
+    " gluten"
+   ],
+   "dietary_pref": "Non-Vegetarian",
+   "spice_pref": "Mild",
+   "allergen_tags": [
+    "dairy",
+    "gluten"
+   ],
+   "eligible": {
+    "SL149": 1.0,
+    "SL150": 1.0,
+    "SL147": 0.75,
+    "SL152": 0.5,
+    "SL154": 0.75,
+    "SL151": 0.75,
+    "SL148": 1.0,
+    "SL181": 1.0,
+    "SL183": 1.0,
+    "SL184": 1.0,
+    "SL182": 1.0
+   },
+   "top": [
+    {
+     "id": "SL149",
+     "score": 73.457546,
+     "reasons": [
+      "Fits your breakfast budget: 379 of 381 kcal",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL150",
+     "score": 71.410367,
+     "reasons": [
+      "Fits your breakfast budget: 365 of 381 kcal",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL147",
+     "score": 70.636073,
+     "reasons": [
+      "A ¾ portion (362 kcal) keeps you within your breakfast budget",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL152",
+     "score": 70.594915,
+     "reasons": [
+      "A ½ portion (358 kcal) keeps you within your breakfast budget",
+      "Rich in fibre for its calories",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL154",
+     "score": 66.440305,
+     "reasons": [
+      "A ¾ portion (341 kcal) keeps you within your breakfast budget",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL151",
+     "score": 65.031398,
+     "reasons": [
+      "A ¾ portion (334 kcal) keeps you within your breakfast budget",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL148",
+     "score": 64.897835,
+     "reasons": [
+      "Fits your breakfast budget: 312 of 381 kcal",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL181",
+     "score": 55.377297,
+     "reasons": [
+      "Low energy density: a filling plate for fewer calories",
+      "Matches your mild spice preference",
+      "Light option: 281 kcal leaves room in your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL183",
+     "score": 51.042848,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Matches your mild spice preference",
+      "Light option: 257 kcal leaves room in your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL184",
+     "score": 36.730774,
+     "reasons": [
+      "Low energy density: a filling plate for fewer calories",
+      "Matches your mild spice preference",
+      "Light option: 184 kcal leaves room in your breakfast budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Lunch",
+   "budget": 216.0,
+   "avoid_items": [
+    "karawila"
+   ],
+   "dietary_pref": "Non-Vegetarian",
+   "spice_pref": "Mild",
+   "allergen_tags": [],
+   "eligible": {
+    "SL020": 1.0,
+    "SL012": 0.75,
+    "SL054": 0.75,
+    "SL004": 0.75,
+    "SL010": 0.5,
+    "SL196": 0.5,
+    "SL041": 0.5,
+    "SL272": 0.5,
+    "SL001": 0.5,
+    "SL208": 0.5,
+    "SL215": 0.5,
+    "SL290": 0.5,
+    "SL234": 0.5,
+    "SL268": 0.5,
+    "SL289": 0.5,
+    "SL018": 0.5,
+    "SL299": 0.5,
+    "SL042": 0.5,
+    "SL211": 0.5,
+    "SL249": 0.5,
+    "SL213": 0.5,
+    "SL257": 0.5,
+    "SL237": 0.5,
+    "SL023": 0.5,
+    "SL119": 1.0,
+    "SL016": 0.5,
+    "SL127": 1.0,
+    "SL113": 0.5,
+    "SL240": 0.5,
+    "SL233": 0.75,
+    "SL025": 0.5,
+    "SL298": 0.5,
+    "SL251": 0.75,
+    "SL114": 1.0,
+    "SL242": 0.5,
+    "SL254": 0.5,
+    "SL031": 0.5,
+    "SL279": 0.75,
+    "SL295": 0.5,
+    "SL252": 0.5,
+    "SL073": 0.5,
+    "SL238": 0.5,
+    "SL047": 0.5,
+    "SL087": 0.5,
+    "SL202": 0.5,
+    "SL261": 0.5,
+    "SL200": 0.75,
+    "SL291": 0.75,
+    "SL246": 0.5,
+    "SL265": 0.5,
+    "SL142": 0.5,
+    "SL085": 0.5,
+    "SL191": 0.75,
+    "SL271": 0.75,
+    "SL095": 0.75,
+    "SL263": 0.75,
+    "SL008": 0.5,
+    "SL083": 0.5,
+    "SL217": 0.75,
+    "SL270": 0.75,
+    "SL122": 1.0,
+    "SL225": 1.0,
+    "SL068": 0.75,
+    "SL243": 0.5,
+    "SL267": 1.0,
+    "SL292": 1.0,
+    "SL064": 0.75,
+    "SL259": 0.5,
+    "SL230": 0.75,
+    "SL065": 0.75,
+    "SL204": 0.75,
+    "SL060": 1.0,
+    "SL284": 1.0,
+    "SL192": 0.75,
+    "SL247": 0.5,
+    "SL288": 0.5,
+    "SL077": 0.5,
+    "SL117": 1.0,
+    "SL218": 0.75,
+    "SL082": 1.0,
+    "SL287": 0.5,
+    "SL124": 1.0,
+    "SL078": 0.5,
+    "SL269": 0.5,
+    "SL221": 0.5,
+    "SL111": 0.5,
+    "SL084": 1.0,
+    "SL276": 0.5,
+    "SL076": 0.5,
+    "SL116": 1.0,
+    "SL061": 1.0,
+    "SL126": 1.0,
+    "SL067": 1.0
+   },
+   "top": [
+    {
+     "id": "SL020",
+     "score": 87.665741,
+     "reasons": [
+      "Fits your lunch budget: 233 of 216 kcal",
+      "High in protein (31 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL012",
+     "score": 87.664583,
+     "reasons": [
+      "A ¾ portion (214 kcal) keeps you within your lunch budget",
+      "High in protein (25 g) to keep you full",
+      "Low energy density: a filling plate for fewer calories"
+     ]
+    },
+    {
+     "id": "SL054",
+     "score": 82.45,
+     "reasons": [
+      "A ¾ portion (236 kcal) keeps you within your lunch budget",
+      "High in protein (25 g) to keep you full",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL004",
+     "score": 82.399306,
+     "reasons": [
+      "A ¾ portion (210 kcal) keeps you within your lunch budget",
+      "Good protein for its calories"
+     ]
+    },
+    {
+     "id": "SL010",
+     "score": 81.677315,
+     "reasons": [
+      "A ½ portion (214 kcal) keeps you within your lunch budget",
+      "Good protein for its calories"
+     ]
+    },
+    {
+     "id": "SL196",
+     "score": 81.677315,
+     "reasons": [
+      "A ½ portion (214 kcal) keeps you within your lunch budget",
+      "Good protein for its calories"
+     ]
+    },
+    {
+     "id": "SL041",
+     "score": 78.84213,
+     "reasons": [
+      "A ½ portion (211 kcal) keeps you within your lunch budget",
+      "Good protein for its calories",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL272",
+     "score": 78.678704,
+     "reasons": [
+      "A ½ portion (212 kcal) keeps you within your lunch budget",
+      "Good protein for its calories"
+     ]
+    },
+    {
+     "id": "SL001",
+     "score": 78.479167,
+     "reasons": [
+      "A ½ portion (212 kcal) keeps you within your lunch budget",
+      "Good protein for its calories",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL208",
+     "score": 77.450463,
+     "reasons": [
+      "A ½ portion (217 kcal) keeps you within your lunch budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Lunch",
+   "budget": 168.0,
+   "avoid_items": [],
+   "dietary_pref": "Vegan",
+   "spice_pref": "Hot",
+   "allergen_tags": [],
+   "eligible": {
+    "SL114": 0.75,
+    "SL084": 1.0,
+    "SL094": 1.0,
+    "SL127": 0.75,
+    "SL276": 0.5,
+    "SL218": 0.5,
+    "SL076": 0.5,
+    "SL221": 0.5,
+    "SL119": 0.75,
+    "SL230": 0.5,
+    "SL065": 0.5,
+    "SL204": 0.5,
+    "SL271": 0.5,
+    "SL095": 0.5,
+    "SL263": 0.5,
+    "SL068": 0.5,
+    "SL061": 1.0,
+    "SL111": 0.5,
+    "SL269": 0.5,
+    "SL116": 1.0,
+    "SL122": 0.75,
+    "SL225": 0.75,
+    "SL267": 0.75,
+    "SL292": 0.75,
+    "SL217": 0.5,
+    "SL270": 0.5,
+    "SL092": 0.5,
+    "SL124": 1.0,
+    "SL078": 0.5,
+    "SL191": 0.5,
+    "SL287": 0.5,
+    "SL284": 0.75,
+    "SL082": 1.0,
+    "SL192": 0.75,
+    "SL117": 1.0,
+    "SL279": 0.5,
+    "SL288": 0.5,
+    "SL243": 0.5,
+    "SL247": 0.5,
+    "SL064": 0.75,
+    "SL126": 1.0,
+    "SL251": 0.5,
+    "SL060": 1.0,
+    "SL233": 0.5,
+    "SL200": 0.5,
+    "SL291": 0.5,
+    "SL067": 1.0,
+    "SL093": 1.0
+   },
+   "top": [
+    {
+     "id": "SL114",
+     "score": 72.725,
+     "reasons": [
+      "A ¾ portion (169 kcal) keeps you within your lunch budget",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL084",
+     "score": 72.583333,
+     "reasons": [
+      "Fits your lunch budget: 169 of 168 kcal",
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories"
+     ]
+    },
+    {
+     "id": "SL094",
+     "score": 71.408333,
+     "reasons": [
+      "Fits your lunch budget: 172 of 168 kcal",
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories"
+     ]
+    },
+    {
+     "id": "SL127",
+     "score": 71.39375,
+     "reasons": [
+      "A ¾ portion (165 kcal) keeps you within your lunch budget",
+      "Rich in fibre for its calories",
+      "Quick: ready in about 25 minutes"
+     ]
+    },
+    {
+     "id": "SL276",
+     "score": 70.529167,
+     "reasons": [
+      "A ½ portion (172 kcal) keeps you within your lunch budget",
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories"
+     ]
+    },
+    {
+     "id": "SL218",
+     "score": 70.175,
+     "reasons": [
+      "A ½ portion (165 kcal) keeps you within your lunch budget",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL076",
+     "score": 70.120833,
+     "reasons": [
+      "A ½ portion (171 kcal) keeps you within your lunch budget",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL221",
+     "score": 69.241667,
+     "reasons": [
+      "A ½ portion (175 kcal) keeps you within your lunch budget",
+      "Rich in fibre for its calories",
+      "Matches your hot spice preference"
+     ]
+    },
+    {
+     "id": "SL119",
+     "score": 69.15,
+     "reasons": [
+      "A ¾ portion (160 kcal) keeps you within your lunch budget",
+      "Rich in fibre for its calories",
+      "Quick: ready in about 25 minutes"
+     ]
+    },
+    {
+     "id": "SL230",
+     "score": 68.808333,
+     "reasons": [
+      "A ½ portion (161 kcal) keeps you within your lunch budget",
+      "Low energy density: a filling plate for fewer calories",
+      "Matches your hot spice preference"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Breakfast",
+   "budget": 499.0,
+   "avoid_items": [],
+   "dietary_pref": "Vegetarian",
+   "spice_pref": "Mild",
+   "allergen_tags": [],
+   "eligible": {
+    "SL147": 1.0,
+    "SL153": 0.75,
+    "SL152": 0.75,
+    "SL154": 1.0,
+    "SL151": 1.0,
+    "SL149": 1.0,
+    "SL150": 1.0,
+    "SL148": 1.0,
+    "SL181": 1.0,
+    "SL183": 1.0,
+    "SL184": 1.0,
+    "SL182": 1.0
+   },
+   "top": [
+    {
+     "id": "SL147",
+     "score": 73.24023,
+     "reasons": [
+      "Fits your breakfast budget: 482 of 499 kcal",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL153",
+     "score": 72.759982,
+     "reasons": [
+      "A ¾ portion (530 kcal) keeps you within your breakfast budget",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL152",
+     "score": 72.143299,
+     "reasons": [
+      "A ¾ portion (536 kcal) keeps you within your breakfast budget",
+      "Rich in fibre for its calories",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL154",
+     "score": 68.862375,
+     "reasons": [
+      "Fits your breakfast budget: 454 of 499 kcal",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL151",
+     "score": 67.37485,
+     "reasons": [
+      "Fits your breakfast budget: 445 of 499 kcal",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL149",
+     "score": 56.991333,
+     "reasons": [
+      "Matches your mild spice preference",
+      "Light option: 379 kcal leaves room in your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL150",
+     "score": 55.552405,
+     "reasons": [
+      "Matches your mild spice preference",
+      "Light option: 365 kcal leaves room in your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL148",
+     "score": 51.342535,
+     "reasons": [
+      "Matches your mild spice preference",
+      "Light option: 312 kcal leaves room in your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL181",
+     "score": 43.168838,
+     "reasons": [
+      "Low energy density: a filling plate for fewer calories",
+      "Matches your mild spice preference",
+      "Light option: 281 kcal leaves room in your breakfast budget"
+     ]
+    },
+    {
+     "id": "SL183",
+     "score": 39.877104,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Matches your mild spice preference",
+      "Light option: 257 kcal leaves room in your breakfast budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Dinner",
+   "budget": 704.0,
+   "avoid_items": [
+    "dairy"
+   ],
+   "dietary_pref": "Non-Vegetarian",
+   "spice_pref": "Mild",
+   "allergen_tags": [
+    "dairy"
+   ],
+   "eligible": {
+    "SL105": 0.75,
+    "SL103": 1.0,
+    "SL014": 1.0,
+    "SL005": 0.75,
+    "SL108": 1.0,
+    "SL035": 1.0,
+    "SL235": 1.0,
+    "SL039": 1.0,
+    "SL143": 0.75,
+    "SL043": 1.0,
+    "SL281": 1.0,
+    "SL297": 1.0,
+    "SL009": 1.0,
+    "SL006": 1.0,
+    "SL256": 1.0,
+    "SL015": 1.0,
+    "SL104": 1.0,
+    "SL032": 1.0,
+    "SL056": 1.0,
+    "SL227": 1.0,
+    "SL048": 1.0,
+    "SL274": 1.0,
+    "SL231": 1.0,
+    "SL264": 1.0,
+    "SL214": 1.0,
+    "SL098": 1.0,
+    "SL049": 1.0,
+    "SL220": 1.0,
+    "SL293": 1.0,
+    "SL003": 1.0,
+    "SL232": 1.0,
+    "SL190": 1.0,
+    "SL037": 1.0,
+    "SL195": 1.0,
+    "SL099": 1.0,
+    "SL294": 1.0,
+    "SL033": 1.0,
+    "SL144": 1.0,
+    "SL046": 1.0,
+    "SL198": 1.0,
+    "SL146": 1.0,
+    "SL241": 1.0,
+    "SL011": 1.0,
+    "SL028": 1.0,
+    "SL205": 1.0,
+    "SL057": 1.0,
+    "SL027": 1.0,
+    "SL040": 1.0,
+    "SL029": 1.0,
+    "SL069": 1.0,
+    "SL036": 1.0,
+    "SL199": 1.0,
+    "SL262": 1.0,
+    "SL106": 1.0,
+    "SL224": 1.0,
+    "SL102": 1.0,
+    "SL226": 1.0,
+    "SL026": 1.0,
+    "SL019": 1.0,
+    "SL079": 1.0,
+    "SL285": 1.0,
+    "SL088": 1.0,
+    "SL107": 1.0,
+    "SL100": 1.0,
+    "SL216": 1.0,
+    "SL075": 1.0,
+    "SL207": 1.0,
+    "SL210": 1.0,
+    "SL245": 1.0,
+    "SL275": 1.0,
+    "SL300": 1.0,
+    "SL197": 1.0,
+    "SL058": 1.0,
+    "SL123": 1.0,
+    "SL072": 1.0,
+    "SL115": 1.0,
+    "SL277": 1.0,
+    "SL193": 1.0,
+    "SL253": 1.0,
+    "SL209": 1.0,
+    "SL074": 1.0,
+    "SL286": 1.0,
+    "SL203": 1.0,
+    "SL206": 1.0,
+    "SL062": 1.0,
+    "SL222": 1.0,
+    "SL017": 1.0,
+    "SL071": 1.0,
+    "SL109": 1.0,
+    "SL212": 1.0,
+    "SL051": 1.0,
+    "SL059": 1.0,
+    "SL081": 1.0,
+    "SL278": 1.0,
+    "SL219": 1.0,
+    "SL229": 1.0,
+    "SL066": 1.0,
+    "SL283": 1.0,
+    "SL125": 1.0,
+    "SL090": 1.0,
+    "SL236": 1.0,
+    "SL089": 1.0,
+    "SL096": 1.0,
+    "SL273": 1.0,
+    "SL223": 1.0,
+    "SL110": 1.0,
+    "SL255": 1.0,
+    "SL097": 1.0,
+    "SL250": 1.0,
+    "SL121": 1.0,
+    "SL080": 1.0,
+    "SL239": 1.0,
+    "SL248": 1.0,
+    "SL086": 1.0,
+    "SL112": 1.0,
+    "SL063": 1.0,
+    "SL120": 1.0,
+    "SL091": 1.0,
+    "SL118": 1.0
+   },
+   "top": [
+    {
+     "id": "SL105",
+     "score": 99.055398,
+     "reasons": [
+      "A ¾ portion (695 kcal) keeps you within your dinner budget",
+      "High in protein (53 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL103",
+     "score": 99.005682,
+     "reasons": [
+      "Fits your dinner budget: 694 of 704 kcal",
+      "High in protein (56 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL014",
+     "score": 98.607955,
+     "reasons": [
+      "Fits your dinner budget: 718 of 704 kcal",
+      "High in protein (48 g) to keep you full",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL005",
+     "score": 94.784659,
+     "reasons": [
+      "A ¾ portion (654 kcal) keeps you within your dinner budget",
+      "High in protein (40 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL108",
+     "score": 94.461932,
+     "reasons": [
+      "Fits your dinner budget: 725 of 704 kcal",
+      "High in protein (35 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL035",
+     "score": 93.451705,
+     "reasons": [
+      "Fits your dinner budget: 657 of 704 kcal",
+      "High in protein (38 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL235",
+     "score": 93.139205,
+     "reasons": [
+      "Fits your dinner budget: 635 of 704 kcal",
+      "High in protein (55 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL039",
+     "score": 91.932955,
+     "reasons": [
+      "Fits your dinner budget: 690 of 704 kcal",
+      "High in protein (31 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL143",
+     "score": 89.878977,
+     "reasons": [
+      "A ¾ portion (642 kcal) keeps you within your dinner budget",
+      "High in protein (35 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL043",
+     "score": 89.684091,
+     "reasons": [
+      "Fits your dinner budget: 644 of 704 kcal",
+      "High in protein (34 g) to keep you full"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Snack",
+   "budget": 196.0,
+   "avoid_items": [
+    "prawns",
+    " crab"
+   ],
+   "dietary_pref": "Vegan",
+   "spice_pref": "Medium",
+   "allergen_tags": [
+    "shellfish"
+   ],
+   "eligible": {
+    "SL132": 1.0,
+    "SL138": 1.0,
+    "SL185": 1.0,
+    "SL135": 1.0,
+    "SL189": 1.0,
+    "SL133": 1.0,
+    "SL139": 1.0,
+    "SL137": 1.0,
+    "SL136": 1.0
+   },
+   "top": [
+    {
+     "id": "SL132",
+     "score": 65.785714,
+     "reasons": [
+      "Fits your snack budget: 180 of 196 kcal",
+      "Rich in fibre for its calories",
+      "Quick: ready in about 13 minutes"
+     ]
+    },
+    {
+     "id": "SL138",
+     "score": 51.782143,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 141 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL185",
+     "score": 32.778571,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 88 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL135",
+     "score": 24.603571,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Light option: 67 kcal leaves room in your snack budget",
+      "Quick: ready in about 7 minutes"
+     ]
+    },
+    {
+     "id": "SL189",
+     "score": 24.546429,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 66 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL133",
+     "score": 23.964286,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 65 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL139",
+     "score": 21.953571,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Matches your medium spice preference"
+     ]
+    },
+    {
+     "id": "SL137",
+     "score": 16.746429,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Matches your medium spice preference"
+     ]
+    },
+    {
+     "id": "SL136",
+     "score": 16.671429,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Matches your medium spice preference"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Snack",
+   "budget": 821.0,
+   "avoid_items": [
+    "wheat"
+   ],
+   "dietary_pref": "Pescatarian",
+   "spice_pref": "Mild",
+   "allergen_tags": [
+    "gluten"
+   ],
+   "eligible": {
+    "SL021": 1.0,
+    "SL055": 1.0,
+    "SL174": 1.0,
+    "SL052": 1.0,
+    "SL167": 1.0,
+    "SL164": 1.0,
+    "SL163": 1.0,
+    "SL172": 1.0,
+    "SL169": 1.0,
+    "SL175": 1.0,
+    "SL170": 1.0,
+    "SL171": 1.0,
+    "SL165": 1.0,
+    "SL134": 1.0,
+    "SL177": 1.0,
+    "SL168": 1.0,
+    "SL130": 1.0,
+    "SL132": 1.0,
+    "SL138": 1.0,
+    "SL185": 1.0,
+    "SL128": 1.0,
+    "SL189": 1.0,
+    "SL135": 1.0,
+    "SL133": 1.0,
+    "SL139": 1.0,
+    "SL137": 1.0,
+    "SL136": 1.0,
+    "SL129": 1.0,
+    "SL131": 1.0,
+    "SL187": 1.0,
+    "SL188": 1.0
+   },
+   "top": [
+    {
+     "id": "SL021",
+     "score": 51.064251,
+     "reasons": [
+      "High in protein (25 g) to keep you full",
+      "Rich in fibre for its calories",
+      "Light option: 379 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL055",
+     "score": 50.809348,
+     "reasons": [
+      "High in protein (33 g) to keep you full",
+      "Light option: 303 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL174",
+     "score": 49.12908,
+     "reasons": [
+      "Matches your mild spice preference",
+      "Light option: 512 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL052",
+     "score": 46.901492,
+     "reasons": [
+      "High in protein (32 g) to keep you full",
+      "Matches your mild spice preference",
+      "Light option: 273 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL167",
+     "score": 45.630938,
+     "reasons": [
+      "Matches your mild spice preference",
+      "Light option: 500 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL164",
+     "score": 42.928776,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Light option: 339 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL163",
+     "score": 41.51011,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Light option: 325 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL172",
+     "score": 40.831943,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Matches your mild spice preference",
+      "Light option: 332 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL169",
+     "score": 40.566535,
+     "reasons": [
+      "Matches your mild spice preference",
+      "Light option: 445 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL175",
+     "score": 38.259775,
+     "reasons": [
+      "Matches your mild spice preference",
+      "Light option: 381 kcal leaves room in your snack budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Lunch",
+   "budget": 753.0,
+   "avoid_items": [
+    "nuts"
+   ],
+   "dietary_pref": "Pescatarian",
+   "spice_pref": "Mild",
+   "allergen_tags": [
+    "peanut",
+    "tree_nut"
+   ],
+   "eligible": {
+    "SL244": 1.0,
+    "SL022": 1.0,
+    "SL280": 1.0,
+    "SL296": 1.0,
+    "SL260": 1.0,
+    "SL053": 1.0,
+    "SL023": 1.0,
+    "SL024": 1.0,
+    "SL289": 1.0,
+    "SL268": 1.0,
+    "SL030": 1.0,
+    "SL070": 1.0,
+    "SL266": 1.0,
+    "SL257": 1.0,
+    "SL140": 1.0,
+    "SL010": 1.0,
+    "SL196": 1.0,
+    "SL299": 1.0,
+    "SL101": 1.0,
+    "SL201": 1.0,
+    "SL258": 1.0,
+    "SL213": 1.0,
+    "SL237": 1.0,
+    "SL018": 1.0,
+    "SL016": 1.0,
+    "SL234": 1.0,
+    "SL208": 1.0,
+    "SL215": 1.0,
+    "SL290": 1.0,
+    "SL054": 1.0,
+    "SL025": 1.0,
+    "SL012": 1.0,
+    "SL249": 1.0,
+    "SL238": 1.0,
+    "SL077": 1.0,
+    "SL142": 1.0,
+    "SL085": 1.0,
+    "SL240": 1.0,
+    "SL113": 1.0,
+    "SL047": 1.0,
+    "SL073": 1.0,
+    "SL020": 1.0,
+    "SL298": 1.0,
+    "SL242": 1.0,
+    "SL254": 1.0,
+    "SL087": 1.0,
+    "SL295": 1.0,
+    "SL252": 1.0,
+    "SL202": 1.0,
+    "SL261": 1.0,
+    "SL243": 1.0,
+    "SL083": 1.0,
+    "SL259": 1.0,
+    "SL247": 1.0,
+    "SL288": 1.0,
+    "SL287": 1.0,
+    "SL221": 1.0,
+    "SL078": 1.0,
+    "SL276": 1.0,
+    "SL269": 1.0,
+    "SL111": 1.0,
+    "SL271": 1.0,
+    "SL095": 1.0,
+    "SL263": 1.0,
+    "SL076": 1.0,
+    "SL068": 1.0,
+    "SL218": 1.0,
+    "SL230": 1.0,
+    "SL065": 1.0,
+    "SL204": 1.0,
+    "SL092": 1.0,
+    "SL217": 1.0,
+    "SL270": 1.0,
+    "SL191": 1.0,
+    "SL279": 1.0,
+    "SL251": 1.0,
+    "SL233": 1.0,
+    "SL200": 1.0,
+    "SL291": 1.0,
+    "SL064": 1.0,
+    "SL192": 1.0,
+    "SL267": 1.0,
+    "SL292": 1.0,
+    "SL122": 1.0,
+    "SL225": 1.0,
+    "SL284": 1.0,
+    "SL114": 1.0,
+    "SL127": 1.0,
+    "SL119": 1.0,
+    "SL116": 1.0,
+    "SL060": 1.0,
+    "SL117": 1.0,
+    "SL082": 1.0,
+    "SL094": 1.0,
+    "SL084": 1.0,
+    "SL124": 1.0,
+    "SL061": 1.0,
+    "SL126": 1.0,
+    "SL067": 1.0,
+    "SL093": 1.0
+   },
+   "top": [
+    {
+     "id": "SL244",
+     "score": 94.608234,
+     "reasons": [
+      "Fits your lunch budget: 695 of 753 kcal",
+      "High in protein (56 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL022",
+     "score": 83.611355,
+     "reasons": [
+      "High in protein (39 g) to keep you full",
+      "Matches your mild spice preference",
+      "Light option: 588 kcal leaves room in your lunch budget"
+     ]
+    },
+    {
+     "id": "SL280",
+     "score": 78.525896,
+     "reasons": [
+      "High in protein (42 g) to keep you full",
+      "Rich in fibre for its calories",
+      "Light option: 522 kcal leaves room in your lunch budget"
+     ]
+    },
+    {
+     "id": "SL296",
+     "score": 78.525896,
+     "reasons": [
+      "High in protein (42 g) to keep you full",
+      "Rich in fibre for its calories",
+      "Light option: 522 kcal leaves room in your lunch budget"
+     ]
+    },
+    {
+     "id": "SL260",
+     "score": 78.432935,
+     "reasons": [
+      "High in protein (42 g) to keep you full",
+      "Rich in fibre for its calories",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL053",
+     "score": 73.513513,
+     "reasons": [
+      "High in protein (35 g) to keep you full",
+      "Matches your mild spice preference",
+      "Light option: 506 kcal leaves room in your lunch budget"
+     ]
+    },
+    {
+     "id": "SL023",
+     "score": 71.780013,
+     "reasons": [
+      "High in protein (35 g) to keep you full",
+      "Matches your mild spice preference",
+      "Light option: 493 kcal leaves room in your lunch budget"
+     ]
+    },
+    {
+     "id": "SL024",
+     "score": 71.476859,
+     "reasons": [
+      "High in protein (34 g) to keep you full",
+      "Light option: 497 kcal leaves room in your lunch budget"
+     ]
+    },
+    {
+     "id": "SL289",
+     "score": 69.860591,
+     "reasons": [
+      "High in protein (34 g) to keep you full",
+      "Light option: 478 kcal leaves room in your lunch budget"
+     ]
+    },
+    {
+     "id": "SL268",
+     "score": 69.767629,
+     "reasons": [
+      "High in protein (34 g) to keep you full",
+      "Light option: 477 kcal leaves room in your lunch budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Dinner",
+   "budget": 219.0,
+   "avoid_items": [
+    "egg"
+   ],
+   "dietary_pref": "Pescatarian",
+   "spice_pref": "Mild",
+   "allergen_tags": [
+    "egg"
+   ],
+   "eligible": {
+    "SL029": 0.75,
+    "SL011": 0.75,
+    "SL057": 0.75,
+    "SL104": 0.5,
+    "SL026": 0.75,
+    "SL190": 0.5,
+    "SL232": 0.5,
+    "SL107": 0.75,
+    "SL019": 0.75,
+    "SL227": 0.5,
+    "SL056": 0.5,
+    "SL017": 1.0,
+    "SL071": 0.75,
+    "SL294": 0.5,
+    "SL229": 0.75,
+    "SL226": 0.5,
+    "SL255": 1.0,
+    "SL219": 0.75,
+    "SL069": 0.5,
+    "SL250": 1.0,
+    "SL198": 0.5,
+    "SL146": 0.5,
+    "SL283": 0.75,
+    "SL115": 0.75,
+    "SL277": 0.75,
+    "SL285": 0.5,
+    "SL090": 0.75,
+    "SL236": 0.75,
+    "SL145": 0.75,
+    "SL066": 0.75,
+    "SL125": 0.75,
+    "SL059": 0.75,
+    "SL079": 0.5,
+    "SL081": 0.75,
+    "SL278": 0.75,
+    "SL075": 0.5,
+    "SL088": 0.5,
+    "SL121": 1.0,
+    "SL241": 0.5,
+    "SL027": 0.5,
+    "SL096": 1.0,
+    "SL216": 0.5,
+    "SL097": 1.0,
+    "SL207": 0.5,
+    "SL210": 0.5,
+    "SL245": 0.5,
+    "SL028": 0.5,
+    "SL205": 0.5,
+    "SL212": 0.75,
+    "SL089": 0.75,
+    "SL100": 0.5,
+    "SL106": 0.5,
+    "SL224": 0.5,
+    "SL197": 0.5,
+    "SL273": 1.0,
+    "SL058": 0.5,
+    "SL102": 0.5,
+    "SL062": 0.75,
+    "SL223": 1.0,
+    "SL110": 0.75,
+    "SL109": 0.75,
+    "SL080": 1.0,
+    "SL239": 1.0,
+    "SL123": 0.5,
+    "SL072": 0.5,
+    "SL248": 1.0,
+    "SL275": 0.5,
+    "SL086": 1.0,
+    "SL193": 0.5,
+    "SL253": 0.5,
+    "SL074": 0.5,
+    "SL286": 0.5,
+    "SL209": 0.5,
+    "SL203": 0.5,
+    "SL112": 1.0,
+    "SL222": 0.5,
+    "SL206": 0.5,
+    "SL063": 1.0,
+    "SL120": 1.0,
+    "SL091": 1.0,
+    "SL118": 1.0
+   },
+   "top": [
+    {
+     "id": "SL029",
+     "score": 85.818322,
+     "reasons": [
+      "A ¾ portion (217 kcal) keeps you within your dinner budget",
+      "High in protein (22 g) to keep you full",
+      "Low energy density: a filling plate for fewer calories"
+     ]
+    },
+    {
+     "id": "SL011",
+     "score": 85.482277,
+     "reasons": [
+      "A ¾ portion (203 kcal) keeps you within your dinner budget",
+      "High in protein (28 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL057",
+     "score": 84.738955,
+     "reasons": [
+      "A ¾ portion (205 kcal) keeps you within your dinner budget",
+      "High in protein (26 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL104",
+     "score": 81.882363,
+     "reasons": [
+      "A ½ portion (246 kcal) keeps you within your dinner budget",
+      "High in protein (27 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL026",
+     "score": 81.550086,
+     "reasons": [
+      "A ¾ portion (209 kcal) keeps you within your dinner budget",
+      "Good protein for its calories",
+      "Low energy density: a filling plate for fewer calories"
+     ]
+    },
+    {
+     "id": "SL190",
+     "score": 78.148288,
+     "reasons": [
+      "A ½ portion (210 kcal) keeps you within your dinner budget",
+      "Good protein for its calories"
+     ]
+    },
+    {
+     "id": "SL232",
+     "score": 77.836701,
+     "reasons": [
+      "A ½ portion (208 kcal) keeps you within your dinner budget",
+      "Good protein for its calories"
+     ]
+    },
+    {
+     "id": "SL107",
+     "score": 77.668836,
+     "reasons": [
+      "A ¾ portion (230 kcal) keeps you within your dinner budget",
+      "Good protein for its calories",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL019",
+     "score": 76.471661,
+     "reasons": [
+      "A ¾ portion (191 kcal) keeps you within your dinner budget",
+      "High in protein (21 g) to keep you full",
+      "Low energy density: a filling plate for fewer calories"
+     ]
+    },
+    {
+     "id": "SL227",
+     "score": 73.731507,
+     "reasons": [
+      "A ½ portion (251 kcal) keeps you within your dinner budget",
+      "Good protein for its calories",
+      "Matches your mild spice preference"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Lunch",
+   "budget": 369.0,
+   "avoid_items": [
+    "fish"
+   ],
+   "dietary_pref": "Non-Vegetarian",
+   "spice_pref": "Hot",
+   "allergen_tags": [
+    "fish"
+   ],
+   "eligible": {
+    "SL260": 0.75,
+    "SL023": 0.75,
+    "SL280": 0.75,
+    "SL296": 0.75,
+    "SL008": 1.0,
+    "SL024": 0.75,
+    "SL289": 0.75,
+    "SL268": 0.75,
+    "SL244": 0.5,
+    "SL030": 0.75,
+    "SL018": 1.0,
+    "SL257": 0.75,
+    "SL002": 0.75,
+    "SL025": 1.0,
+    "SL031": 0.75,
+    "SL299": 0.75,
+    "SL228": 0.75,
+    "SL041": 1.0,
+    "SL042": 0.75,
+    "SL211": 0.75,
+    "SL044": 0.5,
+    "SL001": 1.0,
+    "SL272": 1.0,
+    "SL194": 0.75,
+    "SL101": 0.75,
+    "SL034": 0.5,
+    "SL282": 0.5,
+    "SL038": 0.5,
+    "SL047": 1.0,
+    "SL243": 1.0,
+    "SL234": 0.75,
+    "SL208": 0.75,
+    "SL215": 0.75,
+    "SL290": 0.75,
+    "SL287": 1.0,
+    "SL077": 0.75,
+    "SL246": 0.75,
+    "SL265": 0.75,
+    "SL288": 1.0,
+    "SL004": 1.0,
+    "SL247": 1.0,
+    "SL078": 1.0,
+    "SL238": 0.75,
+    "SL249": 1.0,
+    "SL259": 1.0,
+    "SL022": 0.5,
+    "SL142": 0.75,
+    "SL221": 1.0,
+    "SL269": 1.0,
+    "SL085": 0.75,
+    "SL083": 1.0,
+    "SL111": 1.0,
+    "SL276": 1.0,
+    "SL141": 0.75,
+    "SL087": 1.0,
+    "SL020": 1.0,
+    "SL240": 0.75,
+    "SL113": 0.75,
+    "SL076": 1.0,
+    "SL073": 0.75,
+    "SL202": 1.0,
+    "SL261": 1.0,
+    "SL271": 1.0,
+    "SL095": 1.0,
+    "SL263": 1.0,
+    "SL218": 1.0,
+    "SL242": 0.75,
+    "SL254": 0.75,
+    "SL070": 0.5,
+    "SL266": 0.5,
+    "SL140": 0.5,
+    "SL230": 1.0,
+    "SL065": 1.0,
+    "SL204": 1.0,
+    "SL068": 1.0,
+    "SL298": 0.75,
+    "SL252": 1.0,
+    "SL295": 1.0,
+    "SL217": 1.0,
+    "SL270": 1.0,
+    "SL092": 1.0,
+    "SL191": 1.0,
+    "SL279": 1.0,
+    "SL251": 1.0,
+    "SL201": 0.5,
+    "SL258": 0.5,
+    "SL233": 1.0,
+    "SL200": 1.0,
+    "SL291": 1.0,
+    "SL064": 1.0,
+    "SL192": 1.0,
+    "SL267": 1.0,
+    "SL292": 1.0,
+    "SL122": 1.0,
+    "SL225": 1.0,
+    "SL284": 1.0,
+    "SL114": 1.0,
+    "SL127": 1.0,
+    "SL119": 1.0,
+    "SL060": 1.0,
+    "SL117": 1.0,
+    "SL082": 1.0,
+    "SL124": 1.0,
+    "SL094": 1.0,
+    "SL084": 1.0,
+    "SL116": 1.0,
+    "SL061": 1.0,
+    "SL126": 1.0,
+    "SL067": 1.0,
+    "SL093": 1.0
+   },
+   "top": [
+    {
+     "id": "SL260",
+     "score": 89.442734,
+     "reasons": [
+      "A ¾ portion (391 kcal) keeps you within your lunch budget",
+      "High in protein (31 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL023",
+     "score": 89.320224,
+     "reasons": [
+      "A ¾ portion (370 kcal) keeps you within your lunch budget",
+      "High in protein (26 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL280",
+     "score": 89.300457,
+     "reasons": [
+      "A ¾ portion (392 kcal) keeps you within your lunch budget",
+      "High in protein (31 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL296",
+     "score": 89.300457,
+     "reasons": [
+      "A ¾ portion (392 kcal) keeps you within your lunch budget",
+      "High in protein (31 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL008",
+     "score": 88.489837,
+     "reasons": [
+      "Fits your lunch budget: 336 of 369 kcal",
+      "High in protein (33 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL024",
+     "score": 88.244868,
+     "reasons": [
+      "A ¾ portion (373 kcal) keeps you within your lunch budget",
+      "High in protein (25 g) to keep you full",
+      "Matches your hot spice preference"
+     ]
+    },
+    {
+     "id": "SL289",
+     "score": 87.07688,
+     "reasons": [
+      "A ¾ portion (359 kcal) keeps you within your lunch budget",
+      "High in protein (25 g) to keep you full",
+      "Matches your hot spice preference"
+     ]
+    },
+    {
+     "id": "SL268",
+     "score": 86.934604,
+     "reasons": [
+      "A ¾ portion (358 kcal) keeps you within your lunch budget",
+      "High in protein (25 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL244",
+     "score": 86.883909,
+     "reasons": [
+      "A ½ portion (348 kcal) keeps you within your lunch budget",
+      "High in protein (28 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL030",
+     "score": 86.272815,
+     "reasons": [
+      "A ¾ portion (374 kcal) keeps you within your lunch budget",
+      "High in protein (23 g) to keep you full"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Dinner",
+   "budget": 519.0,
+   "avoid_items": [
+    "coconut"
+   ],
+   "dietary_pref": "Vegetarian",
+   "spice_pref": "Hot",
+   "allergen_tags": [
+    "coconut"
+   ],
+   "eligible": {
+    "SL104": 1.0,
+    "SL105": 0.5,
+    "SL108": 0.75,
+    "SL049": 1.0,
+    "SL048": 1.0,
+    "SL102": 1.0,
+    "SL107": 1.0,
+    "SL145": 1.0,
+    "SL051": 1.0,
+    "SL110": 1.0,
+    "SL097": 1.0,
+    "SL112": 1.0
+   },
+   "top": [
+    {
+     "id": "SL104",
+     "score": 96.358382,
+     "reasons": [
+      "Fits your dinner budget: 492 of 519 kcal",
+      "High in protein (55 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL105",
+     "score": 88.847013,
+     "reasons": [
+      "A ½ portion (463 kcal) keeps you within your dinner budget",
+      "High in protein (35 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL108",
+     "score": 86.57435,
+     "reasons": [
+      "A ¾ portion (544 kcal) keeps you within your dinner budget",
+      "High in protein (27 g) to keep you full",
+      "Rich in fibre for its calories"
+     ]
+    },
+    {
+     "id": "SL049",
+     "score": 85.960501,
+     "reasons": [
+      "Fits your dinner budget: 515 of 519 kcal",
+      "High in protein (22 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL048",
+     "score": 79.50289,
+     "reasons": [
+      "Fits your dinner budget: 582 of 519 kcal",
+      "High in protein (24 g) to keep you full"
+     ]
+    },
+    {
+     "id": "SL102",
+     "score": 61.229913,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Light option: 360 kcal leaves room in your dinner budget"
+     ]
+    },
+    {
+     "id": "SL107",
+     "score": 55.971676,
+     "reasons": [
+      "Good protein for its calories",
+      "Rich in fibre for its calories",
+      "Matches your hot spice preference"
+     ]
+    },
+    {
+     "id": "SL145",
+     "score": 47.49605,
+     "reasons": [
+      "Light option: 311 kcal leaves room in your dinner budget"
+     ]
+    },
+    {
+     "id": "SL051",
+     "score": 43.543064,
+     "reasons": [
+      "Light option: 255 kcal leaves room in your dinner budget"
+     ]
+    },
+    {
+     "id": "SL110",
+     "score": 36.447688,
+     "reasons": [
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 258 kcal leaves room in your dinner budget"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "Snack",
+   "budget": 312.0,
+   "avoid_items": [
+    "mushroom",
+    " kithul"
+   ],
+   "dietary_pref": "Vegan",
+   "spice_pref": "Mild",
+   "allergen_tags": [],
+   "eligible": {
+    "SL132": 1.0,
+    "SL138": 1.0,
+    "SL185": 1.0,
+    "SL189": 1.0,
+    "SL135": 1.0,
+    "SL133": 1.0,
+    "SL139": 1.0,
+    "SL137": 1.0,
+    "SL136": 1.0
+   },
+   "top": [
+    {
+     "id": "SL132",
+     "score": 41.884615,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Light option: 180 kcal leaves room in your snack budget",
+      "Quick: ready in about 13 minutes"
+     ]
+    },
+    {
+     "id": "SL138",
+     "score": 33.059615,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 141 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL185",
+     "score": 21.09359,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL189",
+     "score": 15.782692,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Matches your mild spice preference"
+     ]
+    },
+    {
+     "id": "SL135",
+     "score": 15.707051,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Light option: 67 kcal leaves room in your snack budget",
+      "Quick: ready in about 7 minutes"
+     ]
+    },
+    {
+     "id": "SL133",
+     "score": 15.333333,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 65 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL139",
+     "score": 13.986538,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 60 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL137",
+     "score": 10.771154,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 45 kcal leaves room in your snack budget"
+     ]
+    },
+    {
+     "id": "SL136",
+     "score": 10.696154,
+     "reasons": [
+      "Rich in fibre for its calories",
+      "Low energy density: a filling plate for fewer calories",
+      "Light option: 45 kcal leaves room in your snack budget"
+     ]
+    }
+   ]
+  }
+ ]
+}

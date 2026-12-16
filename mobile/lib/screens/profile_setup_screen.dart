@@ -609,7 +609,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                             style: Theme.of(context).textTheme.titleMedium),
                         const SizedBox(height: 6),
                         Text(
-                          'Guides the AI neural recommender to match authentic Sri Lankan spice heat.',
+                          'Used to match recipes to the heat you enjoy.',
                           style: Theme.of(context).textTheme.bodyMedium,
                         ),
                         const SizedBox(height: 14),

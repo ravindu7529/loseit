@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../services/energy_planner.dart';
+import '../services/recommender_rules.dart';
 import 'recipe.dart';
 
 /// Values must match the strings the trained model was fitted on -
@@ -252,21 +253,22 @@ class UserProfile {
     return tag <= pref;
   }
 
-  /// True when the recipe satisfies dietary rank AND contains none of the user's
-  /// specified allergens or avoided foods.
-  bool allowsRecipe(Recipe r) {
-    if (!allowsDiet(r.dietaryTag)) return false;
-    final avoids = avoidList;
-    if (avoids.isEmpty) return true;
+  /// What the user asked to avoid, split into allergen tags (checked against
+  /// each recipe's derived Allergens, zero tolerance) and other terms
+  /// (checked against the full ingredient text).
+  (Set<String>, Set<String>) get avoidance =>
+      RecommenderRules.parseAvoidances(avoidList);
 
-    final targetText = '${r.name} ${r.mainIngredient} ${r.keyIngredients} ${r.category} ${r.description}'.toLowerCase();
-    for (final avoid in avoids) {
-      if (avoid.isEmpty) continue;
-      if (targetText.contains(avoid)) {
-        return false;
-      }
-    }
-    return true;
+  /// Hard safety filter: diet, allergens, avoided ingredients and recipes a
+  /// reviewer rejected. Applied before any scoring, never learned.
+  bool allowsRecipe(Recipe r) {
+    final (tags, terms) = avoidance;
+    return RecommenderRules.passesSafety(
+      r,
+      dietaryPref: dietaryPref,
+      allergenTags: tags,
+      avoidTerms: terms,
+    );
   }
 
   UserProfile copyWith({
@@ -352,6 +354,7 @@ class UserProfile {
         'spice_pref': spicePref,
         'allergies': allergies,
         'avoid_ingredients': avoidList,
+        'allergens': avoidance.$1.toList()..sort(),
         'top_n': topN,
         'meal_type': ?mealType,
         'target_weight_kg': targetWeightKg,

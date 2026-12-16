@@ -20,6 +20,9 @@ class AuthResult {
   final UserProfile? profile;
   final bool isOffline;
 
+  /// Signed access token for the per-user endpoints.
+  final String? token;
+
   const AuthResult({
     required this.success,
     required this.message,
@@ -29,6 +32,7 @@ class AuthResult {
     this.isOnboarded = false,
     this.profile,
     this.isOffline = false,
+    this.token,
   });
 
   factory AuthResult.failure(String message, {bool isOffline = false}) =>
@@ -45,6 +49,7 @@ class AuthResult {
     required String email,
     bool isOnboarded = false,
     UserProfile? profile,
+    String? token,
   }) =>
       AuthResult(
         success: true,
@@ -54,6 +59,7 @@ class AuthResult {
         email: email,
         isOnboarded: isOnboarded,
         profile: profile,
+        token: token,
       );
 }
 
@@ -77,6 +83,15 @@ class AuthService {
 
   String get baseUrl => _baseUrl;
   set baseUrl(String value) => _baseUrl = value.trim();
+
+  /// Access token from the last login or registration. Every per-user
+  /// request carries it; the backend rejects requests for any other user.
+  String? token;
+
+  Map<String, String> get _authHeaders => {
+        'Content-Type': 'application/json',
+        if (token != null && token!.isNotEmpty) 'Authorization': 'Bearer $token',
+      };
 
   Future<http.Response> _postWithFallback(String path, String payload) async {
     try {
@@ -152,6 +167,7 @@ class AuthService {
           email: body['email'] as String? ?? email.trim().toLowerCase(),
           isOnboarded: body['is_onboarded'] as bool? ?? false,
           profile: profile,
+          token: body['access_token'] as String?,
         );
       } else {
         final detail = body['detail'] ?? body['message'] ?? 'Registration failed';
@@ -207,6 +223,7 @@ class AuthService {
           email: body['email'] as String? ?? email.trim().toLowerCase(),
           isOnboarded: body['is_onboarded'] as bool? ?? false,
           profile: profile,
+          token: body['access_token'] as String?,
         );
       } else {
         final detail = body['detail'] ?? body['message'] ?? 'Invalid email or password';
@@ -235,7 +252,7 @@ class AuthService {
       final res = await _client
           .post(
             uri,
-            headers: {'Content-Type': 'application/json'},
+            headers: _authHeaders,
             body: jsonEncode(profile.toJson()),
           )
           .timeout(_timeout);
@@ -251,7 +268,7 @@ class AuthService {
     if (userId.isEmpty || userId.startsWith('guest')) return null;
     final uri = Uri.parse('$_baseUrl/users/$userId');
     try {
-      final res = await _client.get(uri).timeout(_timeout);
+      final res = await _client.get(uri, headers: _authHeaders).timeout(_timeout);
       if (res.statusCode == 200) {
         final body = jsonDecode(res.body) as Map<String, dynamic>;
         if (body['profile'] is Map<String, dynamic>) {
@@ -270,7 +287,7 @@ class AuthService {
     if (userId.isEmpty || userId.startsWith('guest')) return null;
     final uri = Uri.parse('$_baseUrl/users/$userId/sync');
     try {
-      final res = await _client.get(uri).timeout(_timeout);
+      final res = await _client.get(uri, headers: _authHeaders).timeout(_timeout);
       if (res.statusCode == 200) {
         final body = jsonDecode(res.body) as Map<String, dynamic>;
         if (body['data'] is Map<String, dynamic>) {
@@ -288,7 +305,7 @@ class AuthService {
     if (userId.isEmpty || userId.startsWith('guest')) return [];
     final uri = Uri.parse('$_baseUrl/users/$userId/logs');
     try {
-      final res = await _client.get(uri).timeout(_timeout);
+      final res = await _client.get(uri, headers: _authHeaders).timeout(_timeout);
       if (res.statusCode == 200) {
         final body = jsonDecode(res.body) as Map<String, dynamic>;
         final list = body['logs'] as List<dynamic>? ?? [];
@@ -310,7 +327,7 @@ class AuthService {
       final res = await _client
           .post(
             uri,
-            headers: {'Content-Type': 'application/json'},
+            headers: _authHeaders,
             body: jsonEncode(meal.toJson()),
           )
           .timeout(_timeout);
@@ -326,7 +343,7 @@ class AuthService {
     if (userId.isEmpty || userId.startsWith('guest')) return false;
     final uri = Uri.parse('$_baseUrl/users/$userId/logs/$mealId');
     try {
-      final res = await _client.delete(uri).timeout(_timeout);
+      final res = await _client.delete(uri, headers: _authHeaders).timeout(_timeout);
       return res.statusCode >= 200 && res.statusCode < 300;
     } catch (e) {
       debugPrint('[LoseIt] Could not delete meal log: $e');
@@ -339,7 +356,7 @@ class AuthService {
     if (userId.isEmpty || userId.startsWith('guest')) return [];
     final uri = Uri.parse('$_baseUrl/users/$userId/weights');
     try {
-      final res = await _client.get(uri).timeout(_timeout);
+      final res = await _client.get(uri, headers: _authHeaders).timeout(_timeout);
       if (res.statusCode == 200) {
         final body = jsonDecode(res.body) as Map<String, dynamic>;
         final list = body['weights'] as List<dynamic>? ?? [];
@@ -361,7 +378,7 @@ class AuthService {
       final res = await _client
           .post(
             uri,
-            headers: {'Content-Type': 'application/json'},
+            headers: _authHeaders,
             body: jsonEncode(weight.toJson()),
           )
           .timeout(_timeout);
@@ -377,7 +394,7 @@ class AuthService {
     if (userId.isEmpty || userId.startsWith('guest')) return {};
     final uri = Uri.parse('$_baseUrl/users/$userId/favorites');
     try {
-      final res = await _client.get(uri).timeout(_timeout);
+      final res = await _client.get(uri, headers: _authHeaders).timeout(_timeout);
       if (res.statusCode == 200) {
         final body = jsonDecode(res.body) as Map<String, dynamic>;
         final list = body['favorites'] as List<dynamic>? ?? [];
@@ -394,10 +411,40 @@ class AuthService {
     if (userId.isEmpty || userId.startsWith('guest')) return false;
     final uri = Uri.parse('$_baseUrl/users/$userId/favorites/$recipeId');
     try {
-      final res = await _client.post(uri).timeout(_timeout);
+      final res = await _client.post(uri, headers: _authHeaders).timeout(_timeout);
       return res.statusCode >= 200 && res.statusCode < 300;
     } catch (e) {
       debugPrint('[LoseIt] Could not toggle favorite: $e');
+      return false;
+    }
+  }
+
+  /// Downloads everything the server stores about the user (JSON).
+  Future<Map<String, dynamic>?> exportUserData(String userId) async {
+    if (userId.isEmpty || userId.startsWith('guest')) return null;
+    try {
+      final res = await _client
+          .get(Uri.parse('$_baseUrl/users/$userId/export'), headers: _authHeaders)
+          .timeout(_timeout);
+      if (res.statusCode == 200) {
+        return jsonDecode(res.body) as Map<String, dynamic>;
+      }
+    } catch (e) {
+      debugPrint('[LoseIt] Export failed: $e');
+    }
+    return null;
+  }
+
+  /// Permanently deletes the account and all its server-side data.
+  Future<bool> deleteAccount(String userId) async {
+    if (userId.isEmpty || userId.startsWith('guest')) return false;
+    try {
+      final res = await _client
+          .delete(Uri.parse('$_baseUrl/users/$userId'), headers: _authHeaders)
+          .timeout(_timeout);
+      return res.statusCode == 200;
+    } catch (e) {
+      debugPrint('[LoseIt] Account deletion failed: $e');
       return false;
     }
   }

@@ -16,6 +16,7 @@ class StorageService {
   static const _kLegacyUserId = 'loseit.user_id';
   static const _kSignedIn = 'loseit.signed_in';
   static const _kIsGuest = 'loseit.is_guest';
+  static const _kToken = 'loseit.access_token';
   static const _kApiBase = 'loseit.api_base';
 
   SharedPreferences? _prefs;
@@ -67,9 +68,20 @@ class StorageService {
   Future<bool> isGuest() async => (await _p).getBool(_kIsGuest) ?? false;
   Future<void> setIsGuest(bool v) async => (await _p).setBool(_kIsGuest, v);
 
+  Future<String?> loadToken() async => (await _p).getString(_kToken);
+  Future<void> saveToken(String? token) async {
+    final p = await _p;
+    if (token == null || token.isEmpty) {
+      await p.remove(_kToken);
+    } else {
+      await p.setString(_kToken, token);
+    }
+  }
+
   /// Clears active session state without deleting the user's historical data.
   Future<void> clearSession() async {
     final p = await _p;
+    await p.remove(_kToken);
     await p.remove(_kCurrentUserId);
     await p.remove(_kLegacyUserId);
     await p.remove(_kSignedIn);

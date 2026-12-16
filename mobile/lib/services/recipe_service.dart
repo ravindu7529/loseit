@@ -7,13 +7,14 @@ import 'package:http/http.dart' as http;
 
 import '../models/recipe.dart';
 import '../models/user_profile.dart';
+import 'recommender_rules.dart';
 
 /// Loads the recipe dataset and produces ranked recommendations.
 ///
 /// Two scoring paths, in priority order:
 ///
 ///  1. `POST /recommend` on the FastAPI backend, which runs the trained
-///     neural network. This is the real recommender.
+///     trained ranking model behind hard safety rules. This is the real recommender.
 ///  2. If that request fails or times out, an on-device rule-based
 ///     fallback so the app still works offline.
 ///
@@ -168,7 +169,9 @@ class RecipeService {
     final body = jsonDecode(res.body) as Map<String, dynamic>;
     final recs = (body['recommendations'] as List?) ?? const [];
     if (recs.isEmpty) {
-      throw const HttpException('recommend returned no recommendations');
+      // An empty list is a valid answer: nothing passed the safety filters.
+      // Only fall back when the request itself failed.
+      return const [];
     }
 
     // The API returns IDs and scores; the full recipe detail comes from
@@ -183,6 +186,10 @@ class RecipeService {
         recipe: recipe,
         score: (map['predicted_score'] as num?)?.toDouble() ?? 0,
         source: ScoreSource.trainedModel,
+        portion: (map['portion'] as num?)?.toDouble() ?? 1.0,
+        reasons: ((map['reasons'] as List?) ?? const [])
+            .map((e) => '$e')
+            .toList(),
       ));
     }
     if (out.isEmpty) {
@@ -195,46 +202,45 @@ class RecipeService {
   // Local rule-based fallback (see the class doc before editing).
   // ---------------------------------------------------------------
 
-  /// Rule-based score for one recipe: calorie fit weighted 0.7 plus a
-  /// protein bonus weighted 0.75, matching `baseline_score` in
-  /// `backend/generate_dataset.py`.
+  /// Rule-based score at a full portion against [budget]; see
+  /// [RecommenderRules.ruleBasedScore] (identical to the backend baseline).
   @visibleForTesting
-  static double baselineScore(Recipe recipe, double perMealTarget) {
-    final calorieFit = (100 -
-            (recipe.calories - perMealTarget).abs() / perMealTarget * 100)
-        .clamp(0.0, 100.0);
-    final proteinBonus = recipe.protein.clamp(0.0, 40.0);
-    return calorieFit * 0.7 + proteinBonus * 0.75;
-  }
+  static double baselineScore(Recipe recipe, double budget) =>
+      RecommenderRules.ruleBasedScore(recipe, 1.0, budget);
 
-  /// On-device ranking used when the backend is unreachable.
+  /// On-device ranking used when the backend is unreachable: the same hard
+  /// constraints as the backend (diet, allergens, avoided ingredients,
+  /// rejected recipes, slot calorie budget with portion scaling) followed
+  /// by the rule-based baseline. Safety filters are never relaxed: if
+  /// nothing passes, the list is empty.
   List<ScoredRecipe> scoreLocally(
     UserProfile profile,
     List<Recipe> recipes, {
     int topN = 30,
     String? mealType,
   }) {
-    // Hard dietary and allergy/avoidance filter first - applied outside
-    // any scoring, exactly as the backend does.
-    var eligible =
-        recipes.where((r) => profile.allowsRecipe(r)).toList();
-
-    if (mealType != null) {
-      final byMeal = eligible.where((r) => r.mealType == mealType).toList();
-      // Only narrow when something survives, so a sparse meal type can
-      // never produce an empty screen.
-      if (byMeal.isNotEmpty) eligible = byMeal;
+    final (tags, terms) = profile.avoidance;
+    final scored = <ScoredRecipe>[];
+    for (final r in recipes) {
+      if (mealType != null && r.mealType != mealType) continue;
+      if (!RecommenderRules.passesSafety(r,
+          dietaryPref: profile.dietaryPref,
+          allergenTags: tags,
+          avoidTerms: terms)) {
+        continue;
+      }
+      final budget = profile.mealTarget(mealType ?? r.mealType).toDouble();
+      final portion = RecommenderRules.bestPortion(r.calories, budget);
+      if (portion == null) continue;
+      scored.add(ScoredRecipe(
+        recipe: r,
+        score: RecommenderRules.ruleBasedScore(r, portion, budget),
+        source: ScoreSource.localFallback,
+        portion: portion,
+        reasons: RecommenderRules.reasons(r,
+            portion: portion, budget: budget, spicePref: profile.spicePref),
+      ));
     }
-
-    final target = profile.perMealTarget;
-    final scored = eligible
-        .map((r) => ScoredRecipe(
-              recipe: r,
-              score: baselineScore(r, target),
-              source: ScoreSource.localFallback,
-            ))
-        .toList();
-
     scored.sort((a, b) => b.score.compareTo(a.score));
     return scored.take(topN).toList();
   }
@@ -253,6 +259,8 @@ class RecipeService {
       'meal_type': mealType ?? 'Dinner',
       'allergies': profile.allergies,
       'avoid_ingredients': profile.avoidList,
+      'allergens': profile.avoidance.$1.toList()..sort(),
+      'slot_budget_kcal': profile.mealTarget(mealType ?? 'Dinner'),
     };
 
     final res = await _client
@@ -270,12 +278,16 @@ class RecipeService {
       final novelty = (recipeJson['novelty'] as Map<String, dynamic>?) ?? {};
       return GeneratedRecipeResult(
         recipe: recipe,
-        modelName: data['model'] as String? ?? 'Sri Lankan Recipe Generative Engine',
+        modelName: data['model'] as String? ?? 'Constrained recipe composer',
         novelty: novelty,
         promptOrigin: prompt,
       );
     }
-    throw HttpException('Server returned ${res.statusCode}: ${res.body}');
+    String detail = 'Server returned ${res.statusCode}';
+    try {
+      detail = (jsonDecode(res.body) as Map<String, dynamic>)['detail'] as String? ?? detail;
+    } catch (_) {}
+    throw HttpException(detail);
   }
 
   void dispose() => _client.close();

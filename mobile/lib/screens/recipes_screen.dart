@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../models/recipe.dart';
+import '../services/recommender_rules.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/ai_recipe_generator_sheet.dart';
@@ -30,7 +31,7 @@ class _RecipesScreenState extends State<RecipesScreen> {
 
   static const List<String> _filters = [
     'For You',
-    '✨ AI Created',
+    'Composed',
     'Favourites',
     'Breakfast',
     'Lunch',
@@ -49,7 +50,6 @@ class _RecipesScreenState extends State<RecipesScreen> {
 
   List<ScoredRecipe> _visible(AppState state) {
     final profile = state.profile;
-    final target = profile.perMealTarget;
     final searching = _query.trim().isNotEmpty;
 
     List<ScoredRecipe> items;
@@ -67,12 +67,15 @@ class _RecipesScreenState extends State<RecipesScreen> {
                 recipe: r,
                 score: 0,
                 source: state.scoreSource,
+                portion: RecommenderRules.bestPortion(
+                        r.calories, profile.mealTarget(r.mealType)) ??
+                    1.0,
               ))
           .toList();
     }
 
     switch (_filter) {
-      case '✨ AI Created':
+      case 'Composed':
         items = state.generatedRecipes
             .map((r) => ScoredRecipe(
                   recipe: r,
@@ -90,10 +93,11 @@ class _RecipesScreenState extends State<RecipesScreen> {
       case 'Lunch':
       case 'Dinner':
       case 'Snack':
+        final slotBudget = profile.mealTarget(_filter);
         items = items.where((s) => s.recipe.mealType == _filter).toList();
-        items.sort((a, b) => (a.recipe.calories - target)
+        items.sort((a, b) => (a.portionKcal - slotBudget)
             .abs()
-            .compareTo((b.recipe.calories - target).abs()));
+            .compareTo((b.portionKcal - slotBudget).abs()));
         break;
       case 'High protein':
         items.sort((a, b) => b.recipe.protein.compareTo(a.recipe.protein));
@@ -494,9 +498,8 @@ class _RecipesScreenState extends State<RecipesScreen> {
       recipe: scored.recipe,
       source: isForYou ? scored.source : null,
       isFavourite: state.isFavourite(scored.recipe.id),
-      rationale: isForYou && _filter == 'For You'
-          ? buildRationale(scored, state.profile.perMealTarget)
-          : null,
+      portion: scored.portion,
+      reasons: isForYou && _filter == 'For You' ? scored.reasons : const [],
       onFavourite: () => state.toggleFavourite(scored.recipe.id),
       onTap: () => Navigator.of(context).push(
         MaterialPageRoute(

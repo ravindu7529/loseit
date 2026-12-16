@@ -1,212 +1,140 @@
 """
 generate_dataset.py
 
-Builds a labelled training dataset for the LoseIt recommendation model.
+Builds the (user, meal slot, recipe) table the recommender is trained on.
 
-WHY SYNTHETIC DATA (explain this in Chapter 5 / Data Selection):
-The app has no real users yet, so there is no interaction history
-(ratings, meal logs, accept/reject signals) to train a collaborative-
-filtering model on - this is the classic "cold-start problem" in
-recommender systems. To still produce a genuinely trained model, we
-simulate a realistic population of users and label each (user, recipe)
-pair using a defined satisfaction function grounded in nutrition
-science (BMR/TDEE) plus a taste-preference signal. This is a standard
-bootstrapping technique for recommenders before real usage data exists,
-sometimes called "weak supervision" or "programmatic labelling".
+LABEL PROVENANCE - read before quoting any result:
+  label_source = "synthetic". These labels come from a programmed
+  utility function plus noise, not from people. They exist so the whole
+  training / evaluation pipeline can be built and tested before the
+  nutritionist's ratings arrive. Metrics on these labels show that the
+  pipeline works and how well each model family can recover a known
+  function; they are NOT evidence that recommendations are good for real
+  users. Once tools/expert_labels.py has imported real ratings, train with
+  LABEL_SOURCE=expert.
 
-IMPORTANT - this label function is DELIBERATELY richer than the existing
-rule-based baseline (see baseline_score() below): it adds a spice-
-preference matching term and stochastic noise that the hand-built
-baseline formula does not model. This is what gives the trained model
-something genuine to learn, and is what makes the baseline-vs-trained-
-model comparison in Chapter 6 meaningful rather than circular.
+Population: synthetic adults (18-65) with a target weight and a goal date,
+so every user has a real plan from planner.py (tier, daily target, slot
+budgets). Each user is paired with two meal slots; only recipes that pass
+the hard constraint layer in recommender.py are labelled, exactly as at
+serving time.
+
+The synthetic utility is deliberately richer than the rule-based baseline
+(which uses calorie fit and protein only): it also rewards fibre, low
+energy density, spice match and quick recipes, weights calorie fit more
+for faster plans, and adds a per-user dish-family taste and noise.
 """
 
+from __future__ import annotations
+
 import json
+from datetime import date, timedelta
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
+import planner
+import recommender as rec
+
 RNG_SEED = 42
 N_USERS = 2000
+TODAY = date(2027, 1, 4)
+BASE = Path(__file__).resolve().parent
 
-np.random.seed(RNG_SEED)
-
-# ---------------------------------------------------------------
-# Load recipe data
-# ---------------------------------------------------------------
-with open("data/recipes.json") as f:
-    recipes = json.load(f)
-
-recipes_df = pd.DataFrame(recipes)
-print(f"Loaded {len(recipes_df)} recipes")
-
-ACTIVITY_LEVELS = ["Sedentary", "Light", "Moderate", "Active"]
-ACTIVITY_MULTIPLIER = {"Sedentary": 1.2, "Light": 1.375, "Moderate": 1.55, "Active": 1.725}
+ACTIVITY_LEVELS = ["Sedentary", "Light", "Moderate", "Active", "Very Active"]
 DIETARY_PREFS = ["Non-Vegetarian", "Pescatarian", "Vegetarian", "Vegan"]
 SPICE_LEVELS = ["Mild", "Medium", "Hot"]
-SPICE_RANK = {"Mild": 0, "Medium": 1, "Hot": 2}
+ALLERGY_CHOICES = [(), (), (), (), ("shellfish",), ("dairy",), ("gluten",),
+                   ("tree_nut", "peanut"), ("fish", "shellfish", "mollusc"), ("egg",)]
 
-# ---------------------------------------------------------------
-# 1. Generate a synthetic user population
-# ---------------------------------------------------------------
-def generate_users(n):
+
+def synthetic_users(n: int, rng: np.random.Generator) -> list[dict]:
     users = []
-    for _ in range(n):
-        gender = np.random.choice(["Male", "Female"])
-        age = int(np.random.randint(18, 65))
-
-        if gender == "Male":
-            height_cm = np.random.normal(172, 7)
-        else:
-            height_cm = np.random.normal(160, 6)
-        height_cm = float(np.clip(height_cm, 145, 195))
-
-        # Weight-loss-app users skew toward higher BMI (overweight range)
-        bmi = np.random.uniform(24, 34)
-        weight_kg = round(bmi * (height_cm / 100) ** 2, 1)
-
-        # Target weight: aiming to lose 3-15kg, not below a healthy BMI ~20
-        loss_goal = np.random.uniform(3, 15)
-        min_healthy_weight = 20 * (height_cm / 100) ** 2
-        target_weight_kg = max(round(weight_kg - loss_goal, 1), round(min_healthy_weight, 1))
-
-        activity_level = np.random.choice(
-            ACTIVITY_LEVELS, p=[0.35, 0.30, 0.25, 0.10]  # skews sedentary/light
-        )
-        dietary_pref = np.random.choice(
-            DIETARY_PREFS, p=[0.55, 0.15, 0.22, 0.08]  # rough SL population skew
-        )
-        spice_pref = np.random.choice(SPICE_LEVELS, p=[0.25, 0.45, 0.30])
-
+    for uid in range(n):
+        gender = rng.choice(["Male", "Female", "Other"], p=[0.48, 0.48, 0.04])
+        age = int(rng.integers(18, 66))
+        height = float(np.clip(rng.normal(172 if gender == "Male" else 160, 7), 145, 195))
+        bmi = rng.uniform(23, 36)
+        weight = round(bmi * (height / 100) ** 2, 1)
+        target = round(max(weight - rng.uniform(2, 18), 20 * (height / 100) ** 2), 1)
+        weeks = int(rng.integers(4, 60))
         users.append({
-            "age": age, "gender": gender, "height_cm": height_cm,
-            "weight_kg": weight_kg, "target_weight_kg": target_weight_kg,
-            "activity_level": activity_level, "dietary_pref": dietary_pref,
-            "spice_pref": spice_pref,
+            "user_id": uid, "gender": str(gender), "age": age, "height_cm": height,
+            "weight_kg": weight, "target_weight_kg": target,
+            "activity_level": str(rng.choice(ACTIVITY_LEVELS, p=[0.33, 0.3, 0.24, 0.1, 0.03])),
+            "dietary_pref": str(rng.choice(DIETARY_PREFS, p=[0.55, 0.15, 0.22, 0.08])),
+            "spice_pref": str(rng.choice(SPICE_LEVELS, p=[0.25, 0.45, 0.30])),
+            "allergens": ALLERGY_CHOICES[int(rng.integers(len(ALLERGY_CHOICES)))],
+            "goal_date": TODAY + timedelta(weeks=weeks),
         })
-    return pd.DataFrame(users)
+    return users
 
 
-def bmr(row):
-    base = 10 * row["weight_kg"] + 6.25 * row["height_cm"] - 5 * row["age"]
-    return base + 5 if row["gender"] == "Male" else base - 161
+def user_context(u: dict) -> tuple[rec.UserContext, dict]:
+    p = planner.plan(
+        planner.PlannerProfile(u["gender"], u["age"], u["height_cm"], u["weight_kg"],
+                               u["target_weight_kg"], u["activity_level"]),
+        u["goal_date"], TODAY, acknowledged_assertive=True,
+    ).to_dict()
+    ctx = rec.UserContext.from_plan(
+        age=u["age"], gender=u["gender"], height_cm=u["height_cm"], weight_kg=u["weight_kg"],
+        activity_level=u["activity_level"], dietary_pref=u["dietary_pref"],
+        spice_pref=u["spice_pref"], plan=p, allergens=u["allergens"],
+    )
+    return ctx, p
 
 
-def daily_calorie_target(row):
-    maintenance = row["bmr"] * ACTIVITY_MULTIPLIER[row["activity_level"]]
-    target = maintenance - 500
-    safe_min = 1500 if row["gender"] == "Male" else 1200
-    return max(target, safe_min)
+def synthetic_utility(f: pd.DataFrame, family_taste: dict, rng: np.random.Generator) -> np.ndarray:
+    """The hidden function the models try to recover (0-100)."""
+    tier_weight = f["goal_tier"].map({"gentle": 0.8, "standard": 1.0, "assertive": 1.25,
+                                      "maintain": 0.7}).fillna(1.0)
+    calorie = 100 * f["calorie_fit"] ** 1.5 * tier_weight
+    protein = 100 * np.tanh(f["protein_per_100kcal"] / 7)
+    fibre = 100 * np.tanh(f["fibre_per_100kcal"] / 1.8)
+    density = 100 * np.clip(1.6 - f["energy_density"], 0, 1)
+    spice = f["spice_distance"].map({0: 100, 1: 45, 2: 0})
+    speed = 100 * np.clip(1 - (f["total_time_min"] - 20) / 70, 0, 1)
+    portion_penalty = (1 - f["portion"]) * 30
+    taste = f["dish_family"].map(family_taste).fillna(0)
+    u = (0.34 * calorie + 0.20 * protein + 0.10 * fibre + 0.10 * density
+         + 0.16 * spice + 0.10 * speed - portion_penalty + taste)
+    return np.clip(u + rng.normal(0, 4, size=len(f)), 0, 100).to_numpy()
 
 
-users_df = generate_users(N_USERS)
-users_df["bmr"] = users_df.apply(bmr, axis=1)
-users_df["daily_calorie_target"] = users_df.apply(daily_calorie_target, axis=1)
-users_df["per_meal_target"] = users_df["daily_calorie_target"] * 0.30
-users_df["bmi"] = users_df["weight_kg"] / ((users_df["height_cm"] / 100) ** 2)
-users_df["user_id"] = range(len(users_df))
-
-print(f"Generated {len(users_df)} synthetic user profiles")
-
-
-# ---------------------------------------------------------------
-# 2. Hard dietary-compatibility filter (never learned/approximated -
-#    a safety-relevant constraint applied outside the model, same as
-#    the existing rule-based system)
-# ---------------------------------------------------------------
-def diet_compatible(user_pref, recipe_tag):
-    if user_pref == "Vegan":
-        return recipe_tag == "Vegan"
-    if user_pref == "Vegetarian":
-        return recipe_tag in ("Vegan", "Vegetarian")
-    if user_pref == "Pescatarian":
-        return recipe_tag in ("Vegan", "Vegetarian", "Pescatarian")
-    return True  # Non-Vegetarian: everything eligible
-
-
-# ---------------------------------------------------------------
-# 3. Label function (the "ground truth" the model learns to predict)
-# ---------------------------------------------------------------
-# Compatibility is expressed as an integer rank so it can be checked
-# with a single vectorised comparison instead of a slow per-row loop.
-DIET_RANK = {"Vegan": 0, "Vegetarian": 1, "Pescatarian": 2, "Non-Vegetarian": 3}
+def build(n_users: int = N_USERS, seed: int = RNG_SEED) -> pd.DataFrame:
+    rng = np.random.default_rng(seed)
+    recipes = rec.prepare_recipes(json.loads((BASE / "data" / "recipes.json").read_text()))
+    families = sorted(recipes["Dish_Family"].unique())
+    rows = []
+    for u in synthetic_users(n_users, rng):
+        ctx, p = user_context(u)
+        if p["status"] in ("target_weight_unsafe", "no_safe_deficit"):
+            continue
+        family_taste = {fam: rng.normal(0, 6) for fam in families}
+        for slot in rng.choice(rec.SLOTS, size=2, replace=False, p=[0.2, 0.32, 0.32, 0.16]):
+            result = rec.apply_constraints(recipes, ctx, str(slot))
+            if result.eligible.empty:
+                continue
+            f = rec.build_features(result.eligible, ctx)
+            f["label"] = synthetic_utility(f, family_taste, rng)
+            f["baseline_score"] = rec.rule_based_score(f)
+            f["user_id"] = u["user_id"]
+            f["query_id"] = f"{u['user_id']}:{slot}"
+            f["recipe_id"] = result.eligible["Recipe_ID"].values
+            # Context for human raters only (not model features).
+            f["spice_pref"] = ctx.spice_pref
+            f["allergens_avoided"] = ";".join(sorted(ctx.allergen_tags))
+            rows.append(f)
+    data = pd.concat(rows, ignore_index=True)
+    data["label_source"] = "synthetic"
+    return data
 
 
-def spice_match_component(user_rank, recipe_rank):
-    diff = np.abs(user_rank - recipe_rank)
-    return np.where(diff == 0, 100.0, np.where(diff == 1, 50.0, 0.0))
-
-
-# ---------------------------------------------------------------
-# 4. Build (user, recipe) pairs for all dietary-eligible combinations
-#    using a vectorised cross join + boolean filter (fast even at
-#    hundreds of thousands of rows - avoids slow row-by-row Python loops)
-# ---------------------------------------------------------------
-users_df["_pref_rank"] = users_df["dietary_pref"].map(DIET_RANK)
-recipes_df["_tag_rank"] = recipes_df["Dietary_Tag"].map(DIET_RANK)
-recipes_df["_spice_rank"] = recipes_df["Spice_Level"].map(SPICE_RANK)
-users_df["_spice_rank"] = users_df["spice_pref"].map(SPICE_RANK)
-
-users_df["_key"] = 1
-recipes_df["_key"] = 1
-pairs = users_df.merge(recipes_df, on="_key", suffixes=("", "_r")).drop(columns="_key")
-
-# Hard dietary filter: recipe tag rank must be <= the user's preference rank
-pairs = pairs[pairs["_tag_rank"] <= pairs["_pref_rank"]].reset_index(drop=True)
-print(f"After dietary filtering: {len(pairs):,} eligible (user, recipe) pairs")
-
-rng = np.random.default_rng(RNG_SEED)
-
-calorie_component = np.clip(
-    100 - np.abs(pairs["Calories_kcal"] - pairs["per_meal_target"]) / pairs["per_meal_target"] * 100,
-    0, 100,
-)
-protein_component = np.clip(pairs["Protein_g"] / 40 * 100, 0, 100)
-spice_component = spice_match_component(pairs["_spice_rank"].values, pairs["_spice_rank_r"].values)
-noise = rng.normal(0, 4, size=len(pairs))
-
-label = np.clip(
-    0.5 * calorie_component + 0.3 * protein_component + 0.2 * spice_component + noise,
-    0, 100,
-)
-
-# Rule-based baseline score, recreated from the existing Dart formula
-# (recipe_service.dart) for a like-for-like comparison. Deliberately
-# does NOT use spice preference - that gap is what the trained model
-# is expected to close.
-baseline_calorie_fit = np.clip(
-    100 - np.abs(pairs["Calories_kcal"] - pairs["per_meal_target"]) / pairs["per_meal_target"] * 100,
-    0, 100,
-)
-baseline_protein_bonus = np.clip(pairs["Protein_g"], 0, 40)
-baseline_score = baseline_calorie_fit * 0.7 + baseline_protein_bonus * 0.75
-
-dataset = pd.DataFrame({
-    "user_id": pairs["user_id"],
-    "age": pairs["age"],
-    "gender": pairs["gender"],
-    "height_cm": pairs["height_cm"],
-    "weight_kg": pairs["weight_kg"],
-    "bmi": pairs["bmi"],
-    "activity_level": pairs["activity_level"],
-    "spice_pref": pairs["spice_pref"],
-    "daily_calorie_target": pairs["daily_calorie_target"],
-    "per_meal_target": pairs["per_meal_target"],
-    "recipe_id": pairs["Recipe_ID"],
-    "recipe_calories": pairs["Calories_kcal"],
-    "recipe_protein": pairs["Protein_g"],
-    "recipe_carbs": pairs["Carbs_g"],
-    "recipe_fat": pairs["Fat_g"],
-    "recipe_fiber": pairs["Fiber_g"],
-    "recipe_prep_time": pairs["Prep_Time_Min"],
-    "recipe_spice_level": pairs["Spice_Level"],
-    "recipe_food_group": pairs["Food_Group"],
-    "recipe_meal_type": pairs["Meal_Type"],
-    "baseline_score": baseline_score,
-    "label": label,
-})
-
-print(f"Built {len(dataset):,} (user, recipe) training pairs")
-dataset.to_csv("outputs/training_dataset.csv", index=False)
-print("Saved outputs/training_dataset.csv")
-print(dataset[["label", "baseline_score"]].describe())
+if __name__ == "__main__":
+    data = build()
+    out = BASE / "outputs" / "training_dataset.csv"
+    data.to_csv(out, index=False)
+    print(f"Saved {len(data):,} rows, {data.user_id.nunique()} users, "
+          f"{data.query_id.nunique()} (user, slot) queries -> {out}")
+    print(data[["label", "baseline_score"]].describe().round(2))

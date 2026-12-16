@@ -18,7 +18,7 @@ Then test with:
       }'
 """
 
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 import json
 import logging
 import os
@@ -28,7 +28,7 @@ from typing import Any, Dict, List, Literal, Optional
 
 import joblib
 import pandas as pd
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -36,6 +36,7 @@ from db import (
     check_db_connection,
     create_user,
     delete_meal_log,
+    delete_user_data,
     fetch_all_recipes_from_db,
     find_user_by_email,
     find_user_by_id,
@@ -51,8 +52,12 @@ from db import (
     update_user_profile,
     verify_password,
 )
-from recipe_generator import generate_sri_lankan_recipe
 import planner as energy_planner
+import composer
+import recommender
+import security
+
+LOGIN_THROTTLE = security.LoginThrottle()
 
 logger = logging.getLogger("loseit_api")
 
@@ -83,39 +88,30 @@ if not MODEL_PATH.exists():
 MODEL = joblib.load(MODEL_PATH)
 with open(RECIPES_PATH) as f:
     RECIPES = pd.DataFrame(json.load(f))
+RECIPES_PREPARED = recommender.prepare_recipes(RECIPES)
+MODEL_CARD_PATH = BASE_DIR / "outputs" / "model_card.json"
+MODEL_CARD = json.loads(MODEL_CARD_PATH.read_text()) if MODEL_CARD_PATH.exists() else {}
 
 METRICS = {}
 if METRICS_PATH.exists():
     with open(METRICS_PATH) as f:
         METRICS = json.load(f)
 
-ACTIVITY_MULTIPLIER = {
-    "Sedentary": 1.2,
-    "Light": 1.375,
-    "Moderate": 1.55,
-    "Active": 1.725,
-}
-DIET_RANK = {"Vegan": 0, "Vegetarian": 1, "Pescatarian": 2, "Non-Vegetarian": 3}
-
-FEATURE_COLS = [
-    "age", "height_cm", "weight_kg", "bmi", "daily_calorie_target",
-    "per_meal_target", "recipe_calories", "recipe_protein", "recipe_carbs",
-    "recipe_fat", "recipe_fiber", "recipe_prep_time", "gender",
-    "activity_level", "spice_pref", "recipe_spice_level",
-    "recipe_food_group", "recipe_meal_type",
-]
-
-
 class UserProfileRequest(BaseModel):
     user_id: Optional[str] = "default_user"
     name: Optional[str] = None
     email: Optional[str] = None
-    age: int = Field(..., ge=13, le=100)
+    age: int = Field(..., ge=18, le=100)
     gender: Literal["Male", "Female", "Other"]
     height_cm: float = Field(..., ge=100, le=250)
     weight_kg: float = Field(..., ge=25, le=300)
-    target_weight_kg: Optional[float] = None
-    activity_level: Literal["Sedentary", "Light", "Moderate", "Active"]
+    target_weight_kg: Optional[float] = Field(None, ge=25, le=300)
+    activity_level: Literal["Sedentary", "Light", "Moderate", "Active", "Very Active"]
+    goal_date: Optional[date] = None
+    today: Optional[date] = None
+    acknowledged_assertive: Optional[bool] = False
+    tdee_adjustment: Optional[float] = Field(0, ge=-600, le=600)
+    allergens: Optional[List[str]] = None
     dietary_pref: Literal["Vegan", "Vegetarian", "Pescatarian", "Non-Vegetarian"]
     spice_pref: Literal["Mild", "Medium", "Hot"]
     top_n: Optional[int] = Field(20, ge=1, le=300)
@@ -155,11 +151,14 @@ class LoginRequest(BaseModel):
 
 class GenerateRecipeRequest(BaseModel):
     prompt: str = Field(..., description="Craving or mood description, e.g. 'something sweet' or 'spicy kottu'")
-    dietary_pref: Optional[str] = "Vegetarian"
-    spice_pref: Optional[str] = "Medium"
-    meal_type: Optional[str] = "Dinner"
+    dietary_pref: Literal["Vegan", "Vegetarian", "Pescatarian", "Non-Vegetarian"] = "Vegetarian"
+    spice_pref: Literal["Mild", "Medium", "Hot"] = "Medium"
+    meal_type: Literal["Breakfast", "Lunch", "Dinner", "Snack"] = "Dinner"
     allergies: Optional[str] = ""
     avoid_ingredients: Optional[List[str]] = None
+    allergens: Optional[List[str]] = None
+    # The meal slot's calorie budget from the user's plan (the app sends it).
+    slot_budget_kcal: float = Field(500, ge=80, le=1500)
 
 
 class PlanRequest(BaseModel):
@@ -231,11 +230,6 @@ def startup_db_seed():
         seed_recipes_if_empty(RECIPES_PATH)
 
 
-def compute_bmr(weight_kg: float, height_cm: float, age: int, gender: str) -> float:
-    base = 10 * weight_kg + 6.25 * height_cm - 5 * age
-    return base + 5 if gender == "Male" else base - 161
-
-
 @app.get("/health")
 def health():
     db_connected = check_db_connection()
@@ -270,130 +264,104 @@ def all_recipes():
     return RECIPES.drop(columns=[c for c in RECIPES.columns if c.startswith("_")]).to_dict("records")
 
 
-def _normalize_avoidance_terms(avoid_list: Optional[List[str]], allergies_str: Optional[str]) -> set:
-    terms = set()
-    raw_list = list(avoid_list or [])
-    if allergies_str:
-        raw_list.extend(re.split(r'[,;\n]', allergies_str))
-    for raw in raw_list:
-        if not raw:
-            continue
-        t = raw.strip().lower()
-        if not t:
-            continue
-        terms.add(t)
-        if t.endswith('ies') and len(t) > 4:
-            terms.add(t[:-3] + 'y')
-        elif t.endswith('es') and len(t) > 3:
-            terms.add(t[:-2])
-        elif t.endswith('s') and len(t) > 3:
-            terms.add(t[:-1])
-    return terms
+def _goal_date_or_default(req: "UserProfileRequest", today: date) -> date:
+    """Mirror of UserProfile.goalDateOrDefault in the app: no date -> 0.5 kg/week."""
+    if req.goal_date:
+        return req.goal_date
+    target = req.target_weight_kg if req.target_weight_kg is not None else req.weight_kg
+    kg = max(req.weight_kg - target, 0)
+    return today + timedelta(days=max(7, int(round(kg / 0.5 * 7))))
+
+
+def _user_plan(req: "UserProfileRequest", today: date) -> dict:
+    profile = energy_planner.PlannerProfile(
+        sex=req.gender, age=req.age, height_cm=req.height_cm, weight_kg=req.weight_kg,
+        target_weight_kg=req.target_weight_kg if req.target_weight_kg is not None else req.weight_kg,
+        activity_level=req.activity_level,
+    )
+    return energy_planner.plan(
+        profile, _goal_date_or_default(req, today), today,
+        tdee_adjustment=req.tdee_adjustment or 0,
+        acknowledged_assertive=bool(req.acknowledged_assertive),
+    ).to_dict()
+
+
+def _recipes_frame():
+    db_recipes = fetch_all_recipes_from_db()
+    if db_recipes:
+        return recommender.prepare_recipes(db_recipes), True
+    return RECIPES_PREPARED, False
 
 
 @app.post("/recommend")
-def recommend(req: UserProfileRequest):
-    bmr = compute_bmr(req.weight_kg, req.height_cm, req.age, req.gender)
-    maintenance = bmr * ACTIVITY_MULTIPLIER[req.activity_level]
-    safe_min = 1500 if req.gender == "Male" else 1200
-    daily_target = max(maintenance - 500, safe_min)
-    per_meal_target = daily_target * 0.30
-    bmi = req.weight_kg / ((req.height_cm / 100) ** 2)
+def recommend(req: UserProfileRequest, signed_in: Optional[str] = Depends(security.optional_user)):
+    """Hybrid recommendation: plan -> hard constraints -> model ranking -> reasons."""
+    today = req.today or date.today()
+    plan = _user_plan(req, today)
+    user = recommender.UserContext.from_plan(
+        age=req.age, gender=req.gender, height_cm=req.height_cm, weight_kg=req.weight_kg,
+        activity_level=req.activity_level, dietary_pref=req.dietary_pref,
+        spice_pref=req.spice_pref, plan=plan, allergens=req.allergens,
+        allergies_text=req.allergies, avoid_list=req.avoid_ingredients,
+    )
+    recipes, from_db = _recipes_frame()
+    top, excluded, scorer = recommender.rank(recipes, user, req.meal_type, model=MODEL,
+                                             top_n=req.top_n or 20)
 
-    db_recipes = fetch_all_recipes_from_db()
-    if db_recipes:
-        recipe_df = pd.DataFrame(db_recipes)
-    else:
-        recipe_df = RECIPES.copy()
-
-    pref_rank = DIET_RANK[req.dietary_pref]
-    recipes = recipe_df[recipe_df["Dietary_Tag"].map(DIET_RANK) <= pref_rank].copy()
-
-    # Apply strict allergy / food avoidance hard filter
-    avoid_terms = _normalize_avoidance_terms(req.avoid_ingredients, req.allergies)
-
-    if avoid_terms:
-        def contains_avoided(row):
-            combined = f"{row.get('Recipe_Name', '')} {row.get('Main_Ingredient', '')} {row.get('Key_Ingredients', '')} {row.get('Category', '')} {row.get('Short_Description', '')}".lower()
-            return any(term in combined for term in avoid_terms)
-
-        non_allergic = recipes[~recipes.apply(contains_avoided, axis=1)]
-        recipes = non_allergic.copy()
-
-    if req.meal_type:
-        filtered = recipes[recipes["Meal_Type"] == req.meal_type]
-        if not filtered.empty:
-            recipes = filtered.copy()
-
-    if recipes.empty:
-        raise HTTPException(
-            status_code=404,
-            detail="No recipes match your dietary restrictions and allergy exclusions.",
-        )
-
-    recipes["age"] = req.age
-    recipes["gender"] = req.gender
-    recipes["height_cm"] = req.height_cm
-    recipes["weight_kg"] = req.weight_kg
-    recipes["bmi"] = bmi
-    recipes["activity_level"] = req.activity_level
-    recipes["spice_pref"] = req.spice_pref
-    recipes["daily_calorie_target"] = daily_target
-    recipes["per_meal_target"] = per_meal_target
-    recipes["recipe_calories"] = recipes["Calories_kcal"]
-    recipes["recipe_protein"] = recipes["Protein_g"]
-    recipes["recipe_carbs"] = recipes["Carbs_g"]
-    recipes["recipe_fat"] = recipes["Fat_g"]
-    recipes["recipe_fiber"] = recipes["Fiber_g"]
-    recipes["recipe_prep_time"] = recipes["Prep_Time_Min"]
-    recipes["recipe_spice_level"] = recipes["Spice_Level"]
-    recipes["recipe_food_group"] = recipes["Food_Group"]
-    recipes["recipe_meal_type"] = recipes["Meal_Type"]
-
-    recipes["predicted_score"] = MODEL.predict(recipes[FEATURE_COLS])
-    recipes = recipes.sort_values("predicted_score", ascending=False).head(req.top_n)
-
-    recommendations_list = [
-        {
+    recommendations_list = []
+    for _, row in top.iterrows():
+        review = row.get("Review") if isinstance(row.get("Review"), dict) else {}
+        recommendations_list.append({
             "recipe_id": str(row["Recipe_ID"]),
             "name": row["Recipe_Name"],
             "calories": int(row["Calories_kcal"]),
+            "portion": float(row["portion"]),
+            "portion_kcal": int(round(row["portion_kcal"])),
             "protein_g": float(row["Protein_g"]),
             "carbs_g": float(row["Carbs_g"]),
             "fat_g": float(row["Fat_g"]),
             "meal_type": row["Meal_Type"],
             "spice_level": row["Spice_Level"],
-            "predicted_score": round(float(row["predicted_score"]), 1),
-        }
-        for _, row in recipes.iterrows()
-    ]
+            "allergens": list(row["Allergens"]),
+            "review_status": review.get("status", "pending"),
+            "origin": row.get("Origin", "curated"),
+            "slot_budget_kcal": int(round(row["slot_budget_kcal"])),
+            "predicted_score": round(float(row["score"]), 1),
+            "reasons": recommender.reasons(row, user),
+        })
 
     response_payload = {
-        "source": "mongodb-neural-network-api" if db_recipes else "trained-model-api",
-        "model": "Neural Network (MLP)",
-        "bmr": round(bmr),
-        "maintenance_calories": round(maintenance),
-        "daily_calorie_target": round(daily_target),
-        "per_meal_target": round(per_meal_target),
-        "bmi": round(bmi, 1),
-        "eligible_recipe_count": int(len(recipe_df[recipe_df["Dietary_Tag"].map(DIET_RANK) <= pref_rank])),
+        "source": "mongodb-neural-network-api" if from_db else "trained-model-api",
+        "model": MODEL_CARD.get("model", "Neural Network (MLP)") if scorer == "model" else "Rule-based baseline",
+        "label_source": MODEL_CARD.get("label_source", "unknown"),
+        "plan": {k: plan[k] for k in ("status", "tier", "daily_target_kcal", "weekly_rate_kg",
+                                       "effective_goal_date", "meal_targets_kcal", "messages")},
+        "bmr": plan["bmr"],
+        "maintenance_calories": plan["maintenance_kcal"],
+        "daily_calorie_target": plan["daily_target_kcal"],
+        "per_meal_target": plan["meal_targets_kcal"][req.meal_type or "Dinner"],
+        "bmi": round(user.bmi, 1),
+        "excluded": excluded,
+        "eligible_recipe_count": int(len(recipes)) - sum(excluded.values()),
         "recommendations": recommendations_list,
+        "disclaimer": energy_planner.DISCLAIMER,
     }
+    if not recommendations_list:
+        response_payload["message"] = (
+            "No recipe passes your safety filters for this meal. Allergen and diet "
+            "filters are never relaxed; try another meal slot or review your avoid list."
+        )
 
-    # Log to MongoDB recommendation_log if DB connected
     if check_db_connection():
         try:
-            req_data = req.model_dump() if hasattr(req, "model_dump") else req.dict()
             get_db()["recommendations_log"].insert_one({
-                "user_id": req.user_id,
+                # Only a verified account id is logged; guests stay anonymous.
+                "user_id": signed_in or "anonymous",
                 "timestamp": datetime.utcnow().isoformat(),
-                "user_request": req_data,
-                "calculated_metrics": {
-                    "bmr": response_payload["bmr"],
-                    "maintenance_calories": response_payload["maintenance_calories"],
-                    "daily_calorie_target": response_payload["daily_calorie_target"],
-                    "bmi": response_payload["bmi"],
-                },
+                # No name, email or free-text allergy notes in the log.
+                "plan_tier": plan["tier"],
+                "meal_type": req.meal_type,
+                "excluded": excluded,
                 "recommended_recipe_ids": [r["recipe_id"] for r in recommendations_list],
             })
         except Exception as e:
@@ -405,26 +373,26 @@ def recommend(req: UserProfileRequest):
 @app.post("/generate-recipe")
 def generate_recipe_endpoint(req: GenerateRecipeRequest):
     """
-    Generates a brand-new Sri Lankan recipe from scratch inspired by the 300-recipe dataset,
-    conditioned on user cravings, dietary restrictions, spice preferences, and allergy avoidances.
+    Composes a NEW Sri Lankan recipe with the constrained composer
+    (composer.py): dish-family template, approved ingredient pools,
+    compatibility matrix, nutrition computed from grams, and safety, energy,
+    compatibility and novelty checks. The prompt can choose the dish but can
+    never loosen the user's diet or allergen settings.
     """
-    try:
-        generated = generate_sri_lankan_recipe(
-            prompt=req.prompt,
-            dietary_pref=req.dietary_pref or "Vegetarian",
-            spice_pref=req.spice_pref or "Medium",
-            meal_type=req.meal_type or "Dinner",
-            allergies=req.allergies,
-            avoid_ingredients=req.avoid_ingredients,
+    tags, terms = recommender.parse_avoidances(req.allergens, req.allergies, req.avoid_ingredients)
+    request = composer.Request(
+        dietary_pref=req.dietary_pref, spice_pref=req.spice_pref, meal_type=req.meal_type,
+        slot_budget_kcal=req.slot_budget_kcal, allergen_tags=tags, avoid_terms=terms,
+        prompt=req.prompt[:200],
+    )
+    recipe = composer.compose(request)
+    if recipe is None:
+        raise HTTPException(
+            status_code=422,
+            detail="No recipe could be composed that meets your diet, allergen and calorie "
+                   "limits for this meal. Try a larger meal slot or fewer exclusions.",
         )
-        return {
-            "status": "success",
-            "model": "Sri Lankan Recipe Generative Engine",
-            "recipe": generated,
-        }
-    except Exception as e:
-        logger.error(f"Error generating recipe: {e}")
-        raise HTTPException(status_code=500, detail=f"Recipe generation error: {str(e)}")
+    return {"status": "success", "model": "Constrained recipe composer", "recipe": recipe}
 
 
 # ==============================================================================
@@ -448,6 +416,8 @@ def register_endpoint(req: RegisterRequest):
             "status": "success",
             "message": "Account created successfully",
             "user_id": user["user_id"],
+            "access_token": security.issue_token(user["user_id"]),
+            "token_type": "bearer",
             "name": user["name"],
             "email": user["email"],
             "is_onboarded": user.get("is_onboarded", False),
@@ -455,21 +425,21 @@ def register_endpoint(req: RegisterRequest):
         }
     except Exception as e:
         logger.error(f"Registration error: {e}")
-        raise HTTPException(status_code=500, detail=f"Failed to register account: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to register account.")
 
 
 @app.post("/auth/login")
 def login_endpoint(req: LoginRequest):
     """Logs in an existing user with email and password, returning their saved profile."""
     email_clean = req.email.strip().lower()
+    LOGIN_THROTTLE.check(email_clean)
     user = find_user_by_email(email_clean)
-    if not user:
-        raise HTTPException(status_code=401, detail="Invalid email or password.")
-
-    salt = user.get("salt")
-    password_hash = user.get("password_hash")
+    salt = user.get("salt") if user else None
+    password_hash = user.get("password_hash") if user else None
     if not salt or not password_hash or not verify_password(req.password, salt, password_hash):
+        LOGIN_THROTTLE.failed(email_clean)
         raise HTTPException(status_code=401, detail="Invalid email or password.")
+    LOGIN_THROTTLE.succeeded(email_clean)
 
     user_name = user.get("name", "Friend")
     user_email = user.get("email", email_clean)
@@ -486,6 +456,8 @@ def login_endpoint(req: LoginRequest):
         "status": "success",
         "message": "Logged in successfully",
         "user_id": user["user_id"],
+        "access_token": security.issue_token(user["user_id"]),
+        "token_type": "bearer",
         "name": user_name,
         "email": user_email,
         "is_onboarded": user.get("is_onboarded", False),
@@ -494,7 +466,7 @@ def login_endpoint(req: LoginRequest):
 
 
 @app.get("/auth/me")
-def current_user_endpoint(user_id: str):
+def current_user_endpoint(user_id: str = Depends(security.current_user)):
     """Fetches user details and onboarded status."""
     user = find_user_by_id(user_id)
     if not user:
@@ -522,7 +494,7 @@ def current_user_endpoint(user_id: str):
 
 
 @app.get("/users/{user_id}")
-def get_user_profile(user_id: str):
+def get_user_profile(user_id: str, _owner: str = Depends(security.require_owner)):
     user_doc = find_user_by_id(user_id)
     if not user_doc and check_db_connection():
         # Fallback to searching direct user_id key in mongo
@@ -539,7 +511,7 @@ def get_user_profile(user_id: str):
 
 
 @app.post("/users/{user_id}")
-def save_user_profile(user_id: str, profile: UserProfileRequest):
+def save_user_profile(user_id: str, profile: UserProfileRequest, _owner: str = Depends(security.require_owner)):
     profile_data = profile.model_dump() if hasattr(profile, "model_dump") else profile.dict()
     profile_data["user_id"] = user_id
     profile_data["updated_at"] = datetime.utcnow().isoformat()
@@ -577,7 +549,7 @@ def save_user_profile(user_id: str, profile: UserProfileRequest):
 # ==============================================================================
 
 @app.post("/users/{user_id}/logs")
-def log_meal(user_id: str, log: MealLogModel):
+def log_meal(user_id: str, log: MealLogModel, _owner: str = Depends(security.require_owner)):
     """Saves a meal log for a specific user."""
     try:
         log_dict = log.model_dump() if hasattr(log, "model_dump") else log.dict()
@@ -585,33 +557,33 @@ def log_meal(user_id: str, log: MealLogModel):
         return {"status": "success", "message": "Meal logged successfully", "log": saved_entry}
     except Exception as e:
         logger.error(f"Failed to log meal for user {user_id}: {e}")
-        raise HTTPException(status_code=500, detail=f"Failed to log meal: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to log meal.")
 
 
 @app.get("/users/{user_id}/logs")
-def get_user_meals(user_id: str):
+def get_user_meals(user_id: str, _owner: str = Depends(security.require_owner)):
     """Fetches all meal logs for a specific user."""
     try:
         logs = get_user_meal_logs(user_id=user_id)
         return {"user_id": user_id, "count": len(logs), "logs": logs}
     except Exception as e:
         logger.error(f"Failed to fetch meal logs for user {user_id}: {e}")
-        raise HTTPException(status_code=500, detail=f"Failed to fetch meal logs: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to fetch meal logs.")
 
 
 @app.delete("/users/{user_id}/logs/{log_id}")
-def delete_user_meal(user_id: str, log_id: str):
+def delete_user_meal(user_id: str, log_id: str, _owner: str = Depends(security.require_owner)):
     """Deletes a specific meal log for a user."""
     try:
         deleted = delete_meal_log(user_id=user_id, log_id=log_id)
         return {"status": "success" if deleted else "not_found", "deleted": deleted}
     except Exception as e:
         logger.error(f"Failed to delete meal log {log_id} for user {user_id}: {e}")
-        raise HTTPException(status_code=500, detail=f"Failed to delete meal log: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to delete meal log.")
 
 
 @app.post("/users/{user_id}/weights")
-def log_weight(user_id: str, weight: WeightLogModel):
+def log_weight(user_id: str, weight: WeightLogModel, _owner: str = Depends(security.require_owner)):
     """Saves a weight entry for a specific user."""
     try:
         weight_dict = weight.model_dump() if hasattr(weight, "model_dump") else weight.dict()
@@ -619,51 +591,79 @@ def log_weight(user_id: str, weight: WeightLogModel):
         return {"status": "success", "message": "Weight recorded successfully", "weight": saved_entry}
     except Exception as e:
         logger.error(f"Failed to record weight for user {user_id}: {e}")
-        raise HTTPException(status_code=500, detail=f"Failed to record weight: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to record weight.")
 
 
 @app.get("/users/{user_id}/weights")
-def get_user_weights(user_id: str):
+def get_user_weights(user_id: str, _owner: str = Depends(security.require_owner)):
     """Fetches all weight history for a specific user."""
     try:
         weights = get_user_weight_logs(user_id=user_id)
         return {"user_id": user_id, "count": len(weights), "weights": weights}
     except Exception as e:
         logger.error(f"Failed to fetch weight logs for user {user_id}: {e}")
-        raise HTTPException(status_code=500, detail=f"Failed to fetch weight logs: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to fetch weight logs.")
 
 
 @app.post("/users/{user_id}/favorites/{recipe_id}")
-def toggle_user_favorite(user_id: str, recipe_id: str):
+def toggle_user_favorite(user_id: str, recipe_id: str, _owner: str = Depends(security.require_owner)):
     """Toggles favorite recipe for a specific user."""
     try:
         res = toggle_favorite(user_id=user_id, recipe_id=recipe_id)
         return res
     except Exception as e:
         logger.error(f"Failed to toggle favorite for user {user_id}: {e}")
-        raise HTTPException(status_code=500, detail=f"Failed to toggle favorite: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to toggle favorite.")
 
 
 @app.get("/users/{user_id}/favorites")
-def get_favorites(user_id: str):
+def get_favorites(user_id: str, _owner: str = Depends(security.require_owner)):
     """Fetches all favorited recipe IDs for a specific user."""
     try:
         favs = get_user_favorites(user_id=user_id)
         return {"user_id": user_id, "count": len(favs), "favorites": favs}
     except Exception as e:
         logger.error(f"Failed to fetch favorites for user {user_id}: {e}")
-        raise HTTPException(status_code=500, detail=f"Failed to fetch favorites: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to fetch favorites.")
 
 
 @app.get("/users/{user_id}/sync")
-def get_user_sync(user_id: str):
+def get_user_sync(user_id: str, _owner: str = Depends(security.require_owner)):
     """Fetches all assets for a user (profile, meals, weights, favorites) in one call."""
     try:
         data = get_user_sync_data(user_id=user_id)
         return {"status": "success", "data": data}
     except Exception as e:
         logger.error(f"Failed to fetch sync data for user {user_id}: {e}")
-        raise HTTPException(status_code=500, detail=f"Failed to fetch sync data: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to fetch sync data.")
+
+
+@app.get("/users/{user_id}/export")
+def export_user_data(user_id: str, _owner: str = Depends(security.require_owner)):
+    """Everything stored about the user, as one JSON document (data portability)."""
+    data = get_user_sync_data(user_id=user_id)
+    recs = []
+    if check_db_connection():
+        try:
+            recs = list(get_db()["recommendations_log"].find({"user_id": user_id}, {"_id": 0}))
+        except Exception as e:
+            logger.error(f"Failed to read recommendation log for export: {e}")
+    return {
+        "exported_at": datetime.utcnow().isoformat(),
+        "account": {k: data.get(k) for k in ("user_id", "name", "email", "is_onboarded")},
+        "profile": data.get("profile"),
+        "meal_logs": data.get("meal_logs", []),
+        "weight_logs": data.get("weight_logs", []),
+        "favorites": data.get("favorites", []),
+        "recommendation_history": recs,
+    }
+
+
+@app.delete("/users/{user_id}")
+def delete_account(user_id: str, _owner: str = Depends(security.require_owner)):
+    """Permanently deletes the account and all data linked to it."""
+    removed = delete_user_data(user_id)
+    return {"status": "deleted", "user_id": user_id, "removed": removed}
 
 
 if __name__ == "__main__":

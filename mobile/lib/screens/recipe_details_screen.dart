@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../models/recipe.dart';
+import '../services/recommender_rules.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
@@ -17,7 +18,7 @@ class RecipeDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
     final isFav = state.isFavourite(recipe.id);
-    final perMeal = state.profile.perMealTarget;
+    final slotBudget = state.profile.mealTarget(recipe.mealType);
 
     return Scaffold(
       body: CustomScrollView(
@@ -162,7 +163,8 @@ class RecipeDetailsScreen extends StatelessWidget {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          _budgetFit(recipe.calories, perMeal),
+                          _budgetFit(recipe.calories, slotBudget,
+                              recipe.mealType),
                           style: const TextStyle(
                             fontSize: 13.5,
                             height: 1.45,
@@ -170,6 +172,38 @@ class RecipeDetailsScreen extends StatelessWidget {
                             color: AppColors.primaryDeep,
                           ),
                         ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+
+                // --- Provenance, allergens, data quality ----------
+                AppCard(
+                  key: const ValueKey('recipe_provenance'),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Wrap(spacing: 8, runSpacing: 8, children: [
+                        ProvenanceBadge(recipe: recipe, dense: false),
+                        if (recipe.servingG > 0)
+                          Pill('1 serving ≈ ${recipe.servingG} g'),
+                      ]),
+                      const SizedBox(height: 10),
+                      Text(
+                        recipe.allergens.isEmpty
+                            ? 'No common allergens found in the ingredient list.'
+                            : 'Contains: ${recipe.allergenLabels.join(', ')}',
+                        style: const TextStyle(
+                            fontSize: 13.5, fontWeight: FontWeight.w600),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        _nutritionNote(recipe),
+                        style: const TextStyle(
+                            fontSize: 12.5,
+                            height: 1.4,
+                            color: AppColors.textSecondary),
                       ),
                     ],
                   ),
@@ -203,7 +237,7 @@ class RecipeDetailsScreen extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   const Text(
-                                    'AI Generative Model Creation',
+                                    'Composed for your meal budget',
                                     style: TextStyle(
                                       fontWeight: FontWeight.w700,
                                       fontSize: 15,
@@ -211,7 +245,7 @@ class RecipeDetailsScreen extends StatelessWidget {
                                     ),
                                   ),
                                   Text(
-                                    'Novelty Score: ${recipe.noveltyScorePercent ?? 75}% unique combination',
+                                    'Novelty: ${recipe.noveltyScorePercent ?? 0}% different from the closest database recipe',
                                     style: const TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w600,
@@ -238,7 +272,7 @@ class RecipeDetailsScreen extends StatelessWidget {
                                 const SizedBox(width: 6),
                                 Expanded(
                                   child: Text(
-                                    'Inspired by database recipe: ${recipe.inspirationRecipe}',
+                                    'Closest database recipe: ${recipe.inspirationRecipe}',
                                     style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primaryDeep),
                                   ),
                                 ),
@@ -260,7 +294,7 @@ class RecipeDetailsScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       for (var i = 0;
-                          i < recipe.ingredientList.length;
+                          i < recipe.fullIngredientLines.length;
                           i++) ...[
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 14),
@@ -271,7 +305,7 @@ class RecipeDetailsScreen extends StatelessWidget {
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Text(
-                                  _capitalise(recipe.ingredientList[i]),
+                                  _capitalise(recipe.fullIngredientLines[i]),
                                   style: const TextStyle(
                                     fontSize: 14.5,
                                     color: AppColors.textPrimary,
@@ -281,7 +315,7 @@ class RecipeDetailsScreen extends StatelessWidget {
                             ],
                           ),
                         ),
-                        if (i != recipe.ingredientList.length - 1)
+                        if (i != recipe.fullIngredientLines.length - 1)
                           const Divider(height: 1),
                       ],
                     ],
@@ -384,18 +418,33 @@ class RecipeDetailsScreen extends StatelessWidget {
     );
   }
 
-  static String _budgetFit(int calories, double perMeal) {
-    final delta = calories - perMeal;
-    if (delta.abs() <= 60) {
-      return 'This lands almost exactly on your ${perMeal.round()} kcal '
-          'per-meal budget.';
+  static String _budgetFit(int calories, double budget, String slot) {
+    final meal = slot.toLowerCase();
+    final delta = calories - budget;
+    if (delta.abs() <= budget * 0.1) {
+      return 'One serving lands close to your ${budget.round()} kcal $meal budget.';
     }
     if (delta > 0) {
-      return 'This is ${delta.round()} kcal above your ${perMeal.round()} kcal '
-          'per-meal budget - consider a smaller portion or a lighter side.';
+      final portion = RecommenderRules.bestPortion(calories, budget);
+      return portion == null
+          ? 'One serving is ${delta.round()} kcal over your ${budget.round()} kcal '
+              '$meal budget, even at half a portion. Keep it for an occasional treat.'
+          : 'One serving is ${delta.round()} kcal over your ${budget.round()} kcal '
+              '$meal budget. A ${portion == 1.0 ? 'full' : portion == 0.75 ? '¾' : '½'} '
+              'portion (${(calories * portion).round()} kcal) fits.';
     }
-    return 'This is ${delta.abs().round()} kcal below your ${perMeal.round()} '
-        'kcal per-meal budget, leaving room for a side or dessert.';
+    return 'One serving is ${delta.abs().round()} kcal under your ${budget.round()} '
+        'kcal $meal budget, leaving room for a side.';
+  }
+
+  static String _nutritionNote(Recipe r) {
+    final base = r.nutritionConfidence == 'unknown'
+        ? 'Nutrition values as supplied with the recipe.'
+        : 'Nutrition is calculated from the ingredient quantities'
+            '${r.nutritionConfidence == 'high' ? '' : ' (some quantities estimated)'}.';
+    return r.isApproved
+        ? '$base Reviewed by ${r.reviewer ?? 'a nutritionist'}.'
+        : '$base Values are estimates and have not yet been checked by a nutritionist.';
   }
 
   static String _capitalise(String s) =>

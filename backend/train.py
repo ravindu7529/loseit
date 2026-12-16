@@ -1,332 +1,218 @@
 """
 train.py
 
-Trains and evaluates the LoseIt recommendation model.
+Trains and compares the ranking models of the hybrid recommender.
 
-Methodology notes (for Chapter 5 / 6):
-- Train/test split is done at the USER level, not the row level. If we
-  split individual rows randomly, the same user could appear in both
-  the training and test sets (just paired with different recipes),
-  which leaks information about that user's label distribution across
-  the split and inflates apparent performance. Splitting by user_id
-  avoids this.
-- Four models are compared (this is the ablation / baseline-comparison
-  study for Chapter 6):
-    1. Rule-based baseline  - the existing hand-built formula, not
-       trained. Included to show what "no ML" achieves.
-    2. Linear Regression    - simplest trained model. Shows what a
-       model with no non-linearity can capture.
-    3. Random Forest        - a strong conventional ML baseline for
-       tabular data.
-    4. Neural Network (MLP) - the proposed model. hidden_layer_sizes
-       and other hyperparameters are documented below for Chapter 5.
+Design (Chapter 5):
+  * Features come from recommender.build_features, the same function used
+    at serving time, so there is no train/serve skew.
+  * Splits are by USER (GroupKFold, 5 folds). A user's rows never appear in
+    both training and test data, so results measure generalisation to new
+    people, not memorisation of known ones.
+  * Models: rule-based baseline (no training), linear regression,
+    gradient-boosted trees (HistGradientBoostingRegressor) and the proposed
+    MLP. Each is scored per fold on MAE, RMSE, R^2 and NDCG@10, where
+    NDCG@10 is computed per (user, meal slot) query, i.e. on the ranked list
+    the user would actually see, and averaged.
+  * The served model is the one with the best mean NDCG@10 across folds
+    (ranking quality is what users experience); ties are not broken in
+    favour of the MLP. Permutation importance (on held-out users)
+    explains what the served model uses.
+  * outputs/model_card.json records the label source. With synthetic labels
+    every number describes the pipeline, not real-world quality.
+
+Env vars:
+  LABEL_SOURCE=synthetic|expert   (default synthetic)
+  MAX_TRAIN_ROWS=120000           (cap per fold, 0 = no cap)
 """
 
+from __future__ import annotations
+
+import json
 import os
 import time
-import json
+from pathlib import Path
+
+import joblib
+import matplotlib
 import numpy as np
 import pandas as pd
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 
-from sklearn.compose import ColumnTransformer
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler, OneHotEncoder
-from sklearn.linear_model import LinearRegression
-from sklearn.neighbors import KNeighborsRegressor
-from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
-from sklearn.neural_network import MLPRegressor
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
-import joblib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+from sklearn.compose import ColumnTransformer  # noqa: E402
+from sklearn.ensemble import HistGradientBoostingRegressor  # noqa: E402
+from sklearn.inspection import permutation_importance  # noqa: E402
+from sklearn.linear_model import LinearRegression  # noqa: E402
+from sklearn.metrics import mean_absolute_error, mean_squared_error, ndcg_score, r2_score  # noqa: E402
+from sklearn.model_selection import GroupKFold  # noqa: E402
+from sklearn.neural_network import MLPRegressor  # noqa: E402
+from sklearn.pipeline import Pipeline  # noqa: E402
+from sklearn.preprocessing import OneHotEncoder, StandardScaler  # noqa: E402
+
+from recommender import CATEGORICAL_FEATURES, FEATURES, NUMERIC_FEATURES
+
+BASE = Path(__file__).resolve().parent
+OUT = BASE / "outputs"
+SEED = 42
+LABEL_SOURCE = os.environ.get("LABEL_SOURCE", "synthetic")
+MAX_TRAIN_ROWS = int(os.environ.get("MAX_TRAIN_ROWS", 120_000))
+N_FOLDS = int(os.environ.get("N_FOLDS", 5))
 
 _t0 = time.time()
-def tick(label):
-    print(f"[{time.time() - _t0:6.1f}s] {label}", flush=True)
-
-RNG_SEED = 42
-np.random.seed(RNG_SEED)
-
-# ---------------------------------------------------------------
-# Load data
-# ---------------------------------------------------------------
-df = pd.read_csv("outputs/training_dataset.csv")
-print(f"Loaded {len(df):,} rows")
-
-NUMERIC_FEATURES = [
-    "age", "height_cm", "weight_kg", "bmi", "daily_calorie_target",
-    "per_meal_target", "recipe_calories", "recipe_protein", "recipe_carbs",
-    "recipe_fat", "recipe_fiber", "recipe_prep_time",
-]
-CATEGORICAL_FEATURES = [
-    "gender", "activity_level", "spice_pref", "recipe_spice_level",
-    "recipe_food_group", "recipe_meal_type",
-]
-TARGET = "label"
-
-# ---------------------------------------------------------------
-# User-level train/test split (see note above)
-# ---------------------------------------------------------------
-unique_users = df["user_id"].unique()
-rng = np.random.default_rng(RNG_SEED)
-rng.shuffle(unique_users)
-
-split_idx = int(len(unique_users) * 0.8)
-train_users = set(unique_users[:split_idx])
-test_users = set(unique_users[split_idx:])
-
-train_df = df[df["user_id"].isin(train_users)].reset_index(drop=True)
-test_df = df[df["user_id"].isin(test_users)].reset_index(drop=True)
-
-# Subsample rows to keep training time tractable. The full dataset stays
-# on disk in outputs/training_dataset.csv, so the report can quote the
-# exact total pair count alongside the subsample actually trained on.
-# Override from the shell to train on more (or all) of the data, e.g.
-#   MAX_TRAIN_ROWS=0 MAX_TEST_ROWS=0 python3 train.py   # 0 = no cap
-MAX_TRAIN_ROWS = int(os.environ.get("MAX_TRAIN_ROWS", 120_000))
-MAX_TEST_ROWS = int(os.environ.get("MAX_TEST_ROWS", 30_000))
-if MAX_TRAIN_ROWS <= 0:
-    MAX_TRAIN_ROWS = len(train_df)
-if MAX_TEST_ROWS <= 0:
-    MAX_TEST_ROWS = len(test_df)
-if len(train_df) > MAX_TRAIN_ROWS:
-    train_df = train_df.sample(n=MAX_TRAIN_ROWS, random_state=RNG_SEED).reset_index(drop=True)
-if len(test_df) > MAX_TEST_ROWS:
-    test_df = test_df.sample(n=MAX_TEST_ROWS, random_state=RNG_SEED).reset_index(drop=True)
-
-print(f"Train: {len(train_df):,} rows from {len(train_users)} users")
-print(f"Test:  {len(test_df):,} rows from {len(test_users)} users")
-tick("data loaded and split")
-
-X_train = train_df[NUMERIC_FEATURES + CATEGORICAL_FEATURES]
-y_train = train_df[TARGET]
-X_test = test_df[NUMERIC_FEATURES + CATEGORICAL_FEATURES]
-y_test = test_df[TARGET]
-
-preprocessor = ColumnTransformer([
-    ("num", StandardScaler(), NUMERIC_FEATURES),
-    ("cat", OneHotEncoder(handle_unknown="ignore"), CATEGORICAL_FEATURES),
-])
-
-results = {}
 
 
-def evaluate(name, y_true, y_pred):
-    mae = mean_absolute_error(y_true, y_pred)
-    rmse = np.sqrt(mean_squared_error(y_true, y_pred))
-    r2 = r2_score(y_true, y_pred)
-    results[name] = {"MAE": round(mae, 3), "RMSE": round(rmse, 3), "R2": round(r2, 4)}
-    print(f"{name:22s}  MAE={mae:6.3f}  RMSE={rmse:6.3f}  R2={r2:.4f}")
+def tick(msg: str) -> None:
+    print(f"[{time.time() - _t0:6.1f}s] {msg}", flush=True)
 
 
-# ---------------------------------------------------------------
-# 1. Rule-based baseline (not trained)
-# ---------------------------------------------------------------
-evaluate("Rule-based baseline", y_test, test_df["baseline_score"])
-tick("baseline evaluated")
-
-# ---------------------------------------------------------------
-# 2. Linear Regression
-# ---------------------------------------------------------------
-lin_pipeline = Pipeline([
-    ("prep", preprocessor),
-    ("model", LinearRegression()),
-])
-lin_pipeline.fit(X_train, y_train)
-evaluate("Linear Regression", y_test, lin_pipeline.predict(X_test))
-tick("linear regression done")
-
-# ---------------------------------------------------------------
-# 3. Random Forest
-# ---------------------------------------------------------------
-rf_pipeline = Pipeline([
-    ("prep", preprocessor),
-    ("model", RandomForestRegressor(
-        n_estimators=40, max_depth=8, random_state=RNG_SEED, n_jobs=-1)),
-])
-rf_pipeline.fit(X_train, y_train)
-evaluate("Random Forest", y_test, rf_pipeline.predict(X_test))
-tick("random forest done")
-
-# ---------------------------------------------------------------
-# 4. k-Nearest Neighbors
-#    Instance-based ("lazy") learner - no training phase, predicts by
-#    averaging the k most similar training examples. Included as a
-#    classic, simple-to-explain alternative.
-# ---------------------------------------------------------------
-knn_pipeline = Pipeline([
-    ("prep", preprocessor),
-    ("model", KNeighborsRegressor(n_neighbors=15, weights="distance", n_jobs=-1)),
-])
-knn_pipeline.fit(X_train, y_train)
-evaluate("k-Nearest Neighbors", y_test, knn_pipeline.predict(X_test))
-tick("knn done")
-
-# ---------------------------------------------------------------
-# 5. Gradient Boosting
-#    Sequential ensemble - each new tree corrects the previous trees'
-#    errors. Often the strongest conventional (non-deep-learning)
-#    method for tabular data; included as the toughest baseline for
-#    the neural network to beat.
-# ---------------------------------------------------------------
-gb_pipeline = Pipeline([
-    ("prep", preprocessor),
-    ("model", GradientBoostingRegressor(
-        n_estimators=80, max_depth=3, learning_rate=0.1, random_state=RNG_SEED)),
-])
-gb_pipeline.fit(X_train, y_train)
-evaluate("Gradient Boosting", y_test, gb_pipeline.predict(X_test))
-tick("gradient boosting done")
-
-# ---------------------------------------------------------------
-# 6. Neural Network (MLP) - the proposed model
-#    Architecture: input -> Dense(64, ReLU) -> Dense(32, ReLU) -> output
-#    Optimizer: Adam, adaptive learning rate, early stopping on a
-#    held-out validation slice of the training set to prevent overfitting.
-# ---------------------------------------------------------------
-mlp_pipeline = Pipeline([
-    ("prep", preprocessor),
-    ("model", MLPRegressor(
-        hidden_layer_sizes=(32, 16),
-        activation="relu",
-        solver="adam",
-        alpha=1e-4,               # L2 regularisation
-        learning_rate_init=1e-3,
-        max_iter=150,
-        early_stopping=True,
-        validation_fraction=0.1,
-        n_iter_no_change=10,
-        random_state=RNG_SEED,
-    )),
-])
-mlp_pipeline.fit(X_train, y_train)
-evaluate("Neural Network (MLP)", y_test, mlp_pipeline.predict(X_test))
-tick("neural network done")
-
-# ---------------------------------------------------------------
-# Save metrics
-# ---------------------------------------------------------------
-with open("outputs/metrics.json", "w") as f:
-    json.dump(results, f, indent=2)
-print("\nSaved outputs/metrics.json")
-
-# ---------------------------------------------------------------
-# Plot 1: training loss curve (MLP)
-# ---------------------------------------------------------------
-mlp_model = mlp_pipeline.named_steps["model"]
-plt.figure(figsize=(7, 4.5))
-plt.plot(mlp_model.loss_curve_, label="Training loss")
-if hasattr(mlp_model, "validation_scores_") and mlp_model.validation_scores_:
-    pass  # validation_scores_ is R^2 per epoch if early_stopping=True
-plt.xlabel("Training iteration")
-plt.ylabel("Loss")
-plt.title("Neural Network Training Loss Curve")
-plt.legend()
-plt.tight_layout()
-plt.savefig("outputs/loss_curve.png", dpi=150)
-plt.close()
-print("Saved outputs/loss_curve.png")
-
-# ---------------------------------------------------------------
-# Plot 2: model comparison bar chart (MAE, lower is better)
-# ---------------------------------------------------------------
-names = list(results.keys())
-maes = [results[n]["MAE"] for n in names]
-colors = ["#B0B0B0", "#A9C9B8", "#8FBFA3", "#6FA787", "#4F8F6B", "#1B4D3E"]
-plt.figure(figsize=(9, 4.8))
-bars = plt.bar(names, maes, color=colors[:len(names)])
-plt.ylabel("Mean Absolute Error (lower is better)")
-plt.title("Model Comparison on Held-Out Test Set")
-plt.xticks(rotation=20, ha="right")
-for bar, mae in zip(bars, maes):
-    plt.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.3,
-              f"{mae:.2f}", ha="center", fontsize=9)
-plt.tight_layout()
-plt.savefig("outputs/model_comparison.png", dpi=150)
-plt.close()
-print("Saved outputs/model_comparison.png")
-
-# ---------------------------------------------------------------
-# Plot 3: predicted vs actual scatter (MLP, sample for readability)
-# ---------------------------------------------------------------
-sample_idx = np.random.choice(len(y_test), size=min(3000, len(y_test)), replace=False)
-y_test_sample = y_test.values[sample_idx]
-y_pred_mlp = mlp_pipeline.predict(X_test)
-y_pred_sample = y_pred_mlp[sample_idx]
-
-plt.figure(figsize=(5.5, 5.5))
-plt.scatter(y_test_sample, y_pred_sample, alpha=0.15, s=10, color="#1B4D3E")
-plt.plot([0, 100], [0, 100], "r--", linewidth=1, label="Perfect prediction")
-plt.xlabel("Actual label")
-plt.ylabel("Predicted label")
-plt.title("Neural Network: Predicted vs Actual")
-plt.legend()
-plt.tight_layout()
-plt.savefig("outputs/predicted_vs_actual.png", dpi=150)
-plt.close()
-print("Saved outputs/predicted_vs_actual.png")
+def load() -> pd.DataFrame:
+    if LABEL_SOURCE == "expert":
+        path = OUT / "expert_labels.csv"
+        if not path.exists():
+            raise SystemExit("No expert labels yet: run tools/expert_labels.py import first.")
+    else:
+        path = OUT / "training_dataset.csv"
+    df = pd.read_csv(path)
+    tick(f"loaded {len(df):,} rows from {path.name} (label_source={LABEL_SOURCE})")
+    return df
 
 
-def plot_fig_6_2(y_true, y_pred, out_path="outputs/fig_6_2_pred_vs_actual.png"):
-    """Predicted vs actual suitability scatter with the identity line overlaid."""
-    fig, ax = plt.subplots(figsize=(6, 5), dpi=200)
-    ax.scatter(y_true, y_pred, s=10, alpha=0.35, color="#2E5339", edgecolors="none")
-    lo = min(np.min(y_true), np.min(y_pred))
-    hi = max(np.max(y_true), np.max(y_pred))
-    ax.plot([lo, hi], [lo, hi], color="#8C2F1B", linewidth=1.5, linestyle="--", label="Identity (y = x)")
-    ax.set_xlabel("Actual suitability score")
-    ax.set_ylabel("Predicted suitability score")
-    ax.set_title("Figure 6.2 — Predicted vs actual suitability (MLP, test partition)")
-    ax.legend(loc="upper left", frameon=False)
-    ax.set_xlim(lo, hi)
-    ax.set_ylim(lo, hi)
+def preprocessor() -> ColumnTransformer:
+    return ColumnTransformer([
+        ("num", StandardScaler(), NUMERIC_FEATURES),
+        ("cat", OneHotEncoder(handle_unknown="ignore"), CATEGORICAL_FEATURES),
+    ])
+
+
+def make_models() -> dict:
+    return {
+        "Linear Regression": Pipeline([("prep", preprocessor()), ("model", LinearRegression())]),
+        "Gradient-Boosted Trees": Pipeline([("prep", preprocessor()), ("model", HistGradientBoostingRegressor(
+            max_iter=300, learning_rate=0.08, max_leaf_nodes=31, random_state=SEED))]),
+        "Neural Network (MLP)": Pipeline([("prep", preprocessor()), ("model", MLPRegressor(
+            hidden_layer_sizes=(64, 32), activation="relu", solver="adam", alpha=1e-4,
+            learning_rate_init=1e-3, max_iter=200, early_stopping=True,
+            validation_fraction=0.1, n_iter_no_change=10, random_state=SEED))]),
+    }
+
+
+def mean_ndcg_at_10(query_ids: np.ndarray, y_true: np.ndarray, y_pred: np.ndarray) -> float:
+    scores = []
+    frame = pd.DataFrame({"q": query_ids, "t": y_true, "p": y_pred})
+    for _, g in frame.groupby("q"):
+        if len(g) < 2:
+            continue
+        scores.append(ndcg_score([g["t"].to_numpy()], [g["p"].to_numpy()], k=10))
+    return float(np.mean(scores))
+
+
+def metrics(test: pd.DataFrame, pred: np.ndarray) -> dict:
+    y = test["label"].to_numpy()
+    return {
+        "MAE": mean_absolute_error(y, pred),
+        "RMSE": float(np.sqrt(mean_squared_error(y, pred))),
+        "R2": r2_score(y, pred),
+        "NDCG@10": mean_ndcg_at_10(test["query_id"].to_numpy(), y, pred),
+    }
+
+
+def cross_validate(df: pd.DataFrame) -> tuple[dict, dict]:
+    folds = GroupKFold(n_splits=N_FOLDS)
+    per_fold: dict[str, list] = {}
+    last = {}
+    for k, (tr, te) in enumerate(folds.split(df, groups=df["user_id"])):
+        train, test = df.iloc[tr], df.iloc[te]
+        assert not set(train.user_id) & set(test.user_id)
+        if MAX_TRAIN_ROWS and len(train) > MAX_TRAIN_ROWS:
+            train = train.sample(MAX_TRAIN_ROWS, random_state=SEED + k)
+        per_fold.setdefault("Rule-based baseline", []).append(metrics(test, test["baseline_score"].to_numpy()))
+        for name, model in make_models().items():
+            model.fit(train[FEATURES], train["label"])
+            per_fold.setdefault(name, []).append(metrics(test, model.predict(test[FEATURES])))
+            last[name] = (model, test)
+        tick(f"fold {k + 1}/{N_FOLDS} done")
+    summary = {
+        name: {m: {"mean": float(np.mean([f[m] for f in fs])), "std": float(np.std([f[m] for f in fs]))}
+               for m in fs[0]}
+        for name, fs in per_fold.items()
+    }
+    return summary, last
+
+
+def importance(model, test: pd.DataFrame) -> dict:
+    sample = test.sample(min(8000, len(test)), random_state=SEED)
+    r = permutation_importance(model, sample[FEATURES], sample["label"], n_repeats=5,
+                               random_state=SEED, scoring="neg_mean_absolute_error")
+    order = np.argsort(-r.importances_mean)
+    return {FEATURES[i]: {"mae_increase": float(r.importances_mean[i]),
+                          "std": float(r.importances_std[i])} for i in order}
+
+
+def plots(summary: dict, imp: dict, served: str) -> None:
+    names = list(summary)
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
+    for ax, metric in zip(axes, ("MAE", "NDCG@10")):
+        vals = [summary[n][metric]["mean"] for n in names]
+        errs = [summary[n][metric]["std"] for n in names]
+        ax.bar(names, vals, yerr=errs, color=["#9a9a9a", "#a9c9b8", "#5f9f7f", "#1b4d3e"], capsize=4)
+        ax.set_title(f"{metric} ({N_FOLDS}-fold, split by user)")
+        ax.tick_params(axis="x", rotation=20)
+        for i, v in enumerate(vals):
+            ax.text(i, v, f"{v:.3f}", ha="center", va="bottom", fontsize=8)
+    fig.suptitle(f"Model comparison - label source: {LABEL_SOURCE}")
     fig.tight_layout()
-    fig.savefig(out_path, bbox_inches="tight")
+    fig.savefig(OUT / "model_comparison.png", dpi=150)
     plt.close(fig)
-    print(f"Saved {out_path}")
 
-
-def plot_fig_6_3(y_true, y_pred, out_path="outputs/fig_6_3_residual_distribution.png"):
-    """Residual (actual - predicted) distribution histogram."""
-    residuals = np.asarray(y_true) - np.asarray(y_pred)
-    fig, ax = plt.subplots(figsize=(6, 4.5), dpi=200)
-    ax.hist(residuals, bins=40, color="#2E5339", edgecolor="white", alpha=0.85)
-    ax.axvline(0, color="#8C2F1B", linewidth=1.5, linestyle="--")
-    ax.set_xlabel("Residual (actual − predicted)")
-    ax.set_ylabel("Count")
-    ax.set_title("Figure 6.3 — Residual distribution (MLP, test partition)")
+    top = list(imp.items())[:12][::-1]
+    fig, ax = plt.subplots(figsize=(7, 4.5))
+    ax.barh([k for k, _ in top], [v["mae_increase"] for _, v in top],
+            xerr=[v["std"] for _, v in top], color="#1b4d3e")
+    ax.set_xlabel("Increase in MAE when the feature is shuffled")
+    ax.set_title(f"{served}: permutation importance (held-out users)")
     fig.tight_layout()
-    fig.savefig(out_path, bbox_inches="tight")
+    fig.savefig(OUT / "permutation_importance.png", dpi=150)
     plt.close(fig)
-    print(f"Saved {out_path}")
-
-    # Diagnostics
-    print(f"\nResidual mean: {residuals.mean():.3f}  (should be close to 0)")
-    print(f"Residual std:  {residuals.std():.3f}")
-    print(f"Skew:          {((residuals - residuals.mean())**3).mean() / residuals.std()**3:.3f}")
-
-    y_true_arr = np.asarray(y_true)
-    tertiles = np.quantile(y_true_arr, [1/3, 2/3])
-    low_mask  = y_true_arr <= tertiles[0]
-    mid_mask  = (y_true_arr > tertiles[0]) & (y_true_arr <= tertiles[1])
-    high_mask = y_true_arr > tertiles[1]
-    print("\nMAE by actual-score tertile (checks whether error is uniform across the range):")
-    print(f"  Low  scores (<= {tertiles[0]:.1f}):  MAE = {np.abs(residuals[low_mask]).mean():.3f}")
-    print(f"  Mid  scores:                    MAE = {np.abs(residuals[mid_mask]).mean():.3f}")
-    print(f"  High scores (>  {tertiles[1]:.1f}):  MAE = {np.abs(residuals[high_mask]).mean():.3f}")
 
 
-plot_fig_6_2(y_test, y_pred_mlp)
-plot_fig_6_3(y_test, y_pred_mlp)
+def main() -> None:
+    df = load()
+    summary, last = cross_validate(df)
+    for name, s in summary.items():
+        print(f"{name:24s} " + "  ".join(f"{m}={v['mean']:.3f}±{v['std']:.3f}" for m, v in s.items()))
 
-# ---------------------------------------------------------------
-# Save the trained model + preprocessing pipeline together
-# ---------------------------------------------------------------
-joblib.dump(mlp_pipeline, "outputs/loseit_recommender_model.joblib")
-print("Saved outputs/loseit_recommender_model.joblib")
+    trained = [n for n in summary if n != "Rule-based baseline"]
+    best = max(trained, key=lambda n: summary[n]["NDCG@10"]["mean"])
+    print(f"Selected for serving (best mean NDCG@10): {best}")
+    model, held_out = last[best]
+    imp = importance(model, held_out)
+    tick("permutation importance done")
+    plots(summary, imp, best)
 
-print("\n=== Final comparison table ===")
-for name, m in results.items():
-    print(f"{name:22s}  MAE={m['MAE']:6.3f}  RMSE={m['RMSE']:6.3f}  R2={m['R2']:.4f}")
+    final = make_models()[best]
+    train = df.sample(MAX_TRAIN_ROWS, random_state=SEED) if MAX_TRAIN_ROWS and len(df) > MAX_TRAIN_ROWS else df
+    final.fit(train[FEATURES], train["label"])
+    joblib.dump(final, OUT / "loseit_recommender_model.joblib")
+    tick(f"final {best} trained on all users and saved")
 
+    (OUT / "metrics.json").write_text(json.dumps(summary, indent=2))
+    (OUT / "permutation_importance.json").write_text(json.dumps(imp, indent=2))
+    (OUT / "model_card.json").write_text(json.dumps({
+        "model": best,
+        "selection": "highest mean NDCG@10 over GroupKFold folds",
+        "candidates": {n: round(summary[n]["NDCG@10"]["mean"], 4) for n in trained},
+        "features": FEATURES,
+        "label_source": LABEL_SOURCE,
+        "label_note": ("Synthetic programmed labels for pipeline testing only; not evidence of "
+                       "real-world recommendation quality.") if LABEL_SOURCE == "synthetic"
+        else "Mean nutritionist rating, see outputs/expert_agreement.json",
+        "rows": int(len(df)), "users": int(df.user_id.nunique()),
+        "queries": int(df.query_id.nunique()), "cv": f"GroupKFold({N_FOLDS}) by user",
+        "trained_at": time.strftime("%Y-%m-%d"),
+    }, indent=2))
+    print("Saved metrics.json, permutation_importance.json, model_card.json, plots and model.")
+
+
+if __name__ == "__main__":
+    main()

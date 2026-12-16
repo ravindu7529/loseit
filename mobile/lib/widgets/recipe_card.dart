@@ -14,7 +14,8 @@ class RecipeCard extends StatelessWidget {
     this.isFavourite = false,
     this.onTap,
     this.onFavourite,
-    this.rationale,
+    this.portion = 1.0,
+    this.reasons = const [],
   });
 
   final Recipe recipe;
@@ -24,8 +25,11 @@ class RecipeCard extends StatelessWidget {
   final VoidCallback? onTap;
   final VoidCallback? onFavourite;
 
-  /// One-line explanation of why this dish was recommended.
-  final String? rationale;
+  /// Suggested portion that fits the meal-slot budget (1.0, 0.75 or 0.5).
+  final double portion;
+
+  /// Reasons this dish was recommended, strongest first.
+  final List<String> reasons;
 
   @override
   Widget build(BuildContext context) {
@@ -109,42 +113,54 @@ class RecipeCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
+                    const SizedBox(height: 8),
+                    ProvenanceBadge(recipe: recipe),
                     const SizedBox(height: 10),
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
                       children: [
-                        Pill('${recipe.calories} kcal'),
+                        Pill(portion < 1
+                            ? '${portionLabel(portion)} portion · ${(recipe.calories * portion).round()} kcal'
+                            : '${recipe.calories} kcal'),
                         Pill(
-                          '${recipe.protein.toStringAsFixed(0)}g Protein',
+                          '${(recipe.protein * portion).toStringAsFixed(0)}g Protein',
                           background: const Color(0xFFFBE4D8),
                           foreground: AppColors.accentDeep,
                         ),
                         Pill(
-                          '${recipe.carbs.toStringAsFixed(0)}g Carbs',
+                          '${(recipe.carbs * portion).toStringAsFixed(0)}g Carbs',
                           background: const Color(0xFFEDEDEB),
                           foreground: AppColors.textSecondary,
                         ),
                       ],
                     ),
-                    if (rationale != null) ...[
-                      const SizedBox(height: 12),
+                    if (recipe.allergens.isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        'Contains: ${recipe.allergenLabels.join(', ')}',
+                        key: ValueKey('allergens_${recipe.id}'),
+                        style: const TextStyle(
+                            fontSize: 12, color: AppColors.textSecondary),
+                      ),
+                    ],
+                    for (final reason in reasons.take(3)) ...[
+                      const SizedBox(height: 6),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(
-                            Icons.info_outline_rounded,
-                            size: 15,
-                            color: AppColors.accent,
+                          const Padding(
+                            padding: EdgeInsets.only(top: 1),
+                            child: Icon(Icons.check_circle_outline_rounded,
+                                size: 15, color: AppColors.primary),
                           ),
                           const SizedBox(width: 7),
                           Expanded(
                             child: Text(
-                              rationale!,
+                              reason,
                               style: const TextStyle(
                                 fontSize: 12.5,
-                                height: 1.4,
-                                fontStyle: FontStyle.italic,
+                                height: 1.35,
                                 color: AppColors.textSecondary,
                               ),
                             ),
@@ -163,27 +179,6 @@ class RecipeCard extends StatelessWidget {
   }
 }
 
-/// Builds the one-line "why this dish" explanation shown on cards.
-/// Derived from real numbers so it never overstates what the model did.
-String buildRationale(ScoredRecipe scored, double perMealTarget) {
-  final r = scored.recipe;
-  final delta = (r.calories - perMealTarget).abs();
-
-  if (r.protein >= 25) {
-    return 'High protein (${r.protein.toStringAsFixed(0)}g) to keep you full '
-        'through a calorie deficit.';
-  }
-  if (delta <= 60) {
-    return 'Lands within ${delta.round()} kcal of your '
-        '${perMealTarget.round()} kcal meal budget.';
-  }
-  if (r.fiber >= 5) {
-    return 'High fibre (${r.fiber.toStringAsFixed(1)}g) for steady energy and '
-        'fewer cravings.';
-  }
-  if (r.calories <= perMealTarget * 0.6) {
-    return 'Light at ${r.calories} kcal - leaves room for a fuller main meal.';
-  }
-  return 'Matched to your ${r.spiceLevel.toLowerCase()} spice preference and '
-      'daily calorie plan.';
-}
+/// "½", "¾" or "Full" for a portion multiplier.
+String portionLabel(double portion) =>
+    portion == 0.5 ? '½' : portion == 0.75 ? '¾' : 'Full';

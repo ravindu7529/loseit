@@ -4,6 +4,8 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import 'energy_planner.dart';
+import 'recommender_rules.dart';
 import '../models/recipe.dart';
 import '../models/user_profile.dart';
 
@@ -37,15 +39,16 @@ class AssistantService {
   ///   flutter run --dart-define=ANTHROPIC_API_KEY=sk-ant-...
   /// Never commit a real key - this reads it from the build environment
   /// so it never appears in source control.
-  static const String _compileTimeKey =
-      String.fromEnvironment('ANTHROPIC_API_KEY');
+  static const String _compileTimeKey = String.fromEnvironment(
+    'ANTHROPIC_API_KEY',
+  );
 
   /// Runtime key, set from the Settings screen. Takes priority over the
   /// compile-time one so a demo can enable the LLM without rebuilding.
   String? _runtimeKey;
 
-  set apiKey(String? value) =>
-      _runtimeKey = (value == null || value.trim().isEmpty) ? null : value.trim();
+  set apiKey(String? value) => _runtimeKey =
+      (value == null || value.trim().isEmpty) ? null : value.trim();
 
   String? get _activeKey {
     if (_runtimeKey != null) return _runtimeKey;
@@ -111,20 +114,29 @@ class AssistantService {
   }) async {
     final contextBlock = context.isEmpty
         ? 'No specific recipes matched this question.'
-        : context.map((r) {
-            return '- ${r.name} (${r.dietaryTag}, ${r.mealType}, '
-                '${r.spiceLevel} spice): ${r.calories} kcal, '
-                '${r.protein}g protein, ${r.carbs}g carbs, ${r.fat}g fat, '
-                '${r.fiber}g fibre. Ingredients: ${r.keyIngredients}.';
-          }).join('\n');
+        : context
+              .map((r) {
+                return '- ${r.name} (${r.dietaryTag}, ${r.mealType}, '
+                    '${r.spiceLevel} spice): ${r.calories} kcal, '
+                    '${r.protein}g protein, ${r.carbs}g carbs, ${r.fat}g fat, '
+                    '${r.fiber}g fibre. Ingredients: ${r.keyIngredients}.';
+              })
+              .join('\n');
 
-    final userBlock = '''
-User profile: ${profile.age}y ${profile.gender}, ${profile.heightCm.round()}cm,
-${profile.weightKg.toStringAsFixed(1)}kg (BMI ${profile.bmi.toStringAsFixed(1)},
-${profile.bmiCategory}), ${profile.activityLevel} activity, ${profile.dietaryPref},
-prefers ${profile.spicePref} spice.
-Daily calorie target: ${profile.dailyCalorieTarget.round()} kcal
-(about ${profile.perMealTarget.round()} kcal per main meal).
+    // Privacy: only what is needed to answer well. No name, email, exact
+    // height/weight or weight history leaves the device; age is banded.
+    final plan = profile.energyPlan();
+    final (allergenTags, avoidTerms) = profile.avoidance;
+    final ageBand = '${(profile.age ~/ 10) * 10}s';
+    final userBlock =
+        '''
+User: adult in their $ageBand, ${profile.gender}, BMI category ${profile.bmiCategory},
+${profile.activityLevel} activity, ${profile.dietaryPref}, prefers ${profile.spicePref} spice.
+Must avoid (allergens, zero tolerance): ${allergenTags.isEmpty ? 'none' : allergenTags.join(', ')}.
+Other foods to avoid: ${avoidTerms.isEmpty ? 'none' : avoidTerms.join(', ')}.
+Plan: ${plan.tierLabel} pace (${plan.weeklyRateKg.toStringAsFixed(2)} kg/week) to the goal date
+${EnergyPlanner.iso(plan.effectiveGoalDate)}; daily target ${plan.dailyTargetKcal} kcal
+(never below ${plan.intakeFloorKcal}); meal budgets ${plan.mealTargetsKcal.entries.map((e) => '${e.key} ${e.value}').join(', ')} kcal.
 
 Relevant recipes from the Spice & Scale Sri Lankan dataset:
 $contextBlock
@@ -185,12 +197,60 @@ Question: $question''';
   // ---------------------------------------------------------------
 
   static const Set<String> _stopWords = {
-    'a', 'an', 'the', 'is', 'are', 'was', 'were', 'be', 'to', 'of', 'in',
-    'on', 'for', 'and', 'or', 'i', 'me', 'my', 'it', 'that', 'this', 'with',
-    'how', 'what', 'much', 'many', 'can', 'do', 'does', 'should', 'would',
-    'have', 'has', 'about', 'good', 'best', 'some', 'any', 'give', 'show',
-    'tell', 'you', 'your', 'please', 'recipe', 'recipes', 'food',
-    'eat', 'eating', 'get', 'want', 'need', 'there', 'from',
+    'a',
+    'an',
+    'the',
+    'is',
+    'are',
+    'was',
+    'were',
+    'be',
+    'to',
+    'of',
+    'in',
+    'on',
+    'for',
+    'and',
+    'or',
+    'i',
+    'me',
+    'my',
+    'it',
+    'that',
+    'this',
+    'with',
+    'how',
+    'what',
+    'much',
+    'many',
+    'can',
+    'do',
+    'does',
+    'should',
+    'would',
+    'have',
+    'has',
+    'about',
+    'good',
+    'best',
+    'some',
+    'any',
+    'give',
+    'show',
+    'tell',
+    'you',
+    'your',
+    'please',
+    'recipe',
+    'recipes',
+    'food',
+    'eat',
+    'eating',
+    'get',
+    'want',
+    'need',
+    'there',
+    'from',
   };
 
   static List<String> _tokens(String s) => s
@@ -212,8 +272,7 @@ Question: $question''';
     final qTokens = _tokens(question);
     if (qTokens.isEmpty) return const [];
 
-    final eligible =
-        recipes.where((r) => profile.allowsRecipe(r)).toList();
+    final eligible = recipes.where((r) => profile.allowsRecipe(r)).toList();
 
     final scored = <MapEntry<Recipe, double>>[];
     for (final r in eligible) {
@@ -245,8 +304,7 @@ Question: $question''';
     List<Recipe> recipes,
   ) {
     final q = question.toLowerCase().trim();
-    final eligible =
-        recipes.where((r) => profile.allowsRecipe(r)).toList();
+    final eligible = recipes.where((r) => profile.allowsRecipe(r)).toList();
 
     AssistantReply reply(String text, [List<Recipe> cited = const []]) =>
         AssistantReply(
@@ -256,8 +314,9 @@ Question: $question''';
         );
 
     // --- Greetings ------------------------------------------------
-    if (RegExp(r'^(hi|hello|hey|ayubowan|kohomada|good (morning|evening))\b')
-        .hasMatch(q)) {
+    if (RegExp(
+      r'^(hi|hello|hey|ayubowan|kohomada|good (morning|evening))\b',
+    ).hasMatch(q)) {
       return reply(
         'Ayubowan! I can help with calories, macros and Sri Lankan recipe '
         'ideas that fit your plan. Your daily target is '
@@ -270,14 +329,20 @@ Question: $question''';
     // --- Daily target / BMI --------------------------------------
     if (RegExp(r'\b(daily|target|budget|tdee|bmr|deficit)\b').hasMatch(q) ||
         RegExp(r'how many calories (should|can|do) i').hasMatch(q)) {
+      final plan = profile.energyPlan();
+      final budgets = plan.mealTargetsKcal.entries
+          .map((e) => '${e.key.toLowerCase()} ${e.value}')
+          .join(', ');
       return reply(
-        'Your BMR is about ${profile.bmr.round()} kcal and your maintenance '
-        'level is roughly ${profile.maintenanceCalories.round()} kcal/day. '
-        'With a 500 kcal deficit your daily target is '
-        '${profile.dailyCalorieTarget.round()} kcal - about '
-        '${profile.perMealTarget.round()} kcal for a main meal. At that pace '
-        'you would reach ${profile.targetWeightKg.toStringAsFixed(1)} kg in '
-        'roughly ${profile.estimatedWeeksToGoal} weeks.',
+        'Your BMR is about ${plan.bmr} kcal and your maintenance level is '
+        'roughly ${plan.maintenanceKcal} kcal/day. To reach '
+        '${profile.targetWeightKg.toStringAsFixed(1)} kg by '
+        '${EnergyPlanner.iso(plan.effectiveGoalDate)} at a '
+        '${plan.tierLabel.toLowerCase()} pace '
+        '(${plan.weeklyRateKg.toStringAsFixed(2)} kg a week), your daily target '
+        'is ${plan.dailyTargetKcal} kcal, split as $budgets kcal. '
+        '${plan.wasAdjusted ? 'Your original date was too fast to be safe, so the plan uses the earliest safe date instead. ' : ''}'
+        'It never goes below ${plan.intakeFloorKcal} kcal.',
       );
     }
 
@@ -310,16 +375,18 @@ Question: $question''';
 
     if (matched.isNotEmpty && asksNutrition) {
       final r = matched.first;
-      final vsTarget = r.calories - profile.perMealTarget;
-      final verdict = vsTarget.abs() < 80
-          ? 'That sits right on your ${profile.perMealTarget.round()} kcal '
-              'per-meal budget.'
+      final slot = r.mealType.toLowerCase();
+      final budget = profile.mealTarget(r.mealType);
+      final vsTarget = r.calories - budget;
+      final portion = RecommenderRules.bestPortion(r.calories, budget);
+      final verdict = vsTarget.abs() < budget * 0.1
+          ? 'That sits right on your ${budget.round()} kcal $slot budget.'
           : vsTarget > 0
-              ? 'That is about ${vsTarget.round()} kcal over your '
-                  '${profile.perMealTarget.round()} kcal per-meal budget, so '
-                  'keep the portion modest or pair it with something light.'
-              : 'That leaves about ${vsTarget.abs().round()} kcal spare in your '
-                  '${profile.perMealTarget.round()} kcal per-meal budget.';
+          ? 'That is about ${vsTarget.round()} kcal over your '
+                '${budget.round()} kcal $slot budget'
+                '${portion == null ? ', even at half a portion.' : ', so a ${portion == 0.75 ? '¾' : '½'} portion fits.'}'
+          : 'That leaves about ${vsTarget.abs().round()} kcal spare in your '
+                '${budget.round()} kcal $slot budget.';
       return reply(
         '${r.name} has ${r.calories} kcal per serving, with '
         '${r.protein}g protein, ${r.carbs}g carbs, ${r.fat}g fat and '
@@ -345,8 +412,9 @@ Question: $question''';
     if (RegExp(r'high[- ]?protein|more protein|protein rich').hasMatch(q)) {
       sorter = (a, b) => b.protein.compareTo(a.protein);
       filters.add('high-protein');
-    } else if (RegExp(r'low[- ]?(calorie|cal)|light|fewest calories')
-        .hasMatch(q)) {
+    } else if (RegExp(
+      r'low[- ]?(calorie|cal)|light|fewest calories',
+    ).hasMatch(q)) {
       sorter = (a, b) => a.calories.compareTo(b.calories);
       filters.add('low-calorie');
     } else if (RegExp(r'low[- ]?carb').hasMatch(q)) {
@@ -371,28 +439,37 @@ Question: $question''';
       filters.add('vegetarian');
     }
 
-    final wantsSuggestions = sorter != null ||
+    final wantsSuggestions =
+        sorter != null ||
         filters.isNotEmpty ||
-        RegExp(r'suggest|recommend|idea|ideas|what should|options|alternative|instead of')
-            .hasMatch(q);
+        RegExp(
+          r'suggest|recommend|idea|ideas|what should|options|alternative|instead of',
+        ).hasMatch(q);
 
     if (wantsSuggestions && pool.isNotEmpty) {
-      // Default ordering: closest to the user's per-meal calorie budget.
-      sorter ??= (a, b) => (a.calories - profile.perMealTarget)
-          .abs()
-          .compareTo((b.calories - profile.perMealTarget).abs());
+      // Only dishes that fit their meal budget (at some portion), ordered by
+      // closeness to that budget unless the question asked for another order.
+      double gap(Recipe r) =>
+          (r.calories - profile.mealTarget(r.mealType)).abs() /
+          profile.mealTarget(r.mealType);
+      pool.removeWhere(
+        (r) => RecommenderRules.bestPortion(r.calories, profile.mealTarget(r.mealType)) == null,
+      );
+      sorter ??= (a, b) => gap(a).compareTo(gap(b));
       pool.sort(sorter);
       final picks = pool.take(3).toList();
       final label = filters.isEmpty ? '' : ' ${filters.join(', ')}';
       final lines = picks
-          .map((r) =>
-              '- ${r.name}: ${r.calories} kcal, ${r.protein}g protein, '
-              '${r.totalTimeMin} min')
+          .map(
+            (r) =>
+                '- ${r.name}: ${r.calories} kcal, ${r.protein}g protein, '
+                '${r.totalTimeMin} min',
+          )
           .join('\n');
       return reply(
         'Here are three$label options that fit your '
         '${profile.dietaryPref.toLowerCase()} preference and '
-        '${profile.perMealTarget.round()} kcal per-meal budget:\n\n$lines',
+        'meal budgets:\n\n$lines',
         picks,
       );
     }

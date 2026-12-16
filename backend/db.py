@@ -588,3 +588,33 @@ def get_user_sync_data(user_id: str) -> Dict[str, Any]:
         "favorites": favs,
     }
 
+
+
+# ---------------------------------------------------------------------------
+# Account deletion (right to erasure)
+# ---------------------------------------------------------------------------
+
+USER_COLLECTIONS = ("meal_logs", "weight_logs", "favorites", "recommendations_log", "generated_recipes")
+
+
+def delete_user_data(user_id: str) -> Dict[str, int]:
+    """Removes the account and every record keyed to it, in MongoDB and the
+    local fallback file. Returns how many records were removed per store."""
+    removed: Dict[str, int] = {}
+    if check_db_connection():
+        try:
+            db = get_db()
+            removed["users"] = db["users"].delete_many({"user_id": user_id}).deleted_count
+            for name in USER_COLLECTIONS:
+                removed[name] = db[name].delete_many({"user_id": user_id}).deleted_count
+        except Exception as e:
+            logger.error(f"Failed to delete MongoDB data for user {user_id}: {e}")
+
+    local_data = _load_local_db()
+    for name in ("users",) + USER_COLLECTIONS:
+        store = local_data.get(name, {})
+        if isinstance(store, dict) and user_id in store:
+            value = store.pop(user_id)
+            removed[name] = removed.get(name, 0) + (len(value) if isinstance(value, list) else 1)
+    _save_local_db(local_data)
+    return removed

@@ -1,0 +1,16 @@
+[   0.6s] loaded 274,565 rows from training_dataset.csv (label_source=synthetic)
+/Users/ravindu/Desktop/Studies/APIIT/3rd Year/FYP/Project Files/loseit_project/backend/.venv/lib/python3.9/site-packages/sklearn/neural_network/_multilayer_perceptron.py:691: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[  68.5s] fold 1/5 done
+[ 129.3s] fold 2/5 done
+[ 189.4s] fold 3/5 done
+[ 251.6s] fold 4/5 done
+[ 309.1s] fold 5/5 done
+Rule-based baseline      MAE=14.652±0.108  RMSE=18.294±0.133  R2=-0.956±0.028  NDCG@10=0.892±0.001
+Linear Regression        MAE=5.937±0.097  RMSE=7.444±0.111  R2=0.676±0.010  NDCG@10=0.961±0.001
+Gradient-Boosted Trees   MAE=5.903±0.121  RMSE=7.409±0.142  R2=0.679±0.011  NDCG@10=0.965±0.001
+Neural Network (MLP)     MAE=6.642±0.086  RMSE=8.349±0.113  R2=0.593±0.011  NDCG@10=0.960±0.000
+Selected for serving (best mean NDCG@10): Gradient-Boosted Trees
+[ 322.8s] permutation importance done
+[ 336.8s] final Gradient-Boosted Trees trained on all users and saved
+Saved metrics.json, permutation_importance.json, model_card.json, plots and model.

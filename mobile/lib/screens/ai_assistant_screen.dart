@@ -404,8 +404,9 @@ class _Welcome extends StatelessWidget {
               Text(
                 "I'm here to help you navigate your weight loss journey with "
                 'flavours you love. Your daily target is '
-                '${state.profile.dailyCalorieTarget.round()} kcal - about '
-                '${state.profile.perMealTarget.round()} kcal for a main meal. '
+                '${state.plan.dailyTargetKcal} kcal, with about '
+                '${state.plan.mealTarget('Lunch')} kcal for lunch and '
+                '${state.plan.mealTarget('Dinner')} kcal for dinner. '
                 "What's on your plate today?",
                 style: Theme.of(context).textTheme.bodyLarge,
               ),

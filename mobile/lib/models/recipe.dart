@@ -1,5 +1,21 @@
 import 'package:flutter/foundation.dart';
 
+/// Display names for the allergen vocabulary shared with the backend.
+const Map<String, String> kAllergenLabels = {
+  'fish': 'Fish',
+  'shellfish': 'Shellfish',
+  'mollusc': 'Molluscs',
+  'egg': 'Egg',
+  'dairy': 'Dairy',
+  'gluten': 'Gluten',
+  'peanut': 'Peanut',
+  'tree_nut': 'Tree nuts',
+  'soy': 'Soy',
+  'sesame': 'Sesame',
+  'mustard': 'Mustard',
+  'coconut': 'Coconut',
+};
+
 /// One Sri Lankan recipe from the 300-item dataset.
 ///
 /// Field names mirror the JSON keys produced by `backend/generate_recipes.py`
@@ -31,6 +47,25 @@ class Recipe {
   final int? noveltyScorePercent;
   final String? inspirationRecipe;
 
+  /// Allergen tags derived from the ingredient list by the dataset builder
+  /// (backend/tools/build_recipe_dataset.py). Used for zero-tolerance filtering.
+  final List<String> allergens;
+  final String dishFamily;
+
+  /// 'pending', 'approved', 'needs_revision' or 'rejected'. Only a real,
+  /// imported nutritionist review can set 'approved'.
+  final String reviewStatus;
+  final String? reviewer;
+  final String? reviewedAt;
+
+  /// 'curated' (from the recipe database) or 'composed' (made by the
+  /// constrained composer).
+  final String origin;
+  final String nutritionConfidence;
+  final int servingG;
+  final String? ingredientsFull;
+  final List<String> dataFlags;
+
   const Recipe({
     required this.id,
     required this.name,
@@ -55,7 +90,44 @@ class Recipe {
     this.isGenerated = false,
     this.noveltyScorePercent,
     this.inspirationRecipe,
+    this.allergens = const [],
+    this.dishFamily = 'other',
+    this.reviewStatus = 'pending',
+    this.reviewer,
+    this.reviewedAt,
+    this.origin = 'curated',
+    this.nutritionConfidence = 'unknown',
+    this.servingG = 0,
+    this.ingredientsFull,
+    this.dataFlags = const [],
   });
+
+  bool get isApproved => reviewStatus == 'approved';
+  bool get isComposed => origin == 'composed' || isGenerated;
+
+  /// Badge text for the provenance of a recipe. Never claims approval that
+  /// was not recorded.
+  String get provenanceLabel {
+    if (isComposed) return 'System-composed';
+    if (isApproved) return 'Nutritionist-approved';
+    if (reviewStatus == 'needs_revision') return 'Under revision';
+    return 'Pending review';
+  }
+
+  /// Human-readable allergen names.
+  List<String> get allergenLabels =>
+      allergens.map((a) => kAllergenLabels[a] ?? a).toList();
+
+  /// Ingredient lines for the detail screen: full list when present.
+  List<String> get fullIngredientLines {
+    final full = ingredientsFull;
+    if (full == null || full.trim().isEmpty) return ingredientList;
+    return full
+        .split('\n')
+        .map((l) => l.trim().replaceFirst(RegExp(r'^-\s*'), ''))
+        .where((l) => l.isNotEmpty)
+        .toList();
+  }
 
   int get totalTimeMin => prepTimeMin + cookTimeMin;
 
@@ -72,7 +144,7 @@ class Recipe {
   List<String> get tags {
     final out = <String>[];
     if (isGenerated) {
-      out.add('AI Invented');
+      out.add('System-composed');
     }
     if (protein >= 20) {
       out.add('High protein');
@@ -102,8 +174,12 @@ class Recipe {
     return int.tryParse('$v') ?? 0;
   }
 
+  static List<String> _strings(dynamic v) =>
+      v is List ? v.map((e) => '$e').toList() : const [];
+
   factory Recipe.fromJson(Map<String, dynamic> json) {
     final noveltyMap = json['novelty'] is Map ? (json['novelty'] as Map<String, dynamic>) : null;
+    final review = json['Review'] is Map ? json['Review'] as Map : const {};
     return Recipe(
       id: json['Recipe_ID'] as String? ?? '',
       name: json['Recipe_Name'] as String? ?? 'Unnamed recipe',
@@ -128,6 +204,17 @@ class Recipe {
       isGenerated: json['is_generated'] as bool? ?? false,
       noveltyScorePercent: noveltyMap != null ? (noveltyMap['novelty_score_percent'] as num?)?.toInt() : null,
       inspirationRecipe: noveltyMap != null ? noveltyMap['closest_inspiration'] as String? : null,
+      allergens: _strings(json['Allergens']),
+      dishFamily: json['Dish_Family'] as String? ?? 'other',
+      reviewStatus: review['status'] as String? ?? 'pending',
+      reviewer: review['reviewer'] as String?,
+      reviewedAt: review['reviewed_at'] as String?,
+      origin: json['Origin'] as String? ??
+          ((json['is_generated'] as bool? ?? false) ? 'composed' : 'curated'),
+      nutritionConfidence: json['Nutrition_Confidence'] as String? ?? 'unknown',
+      servingG: _toInt(json['Serving_g']),
+      ingredientsFull: json['Ingredients_Full'] as String?,
+      dataFlags: _strings(json['Data_Flags']),
     );
   }
 
@@ -153,6 +240,18 @@ class Recipe {
         'Image_Url': imageUrl,
         'Cooking_Steps': cookingSteps,
         'is_generated': isGenerated,
+        'Allergens': allergens,
+        'Dish_Family': dishFamily,
+        'Review': {
+          'status': reviewStatus,
+          'reviewer': reviewer,
+          'reviewed_at': reviewedAt,
+        },
+        'Origin': origin,
+        'Nutrition_Confidence': nutritionConfidence,
+        'Serving_g': servingG,
+        'Ingredients_Full': ingredientsFull,
+        'Data_Flags': dataFlags,
         'novelty': {
           'novelty_score_percent': noveltyScorePercent ?? 0,
           'closest_inspiration': inspirationRecipe ?? '',
@@ -175,11 +274,29 @@ class ScoredRecipe {
   final double score;
   final ScoreSource source;
 
+  /// Suggested portion (1.0, 0.75 or 0.5) that fits the meal-slot budget.
+  final double portion;
+
+  /// Plain-language reasons, strongest first (2-3 items).
+  final List<String> reasons;
+
   const ScoredRecipe({
     required this.recipe,
     required this.score,
     required this.source,
+    this.portion = 1.0,
+    this.reasons = const [],
   });
+
+  int get portionKcal => (recipe.calories * portion).round();
+
+  ScoredRecipe copyWith({double? score}) => ScoredRecipe(
+        recipe: recipe,
+        score: score ?? this.score,
+        source: source,
+        portion: portion,
+        reasons: reasons,
+      );
 }
 
 enum ScoreSource {
@@ -198,7 +315,7 @@ extension ScoreSourceLabel on ScoreSource {
 
   String get description => switch (this) {
         ScoreSource.trainedModel =>
-          'Ranked by the trained neural network on the Spice & Scale server.',
+          'Ranked by the trained model on the Spice & Scale server.',
         ScoreSource.localFallback =>
           'Server unreachable - ranked on-device by the rule-based fallback.',
       };

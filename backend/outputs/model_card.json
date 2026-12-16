@@ -1,0 +1,40 @@
+{
+  "model": "Gradient-Boosted Trees",
+  "selection": "highest mean NDCG@10 over GroupKFold folds",
+  "candidates": {
+    "Linear Regression": 0.9609,
+    "Gradient-Boosted Trees": 0.9649,
+    "Neural Network (MLP)": 0.9604
+  },
+  "features": [
+    "age",
+    "bmi",
+    "daily_target_kcal",
+    "weekly_rate_kg",
+    "slot_budget_kcal",
+    "portion",
+    "portion_kcal",
+    "calorie_fit",
+    "protein_per_100kcal",
+    "fibre_per_100kcal",
+    "energy_density",
+    "spice_distance",
+    "total_time_min",
+    "portion_protein_g",
+    "gender",
+    "activity_level",
+    "goal_tier",
+    "dietary_pref",
+    "recipe_diet",
+    "slot",
+    "dish_family",
+    "food_group"
+  ],
+  "label_source": "synthetic",
+  "label_note": "Synthetic programmed labels for pipeline testing only; not evidence of real-world recommendation quality.",
+  "rows": 274565,
+  "users": 1993,
+  "queries": 3986,
+  "cv": "GroupKFold(5) by user",
+  "trained_at": "2026-12-16"
+}

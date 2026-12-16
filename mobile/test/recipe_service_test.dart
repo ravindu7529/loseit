@@ -132,7 +132,7 @@ void main() {
     });
 
     test('baseline score matches the backend formula', () {
-      // calorieFit * 0.7 + min(protein, 40) * 0.75
+      // calorieFit * 100 * 0.7 + min(protein, 40) * 0.75
       final recipe = _fixtures()[1]; // 320 kcal, 32g protein
       const perMeal = 400.0;
       final calorieFit =
@@ -152,7 +152,7 @@ void main() {
       service.dispose();
     });
 
-    test('meal-type filter narrows results but never empties them', () {
+    test('meal-type filter is strict and never relaxes safety', () {
       final service = RecipeService();
 
       final breakfast = service.scoreLocally(
@@ -160,13 +160,59 @@ void main() {
         _fixtures(),
         mealType: 'Breakfast',
       );
+      expect(breakfast, isNotEmpty);
       expect(breakfast.every((s) => s.recipe.mealType == 'Breakfast'), isTrue);
 
-      // 'Snack' matches nothing in the fixtures - falls back to the full
-      // eligible set rather than showing an empty screen.
+      // 'Snack' matches nothing in the fixtures: an empty, honest answer
+      // rather than recipes from another slot.
       final snack =
           service.scoreLocally(_omnivore, _fixtures(), mealType: 'Snack');
-      expect(snack, isNotEmpty);
+      expect(snack, isEmpty);
+      service.dispose();
+    });
+
+    test('allergen tags exclude recipes even when the word is not in the text',
+        () {
+      final service = RecipeService();
+      final hidden = Recipe.fromJson({
+        'Recipe_ID': 'T900',
+        'Recipe_Name': 'Godamba Kottu',
+        'Dietary_Tag': 'Vegan',
+        'Meal_Type': 'Lunch',
+        'Spice_Level': 'Medium',
+        'Calories_kcal': 300,
+        'Protein_g': 10.0,
+        'Key_Ingredients': 'roti, leeks',
+        'Allergens': ['gluten'],
+      });
+      final p = _omnivore.copyWith(allergies: 'wheat');
+      final ids = service
+          .scoreLocally(p, [..._fixtures(), hidden], topN: 20)
+          .map((s) => s.recipe.id);
+      expect(ids, isNot(contains('T900')));
+      expect(p.allowsRecipe(hidden), isFalse);
+      expect(_omnivore.allowsRecipe(hidden), isTrue);
+      service.dispose();
+    });
+
+    test('oversized recipes get a smaller portion or are excluded', () {
+      final service = RecipeService();
+      final budget = _vegan.mealTarget('Lunch');
+      Recipe big(String id, double kcal) => Recipe.fromJson({
+            'Recipe_ID': id,
+            'Recipe_Name': 'Big $id',
+            'Dietary_Tag': 'Vegan',
+            'Meal_Type': 'Lunch',
+            'Spice_Level': 'Medium',
+            'Calories_kcal': kcal,
+          });
+      final result = service.scoreLocally(
+          _vegan, [big('H', budget * 1.6), big('X', budget * 3)],
+          mealType: 'Lunch');
+      expect(result.map((s) => s.recipe.id), ['H']);
+      expect(result.single.portion, 0.5);
+      expect(result.single.portionKcal, lessThanOrEqualTo(budget * 1.15));
+      expect(result.single.reasons.first, contains('½ portion'));
       service.dispose();
     });
 
@@ -188,7 +234,12 @@ void main() {
             'source': 'trained-model-api',
             'daily_calorie_target': 2100,
             'recommendations': [
-              {'recipe_id': 'T002', 'predicted_score': 88.4},
+              {
+                'recipe_id': 'T002',
+                'predicted_score': 88.4,
+                'portion': 0.75,
+                'reasons': ['Fits your dinner budget', 'High in protein'],
+              },
               {'recipe_id': 'T001', 'predicted_score': 71.2},
             ],
           }),
@@ -207,6 +258,8 @@ void main() {
       expect(scored.items.length, 2);
       expect(scored.items.first.recipe.id, 'T002');
       expect(scored.items.first.score, closeTo(88.4, 0.001));
+      expect(scored.items.first.portion, 0.75);
+      expect(scored.items.first.reasons, hasLength(2));
       service.dispose();
     });
 

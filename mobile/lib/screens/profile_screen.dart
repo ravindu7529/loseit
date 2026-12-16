@@ -1,8 +1,11 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../models/recipe.dart';
+import '../services/energy_planner.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
@@ -61,8 +64,9 @@ class ProfileScreen extends StatelessWidget {
                           ),
                           shape: BoxShape.circle,
                           border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.3),
-                              width: 2),
+                            color: Colors.white.withValues(alpha: 0.3),
+                            width: 2,
+                          ),
                         ),
                         alignment: Alignment.center,
                         child: Text(
@@ -149,27 +153,48 @@ class ProfileScreen extends StatelessWidget {
                             label: const Text('Edit'),
                             style: TextButton.styleFrom(
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 10, vertical: 4),
+                                horizontal: 10,
+                                vertical: 4,
+                              ),
                               minimumSize: Size.zero,
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
                           ),
                         ],
                       ),
-                      _PlanRow('Daily calorie target',
-                          '${p.dailyCalorieTarget.round()} kcal'),
-                      _PlanRow('Per main meal',
-                          '${p.perMealTarget.round()} kcal'),
-                      _PlanRow('BMR (Mifflin-St Jeor)',
-                          '${p.bmr.round()} kcal'),
-                      _PlanRow('Maintenance (TDEE)',
-                          '${p.maintenanceCalories.round()} kcal'),
                       _PlanRow(
-                          'Protein / carbs / fat',
-                          '${p.proteinTargetG.round()} / '
-                              '${p.carbsTargetG.round()} / '
-                              '${p.fatTargetG.round()} g',
-                          isLast: true),
+                        'Daily calorie target',
+                        '${p.dailyCalorieTarget.round()} kcal',
+                      ),
+                      _PlanRow(
+                        'Pace',
+                        '${state.plan.tierLabel} · ${state.plan.weeklyRateKg.toStringAsFixed(2)} kg/week',
+                      ),
+                      _PlanRow(
+                        'Goal date',
+                        EnergyPlanner.iso(state.plan.effectiveGoalDate),
+                      ),
+                      _PlanRow(
+                        'Meal budgets',
+                        state.plan.mealTargetsKcal.entries
+                            .map((e) => '${e.key[0]} ${e.value}')
+                            .join(' · '),
+                      ),
+                      _PlanRow(
+                        'BMR (Mifflin-St Jeor)',
+                        '${p.bmr.round()} kcal',
+                      ),
+                      _PlanRow(
+                        'Maintenance (TDEE)',
+                        '${p.maintenanceCalories.round()} kcal',
+                      ),
+                      _PlanRow(
+                        'Protein / carbs / fat',
+                        '${p.proteinTargetG.round()} / '
+                            '${p.carbsTargetG.round()} / '
+                            '${p.fatTargetG.round()} g',
+                        isLast: true,
+                      ),
                     ],
                   ),
                 ),
@@ -182,18 +207,28 @@ class ProfileScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       _PlanRow('Height', '${p.heightCm.round()} cm'),
-                      _PlanRow('Current weight',
-                          '${state.latestWeight.toStringAsFixed(1)} kg'),
-                      _PlanRow('Target weight',
-                          '${p.targetWeightKg.toStringAsFixed(1)} kg'),
-                      _PlanRow('BMI',
-                          '${p.bmi.toStringAsFixed(1)} (${p.bmiCategory})'),
+                      _PlanRow(
+                        'Current weight',
+                        '${state.latestWeight.toStringAsFixed(1)} kg',
+                      ),
+                      _PlanRow(
+                        'Target weight',
+                        '${p.targetWeightKg.toStringAsFixed(1)} kg',
+                      ),
+                      _PlanRow(
+                        'BMI',
+                        '${p.bmi.toStringAsFixed(1)} (${p.bmiCategory})',
+                      ),
                       _PlanRow('Activity level', p.activityLevel),
-                      _PlanRow('Allergies / Avoided',
-                          p.allergies.isEmpty ? 'None set' : p.allergies),
-                      _PlanRow('Time to goal',
-                          '${p.estimatedWeeksToGoal} weeks',
-                          isLast: true),
+                      _PlanRow(
+                        'Allergies / Avoided',
+                        p.allergies.isEmpty ? 'None set' : p.allergies,
+                      ),
+                      _PlanRow(
+                        'Time to goal',
+                        '${p.estimatedWeeksToGoal} weeks (by ${EnergyPlanner.iso(state.plan.effectiveGoalDate)})',
+                        isLast: true,
+                      ),
                     ],
                   ),
                 ),
@@ -230,7 +265,8 @@ class ProfileScreen extends StatelessWidget {
                           backgroundColor: AppColors.background,
                           shape: const RoundedRectangleBorder(
                             borderRadius: BorderRadius.vertical(
-                                top: Radius.circular(24)),
+                              top: Radius.circular(24),
+                            ),
                           ),
                           builder: (_) => const _FavouritesSheet(),
                         ),
@@ -245,7 +281,8 @@ class ProfileScreen extends StatelessWidget {
                             : 'Offline assistant',
                         onTap: () => Navigator.of(context).push(
                           MaterialPageRoute(
-                              builder: (_) => const SettingsScreen()),
+                            builder: (_) => const SettingsScreen(),
+                          ),
                         ),
                       ),
                     ],
@@ -261,28 +298,34 @@ class ProfileScreen extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          const Icon(Icons.psychology_outlined,
-                              size: 20, color: AppColors.primary),
+                          const Icon(
+                            Icons.psychology_outlined,
+                            size: 20,
+                            color: AppColors.primary,
+                          ),
                           const SizedBox(width: 9),
-                          Text('How recommendations work',
-                              style:
-                                  Theme.of(context).textTheme.titleMedium),
+                          Text(
+                            'How recommendations work',
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
                         ],
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        'Your profile is turned into a calorie target using the '
-                        'Mifflin-St Jeor equation with a 500 kcal deficit. Recipes '
-                        'outside your dietary preference are removed by a hard '
-                        'filter that the model never sees. The remaining recipes '
-                        'are ranked by a neural network trained on 528,801 '
-                        'synthetic user-recipe pairs. If the server is '
-                        'unreachable, the app falls back to a simpler on-device '
-                        'rule and tells you it has done so.',
+                        'Your goal weight and goal date are turned into a daily '
+                        'target (Mifflin-St Jeor energy needs, never below the safe '
+                        'minimum or faster than 1 kg a week) and split across your '
+                        'meals. Recipes that break your diet, contain an allergen '
+                        'you listed or cannot fit a meal budget even at half a '
+                        'portion are removed by hard rules the model never sees. '
+                        'The rest are ranked by a model trained on synthetic '
+                        'profiles while expert ratings are being collected. If the '
+                        'server is unreachable, the app ranks with the same rules '
+                        'on-device and tells you it has done so.',
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              height: 1.55,
-                              color: AppColors.primaryDeep,
-                            ),
+                          height: 1.55,
+                          color: AppColors.primaryDeep,
+                        ),
                       ),
                     ],
                   ),
@@ -339,10 +382,9 @@ class _SnapshotBar extends StatelessWidget {
               children: [
                 Text(
                   "Today's intake",
-                  style: Theme.of(context)
-                      .textTheme
-                      .labelSmall
-                      ?.copyWith(letterSpacing: 0.8),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.labelSmall?.copyWith(letterSpacing: 0.8),
                 ),
                 const SizedBox(height: 4),
                 Row(
@@ -401,9 +443,10 @@ class _SnapshotBar extends StatelessWidget {
               Text(
                 overBudget ? 'budget' : 'kcal left',
                 style: const TextStyle(
-                    fontSize: 11,
-                    color: AppColors.textMuted,
-                    fontWeight: FontWeight.w600),
+                  fontSize: 11,
+                  color: AppColors.textMuted,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ],
           ),
@@ -428,9 +471,9 @@ class _SectionLabel extends StatelessWidget {
       child: Text(
         label,
         style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              letterSpacing: 1.2,
-              color: AppColors.textMuted,
-            ),
+          letterSpacing: 1.2,
+          color: AppColors.textMuted,
+        ),
       ),
     );
   }
@@ -452,7 +495,9 @@ class _WhitePill extends StatelessWidget {
         color: Colors.white.withValues(alpha: 0.18),
         borderRadius: AppRadius.pill,
         border: Border.all(
-            color: Colors.white.withValues(alpha: 0.3), width: 0.8),
+          color: Colors.white.withValues(alpha: 0.3),
+          width: 0.8,
+        ),
       ),
       child: Text(
         label,
@@ -485,8 +530,7 @@ class _PlanRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            child: Text(label,
-                style: Theme.of(context).textTheme.bodyMedium),
+            child: Text(label, style: Theme.of(context).textTheme.bodyMedium),
           ),
           const SizedBox(width: 12),
           Flexible(
@@ -527,8 +571,7 @@ class _LinkTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      contentPadding:
-          const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
       leading: Container(
         width: 42,
         height: 42,
@@ -546,10 +589,11 @@ class _LinkTile extends StatelessWidget {
           color: AppColors.textPrimary,
         ),
       ),
-      subtitle: Text(subtitle,
-          style: Theme.of(context).textTheme.bodyMedium),
-      trailing: const Icon(Icons.chevron_right_rounded,
-          color: AppColors.textMuted),
+      subtitle: Text(subtitle, style: Theme.of(context).textTheme.bodyMedium),
+      trailing: const Icon(
+        Icons.chevron_right_rounded,
+        color: AppColors.textMuted,
+      ),
       onTap: () {
         HapticFeedback.lightImpact();
         onTap();
@@ -591,8 +635,10 @@ class _FavouritesSheet extends StatelessWidget {
             child: Row(
               children: [
                 Expanded(
-                  child: Text('Favourites',
-                      style: Theme.of(context).textTheme.headlineMedium),
+                  child: Text(
+                    'Favourites',
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
                 ),
                 Pill('${favourites.length} saved'),
               ],
@@ -614,7 +660,9 @@ class _FavouritesSheet extends StatelessWidget {
                       final r = favourites[i];
                       return AppCard(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 14, vertical: 12),
+                          horizontal: 14,
+                          vertical: 12,
+                        ),
                         onTap: () => Navigator.of(context).push(
                           MaterialPageRoute(
                             builder: (_) => RecipeDetailsScreen(recipe: r),
@@ -650,16 +698,18 @@ class _FavouritesSheet extends StatelessWidget {
                                   Text(
                                     '${r.calories} kcal  •  '
                                     '${r.protein.toStringAsFixed(0)}g protein',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodyMedium,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.bodyMedium,
                                   ),
                                 ],
                               ),
                             ),
                             IconButton(
-                              icon: const Icon(Icons.favorite,
-                                  color: AppColors.accent),
+                              icon: const Icon(
+                                Icons.favorite,
+                                color: AppColors.accent,
+                              ),
                               tooltip: 'Remove from favourites',
                               onPressed: () {
                                 HapticFeedback.lightImpact();
@@ -691,8 +741,9 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  late final TextEditingController _baseUrl =
-      TextEditingController(text: context.read<AppState>().apiBaseUrl);
+  late final TextEditingController _baseUrl = TextEditingController(
+    text: context.read<AppState>().apiBaseUrl,
+  );
   final _apiKey = TextEditingController();
   bool _obscureKey = true;
 
@@ -712,11 +763,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
         children: [
-          Text('Recommendation backend',
-              style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            'Recommendation backend',
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           const SizedBox(height: 6),
           Text(
-            'Where the trained neural network is served from. Leave the '
+            'Where the trained model is served from. Leave the '
             'default for a local run; the app falls back to on-device '
             'scoring if this is unreachable.',
             style: Theme.of(context).textTheme.bodyMedium,
@@ -748,7 +801,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           state.scoreSource == ScoreSource.trainedModel
                               ? 'Connected to the trained-model API'
                               : 'Saved - server still unreachable, using '
-                                  'on-device scoring',
+                                    'on-device scoring',
                         ),
                       ),
                     );
@@ -765,8 +818,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           const SizedBox(height: 28),
 
-          Text('AI Assistant',
-              style: Theme.of(context).textTheme.titleLarge),
+          Text('AI Assistant', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 6),
           Text(
             'The assistant works offline using the bundled recipe dataset. '
@@ -786,11 +838,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
               hintText: 'sk-ant-...',
               prefixIcon: const Icon(Icons.key_outlined),
               suffixIcon: IconButton(
-                icon: Icon(_obscureKey
-                    ? Icons.visibility_off_outlined
-                    : Icons.visibility_outlined),
-                onPressed: () =>
-                    setState(() => _obscureKey = !_obscureKey),
+                icon: Icon(
+                  _obscureKey
+                      ? Icons.visibility_off_outlined
+                      : Icons.visibility_outlined,
+                ),
+                onPressed: () => setState(() => _obscureKey = !_obscureKey),
               ),
             ),
           ),
@@ -806,9 +859,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     state.setAssistantApiKey(_apiKey.text);
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text(_apiKey.text.trim().isEmpty
-                            ? 'Cleared - using the offline assistant'
-                            : 'Claude enabled for this session'),
+                        content: Text(
+                          _apiKey.text.trim().isEmpty
+                              ? 'Cleared - using the offline assistant'
+                              : 'Claude enabled for this session',
+                        ),
                       ),
                     );
                   },
@@ -834,17 +889,47 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
           const Divider(),
           const SizedBox(height: 16),
-          Text('Data', style: Theme.of(context).textTheme.titleLarge),
+          Text('Your data', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 6),
           Text(
-            'Meals, weigh-ins, favourites and chat history are stored on '
-            'this device only.',
+            state.isGuest
+                ? 'As a guest, everything is stored on this device only.'
+                : 'Your data is stored on this device and, for your account, '
+                      'on the Spice & Scale server so it follows you between '
+                      'devices. Only you can access it.',
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           const SizedBox(height: 14),
           OutlinedButton.icon(
+            key: const ValueKey('export_data'),
+            icon: const Icon(Icons.download_rounded),
+            label: const Text('Export my data'),
+            onPressed: () async {
+              final data = await state.exportMyData();
+              await Clipboard.setData(
+                ClipboardData(
+                  text: const JsonEncoder.withIndent('  ').convert(data),
+                ),
+              );
+              if (!context.mounted) return;
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text(
+                    'All your data was copied to the clipboard as JSON.',
+                  ),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            key: const ValueKey('delete_account'),
             icon: const Icon(Icons.delete_outline_rounded),
-            label: const Text('Reset all data'),
+            label: Text(
+              state.isGuest
+                  ? 'Delete all my data'
+                  : 'Delete my account and data',
+            ),
             style: OutlinedButton.styleFrom(
               foregroundColor: AppColors.danger,
               side: const BorderSide(color: AppColors.danger, width: 1.4),
@@ -853,32 +938,43 @@ class _SettingsScreenState extends State<SettingsScreen> {
               final confirmed = await showDialog<bool>(
                 context: context,
                 builder: (dialogContext) => AlertDialog(
-                  title: const Text('Reset all data?'),
-                  content: const Text(
-                    'This permanently deletes your profile, logged meals, '
-                    'weigh-ins, favourites and chat history on this device. '
+                  title: const Text('Delete everything?'),
+                  content: Text(
+                    'This permanently deletes your profile, plan, logged meals, '
+                    'weigh-ins, favourites and chat history'
+                    '${state.isGuest ? ' on this device' : ', on this device and on the server, and closes your account'}. '
                     'It cannot be undone.',
                   ),
                   actions: [
                     TextButton(
-                      onPressed: () =>
-                          Navigator.of(dialogContext).pop(false),
+                      onPressed: () => Navigator.of(dialogContext).pop(false),
                       child: const Text('Cancel'),
                     ),
                     TextButton(
+                      key: const ValueKey('confirm_delete'),
                       style: TextButton.styleFrom(
                         foregroundColor: AppColors.danger,
                       ),
-                      onPressed: () =>
-                          Navigator.of(dialogContext).pop(true),
-                      child: const Text('Reset everything'),
+                      onPressed: () => Navigator.of(dialogContext).pop(true),
+                      child: const Text('Delete permanently'),
                     ),
                   ],
                 ),
               );
               if (confirmed != true || !context.mounted) return;
-              await state.resetAllData();
+              final ok = await state.deleteAccount();
               if (!context.mounted) return;
+              if (!ok) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text(
+                      'The server could not be reached, so nothing '
+                      'was deleted. Please try again when you are online.',
+                    ),
+                  ),
+                );
+                return;
+              }
               Navigator.of(context).popUntil((r) => r.isFirst);
             },
           ),

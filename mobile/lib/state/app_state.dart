@@ -143,6 +143,7 @@ class AppState extends ChangeNotifier {
       _signedIn = await _storage.isSignedIn();
       _isGuest = await _storage.isGuest();
       _userId = await _storage.loadCurrentUserId();
+      _auth.token = await _storage.loadToken();
 
       if (_signedIn && _userId != null && _userId!.isNotEmpty) {
         // Load user-scoped data
@@ -323,6 +324,8 @@ class AppState extends ChangeNotifier {
 
       // 2. Set new user state
       _userId = result.userId;
+      _auth.token = result.token;
+      await _storage.saveToken(result.token);
       _isGuest = false;
       _signedIn = true;
       _onboarded = false;
@@ -377,6 +380,8 @@ class AppState extends ChangeNotifier {
 
       // 2. Set active user identifiers
       _userId = result.userId;
+      _auth.token = result.token;
+      await _storage.saveToken(result.token);
       _isGuest = false;
       _signedIn = true;
 
@@ -505,6 +510,7 @@ class AppState extends ChangeNotifier {
 
     // Clear active session pointers (does NOT delete user's historical data)
     await _storage.clearSession();
+    _auth.token = null;
 
     _userId = null;
     _isGuest = false;
@@ -900,9 +906,40 @@ class AppState extends ChangeNotifier {
 
   // -------------------- reset --------------------
 
+  /// Everything the app holds about the user, for the "Export my data"
+  /// action: the server copy for registered users plus the on-device copy.
+  Future<Map<String, dynamic>> exportMyData() async {
+    final uid = _userId;
+    final server = (uid != null && !_isGuest) ? await _auth.exportUserData(uid) : null;
+    return {
+      'exported_at': DateTime.now().toUtc().toIso8601String(),
+      'on_device': {
+        'profile': _profile.toJson(),
+        'meal_logs': _meals.map((m) => m.toJson()).toList(),
+        'weight_logs': _weights.map((w) => w.toJson()).toList(),
+        'favourites': _favourites.toList(),
+      },
+      'server': ?server,
+    };
+  }
+
+  /// Deletes the account on the server (registered users) and every local
+  /// record. Returns false if the server refused, in which case nothing
+  /// local is removed so the user can retry.
+  Future<bool> deleteAccount() async {
+    final uid = _userId;
+    if (uid != null && !_isGuest && !uid.startsWith('guest')) {
+      final ok = await _auth.deleteAccount(uid);
+      if (!ok) return false;
+    }
+    await resetAllData();
+    return true;
+  }
+
   Future<void> resetAllData() async {
     await _storage.clearAll();
     await _storage.clearSession();
+    _auth.token = null;
     _userId = null;
     _profile = UserProfile.initial();
     _onboarded = false;

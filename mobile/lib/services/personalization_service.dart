@@ -166,11 +166,7 @@ class PersonalizationService {
           proteinFit * 0.10;
 
       final appliedBoost = rawBoost * _maxBoost * confidence;
-      return ScoredRecipe(
-        recipe: r,
-        score: sr.score + appliedBoost,
-        source: sr.source,
-      );
+      return sr.copyWith(score: sr.score + appliedBoost);
     }).toList()
       ..sort((a, b) => b.score.compareTo(a.score));
 

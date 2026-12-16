@@ -22,6 +22,7 @@ backend/generative/outputs/final_model/*.bin
 
 # Local user data (emails / password hashes)
 backend/data/loseit_local_db.json
+backend/data/.token_secret
 
 # OS
 .DS_Store

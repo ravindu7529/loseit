@@ -624,3 +624,32 @@ class TierBadge extends StatelessWidget {
     );
   }
 }
+
+/// Where a recipe's content comes from. Approval is only ever shown when a
+/// named reviewer approved the recipe (see backend/tools/nutritionist_review.py).
+class ProvenanceBadge extends StatelessWidget {
+  const ProvenanceBadge({super.key, required this.recipe, this.dense = true});
+
+  final Recipe recipe;
+  final bool dense;
+
+  @override
+  Widget build(BuildContext context) {
+    final (IconData icon, Color bg, Color fg) = recipe.isComposed
+        ? (Icons.auto_awesome, const Color(0xFFEDE7F6), const Color(0xFF4527A0))
+        : recipe.isApproved
+            ? (Icons.verified_rounded, AppColors.mintSoft, AppColors.primaryDeep)
+            : (Icons.hourglass_bottom_rounded, const Color(0xFFF3EFE6),
+                AppColors.textSecondary);
+    return Tooltip(
+      message: recipe.isComposed
+          ? 'Composed by the system from approved ingredients. Not reviewed by a nutritionist.'
+          : recipe.isApproved
+              ? 'Approved by ${recipe.reviewer ?? 'a nutritionist'}'
+                  '${recipe.reviewedAt != null ? ' on ${recipe.reviewedAt}' : ''}.'
+              : 'Nutrition computed from ingredients; awaiting nutritionist review.',
+      child: Pill(recipe.provenanceLabel,
+          icon: icon, background: bg, foreground: fg, dense: dense),
+    );
+  }
+}
