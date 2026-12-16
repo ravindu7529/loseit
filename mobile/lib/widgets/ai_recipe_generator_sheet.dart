@@ -1,13 +1,14 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../screens/recipe_details_screen.dart';
 import '../state/app_state.dart';
-import '../theme/app_theme.dart';
+import 'common.dart';
 
-/// Interactive modal studio to generate custom Sri Lankan recipes with Generative AI.
+/// Bottom-sheet studio for composing a custom Sri Lankan recipe.
 class AiRecipeGeneratorSheet extends StatefulWidget {
   const AiRecipeGeneratorSheet({super.key});
 
@@ -15,7 +16,8 @@ class AiRecipeGeneratorSheet extends StatefulWidget {
     return showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.transparent,
+      useSafeArea: true,
+      showDragHandle: false,
       builder: (_) => const AiRecipeGeneratorSheet(),
     );
   }
@@ -35,87 +37,89 @@ class _AiRecipeGeneratorSheetState extends State<AiRecipeGeneratorSheet> {
   Timer? _loadingTimer;
 
   static const List<String> _loadingMessages = [
-    'Infusing authentic Ceylon spices & herbs...',
-    'Calibrating coconut & oil ratios for your target...',
-    'Calculating precise macro split and calories...',
-    'Structuring step-by-step cooking method...',
+    'Choosing Sri Lankan spices and herbs...',
+    'Balancing coconut and oil for your target...',
+    'Calculating calories and macros...',
+    'Writing the cooking method...',
   ];
 
   static const List<String> _quickIngredients = [
-    '🍗 Chicken',
-    '🐟 Fresh Fish / Tuna',
-    '🥥 Coconut Milk',
-    '🥦 Gotukola / Greens',
-    '🍲 Dhal / Parippu',
-    '🌶️ Spicy Kochchi & Miris',
-    '🫚 Garlic & Ginger',
-    '🌿 Curry Leaves (Karapincha)',
-    '🥚 Eggs',
-    '🍠 Sweet Potato / Manioc',
-    '🧀 Tofu / Soya',
-    '🍅 Tomato & Capsicum',
+    'Chicken',
+    'Fish / tuna',
+    'Coconut milk',
+    'Gotukola / greens',
+    'Dhal / parippu',
+    'Kochchi & miris',
+    'Garlic & ginger',
+    'Curry leaves (karapincha)',
+    'Eggs',
+    'Sweet potato / manioc',
+    'Tofu / soya',
+    'Tomato & capsicum',
   ];
 
   static const List<String> _vibes = [
-    '💪 High Protein',
-    '🥗 Low Calorie',
-    '⏱️ Quick (<20 min)',
-    '🌶️ Extra Spicy',
-    '🥥 Mild & Creamy',
-    '🩺 Low GI / Diabetic Friendly',
+    'High protein',
+    'Low calorie',
+    'Quick (<20 min)',
+    'Extra spicy',
+    'Mild & creamy',
+    'Low GI / diabetic friendly',
   ];
 
   static const List<Map<String, String>> _inspirationCards = [
     {
-      'title': 'High-Protein Spicy Kottu',
-      'subtitle': 'Shredded rotti with lean chicken, eggs, leeks & crushed black pepper',
-      'prompt': 'Spicy Chicken Kottu with extra eggs, shredded carrots, leeks and low oil',
+      'title': 'High-protein spicy kottu',
+      'subtitle':
+          'Shredded rotti with lean chicken, eggs, leeks & black pepper',
+      'prompt':
+          'Spicy Chicken Kottu with extra eggs, shredded carrots, leeks and low oil',
       'meal': 'Dinner',
-      'icon': '🌶️',
+      'group': 'Short Eats',
     },
     {
-      'title': 'Creamy Cashew & Bean Curry',
-      'subtitle': 'Tender raw cashews simmered with green beans in golden coconut milk',
-      'prompt': 'Creamy Cashew and Green Bean Kiri Hodi with turmeric and fenugreek',
+      'title': 'Creamy cashew & bean curry',
+      'subtitle': 'Raw cashews simmered with green beans in coconut milk',
+      'prompt':
+          'Creamy Cashew and Green Bean Kiri Hodi with turmeric and fenugreek',
       'meal': 'Lunch',
-      'icon': '🥥',
+      'group': 'Rice & Curry',
     },
     {
-      'title': 'Devilled Seer Fish Bowl',
-      'subtitle': 'Stir-fried seer fish cubes with capsicum, tomatoes & tangy chili sauce',
-      'prompt': 'Devilled Seer Fish with crispy capsicum, red onions and chili paste',
+      'title': 'Devilled seer fish bowl',
+      'subtitle': 'Seer fish with capsicum, tomatoes & tangy chilli sauce',
+      'prompt':
+          'Devilled Seer Fish with crispy capsicum, red onions and chili paste',
       'meal': 'Dinner',
-      'icon': '🐟',
+      'group': 'Seafood',
     },
     {
-      'title': 'Low-Cal Polos Jackfruit Curry',
-      'subtitle': 'Village style tender baby jackfruit infused with roasted curry powder',
-      'prompt': 'Low-calorie Village Style Polos Curry with roasted spices and minimal coconut milk',
+      'title': 'Low-cal polos jackfruit curry',
+      'subtitle': 'Village-style baby jackfruit with roasted curry powder',
+      'prompt':
+          'Low-calorie Village Style Polos Curry with roasted spices and minimal coconut milk',
       'meal': 'Lunch',
-      'icon': '🍲',
+      'group': 'Vegetables',
     },
     {
-      'title': 'Fresh Gotukola & Dhal Mallung',
-      'subtitle': 'Finely sliced pennywort with tempered yellow lentils & fresh coconut',
-      'prompt': 'Crisp Gotukola Mallung tossed with tempered red dhal and lime juice',
+      'title': 'Gotukola & dhal mallung',
+      'subtitle': 'Sliced pennywort with tempered lentils & fresh coconut',
+      'prompt':
+          'Crisp Gotukola Mallung tossed with tempered red dhal and lime juice',
       'meal': 'Lunch',
-      'icon': '🥗',
+      'group': 'Leafy Greens',
     },
     {
-      'title': 'Healthy Kithul Chia Custard',
-      'subtitle': 'Natural kithul treacle infused with coconut milk & chia seeds',
-      'prompt': 'Healthy Kithul Treacle and Chia Seed Coconut Pudding with crushed cardamom',
+      'title': 'Kithul chia custard',
+      'subtitle': 'Kithul treacle with coconut milk & chia seeds',
+      'prompt':
+          'Healthy Kithul Treacle and Chia Seed Coconut Pudding with crushed cardamom',
       'meal': 'Snack',
-      'icon': '🍯',
+      'group': 'Dessert',
     },
   ];
 
-  static const List<Map<String, String>> _meals = [
-    {'name': 'Breakfast', 'icon': '🌅'},
-    {'name': 'Lunch', 'icon': '☀️'},
-    {'name': 'Dinner', 'icon': '🌙'},
-    {'name': 'Snack', 'icon': '☕'},
-  ];
+  static const List<String> _meals = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
 
   @override
   void dispose() {
@@ -162,7 +166,8 @@ class _AiRecipeGeneratorSheetState extends State<AiRecipeGeneratorSheet> {
         _selectedVibe = vibe;
         final cleanVibe = vibe.replaceAll(RegExp(r'^[^\w]+'), '').trim();
         final current = _controller.text.trim();
-        if (current.isNotEmpty && !current.toLowerCase().contains(cleanVibe.toLowerCase())) {
+        if (current.isNotEmpty &&
+            !current.toLowerCase().contains(cleanVibe.toLowerCase())) {
           _controller.text = '$current ($cleanVibe)';
         }
       }
@@ -174,7 +179,9 @@ class _AiRecipeGeneratorSheetState extends State<AiRecipeGeneratorSheet> {
     if (clean.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Please describe your craving or select some ingredients first.'),
+          content: Text(
+            'Please describe your craving or select some ingredients first.',
+          ),
           duration: Duration(seconds: 2),
         ),
       );
@@ -208,7 +215,8 @@ class _AiRecipeGeneratorSheetState extends State<AiRecipeGeneratorSheet> {
       );
     } else {
       setState(() {
-        _error = state.generationError ??
+        _error =
+            state.generationError ??
             'Could not connect to backend generator. Please ensure the server is active.';
       });
     }
@@ -216,599 +224,317 @@ class _AiRecipeGeneratorSheetState extends State<AiRecipeGeneratorSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final bottomInset = MediaQuery.of(context).viewInsets.bottom;
     final state = context.watch<AppState>();
     final profile = state.profile;
+    final t = context.type;
+    final p = context.palette;
+    final insets = MediaQuery.viewInsetsOf(context).bottom;
+    final bottom = MediaQuery.viewPaddingOf(context).bottom;
 
-    return Container(
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.of(context).size.height * 0.92,
-      ),
-      margin: const EdgeInsets.only(top: 40),
-      decoration: const BoxDecoration(
-        color: AppColors.background,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-        boxShadow: AppShadows.floating,
-      ),
-      child: SafeArea(
-        top: false,
+    return Padding(
+      padding: EdgeInsets.only(bottom: insets),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * 0.92,
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Handle bar
-            const SizedBox(height: 12),
-            Center(
-              child: Container(
-                width: 44,
-                height: 4.5,
-                decoration: BoxDecoration(
-                  color: AppColors.border,
-                  borderRadius: BorderRadius.circular(3),
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-
-            // Top Header Bar
+            const SheetHandle(),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              padding: const EdgeInsets.fromLTRB(
+                Space.screen,
+                Space.s8,
+                Space.s12,
+                Space.s8,
+              ),
               child: Row(
                 children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [AppColors.primary, AppColors.primaryLight],
-                      ),
-                      borderRadius: BorderRadius.circular(14),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.primary.withValues(alpha: 0.25),
-                          blurRadius: 10,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
-                    ),
-                    child: const Icon(
-                      Icons.auto_awesome_rounded,
-                      color: AppColors.mint,
-                      size: 24,
-                    ),
-                  ),
-                  const SizedBox(width: 14),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          'AI Recipe Generator',
-                          style: TextStyle(
-                            fontFamily: AppTheme.fontFamily,
-                            fontSize: 19,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.primaryDeep,
-                            letterSpacing: -0.3,
-                          ),
+                        Semantics(
+                          header: true,
+                          child: Text('AI Recipe Generator', style: t.title),
                         ),
-                        const SizedBox(height: 2),
-                        const Text(
-                          'Craft custom Sri Lankan meals fitted to your calories',
-                          style: TextStyle(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.textSecondary,
-                          ),
+                        const SizedBox(height: Space.s2),
+                        Text(
+                          'Sri Lankan meals fitted to your calories',
+                          style: t.caption,
                         ),
                       ],
                     ),
                   ),
-                  IconButton(
-                    style: IconButton.styleFrom(
-                      backgroundColor: AppColors.surfaceMuted,
-                      shape: const CircleBorder(),
-                    ),
-                    icon: const Icon(Icons.close_rounded, size: 20, color: AppColors.textSecondary),
-                    onPressed: _loading ? null : () => Navigator.of(context).pop(),
+                  CircleIconButton(
+                    icon: AppIcons.close,
+                    tooltip: 'Close',
+                    background: p.surfaceMuted,
+                    onPressed: _loading
+                        ? null
+                        : () => Navigator.of(context).pop(),
                   ),
                 ],
               ),
             ),
-
-            const Divider(height: 1, color: AppColors.border),
-
-            // Scrollable Content
             Flexible(
               child: SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
-                padding: EdgeInsets.fromLTRB(20, 16, 20, 20 + bottomInset),
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                padding: const EdgeInsets.fromLTRB(
+                  Space.screen,
+                  Space.s12,
+                  Space.screen,
+                  Space.s16,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Profile Safety / Avoidance Badge
-                    if (profile.allergies.isNotEmpty || profile.dietaryPref.isNotEmpty) ...[
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                        decoration: BoxDecoration(
-                          color: AppColors.mintSoft,
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: AppColors.mint),
-                        ),
-                        child: Row(
-                          children: [
-                            const Icon(Icons.shield_rounded, size: 18, color: AppColors.primary),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(
-                                profile.allergies.isNotEmpty
-                                    ? 'Respecting avoidances: ${profile.allergies}'
-                                    : 'Tailored for ${profile.dietaryPref} diet',
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.primaryDeep,
-                                ),
-                              ),
-                            ),
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: const Text(
-                                'AUTO-SYNCED',
-                                style: TextStyle(
-                                  fontSize: 9.5,
-                                  fontWeight: FontWeight.w800,
-                                  color: AppColors.primary,
-                                  letterSpacing: 0.5,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
+                    if (profile.allergies.isNotEmpty ||
+                        profile.dietaryPref.isNotEmpty) ...[
+                      NoticeBanner(
+                        icon: AppIcons.shield,
+                        tone: Tone.success,
+                        message: profile.allergies.isNotEmpty
+                            ? 'Avoiding: ${profile.allergies}'
+                            : 'Tailored for a ${profile.dietaryPref} diet',
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: Space.s20),
                     ],
-
-                    // Prompt Input Field
-                    const Text(
+                    Text(
                       'What would you like to eat?',
-                      style: TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primaryDeep,
-                      ),
+                      style: t.labelSecondary,
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: Space.s8),
                     TextField(
                       controller: _controller,
                       focusNode: _focusNode,
                       enabled: !_loading,
                       maxLines: 3,
-                      style: const TextStyle(
-                        fontSize: 14.5,
-                        color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w500,
-                      ),
+                      minLines: 2,
+                      style: t.body,
                       decoration: InputDecoration(
-                        hintText: 'e.g., Spicy chicken kottu with less oil, or pol sambol with boiled manioc & eggs...',
-                        hintStyle: const TextStyle(fontSize: 13.5, color: AppColors.textMuted),
-                        filled: true,
-                        fillColor: AppColors.surface,
-                        suffixIcon: _controller.text.isNotEmpty && !_loading
-                            ? IconButton(
-                                icon: const Icon(Icons.clear_rounded, size: 18),
-                                onPressed: () => setState(() => _controller.clear()),
-                              )
-                            : null,
+                        hintText: 'e.g. spicy chicken kottu with less oil',
+                        fillColor: p.isDark ? p.surfaceElevated : p.background,
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: const BorderSide(color: AppColors.border),
+                          borderRadius: Radii.cardR,
+                          borderSide: BorderSide.none,
                         ),
                         enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: const BorderSide(color: AppColors.border),
+                          borderRadius: Radii.cardR,
+                          borderSide: BorderSide.none,
                         ),
                         focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: const BorderSide(color: AppColors.primary, width: 1.8),
+                          borderRadius: Radii.cardR,
+                          borderSide: BorderSide(color: p.ink, width: 1.2),
                         ),
+                        suffixIcon: _controller.text.isNotEmpty && !_loading
+                            ? IconButton(
+                                tooltip: 'Clear',
+                                icon: const Icon(
+                                  AppIcons.close,
+                                  size: IconSizes.inline,
+                                ),
+                                onPressed: () =>
+                                    setState(() => _controller.clear()),
+                              )
+                            : null,
                       ),
                       onChanged: (_) => setState(() {}),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: Space.s20),
 
-                    // Quick-Add Ingredients
-                    const Row(
-                      children: [
-                        Icon(Icons.add_circle_outline_rounded, size: 16, color: AppColors.primary),
-                        SizedBox(width: 6),
-                        Text(
-                          'Tap to add ingredients on hand',
-                          style: TextStyle(
-                            fontFamily: AppTheme.fontFamily,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.primaryDeep,
+                    Text('Add what you have', style: t.labelSecondary),
+                    const SizedBox(height: Space.s4),
+                    SizedBox(
+                      height: 48,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: _quickIngredients.length,
+                        separatorBuilder: (_, _) =>
+                            const SizedBox(width: Space.s8),
+                        itemBuilder: (context, i) => Center(
+                          child: TagChip(
+                            label: _quickIngredients[i],
+                            dense: true,
+                            icon: AppIcons.add,
+                            onTap: _loading
+                                ? null
+                                : () => _addIngredient(_quickIngredients[i]),
                           ),
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      physics: const BouncingScrollPhysics(),
-                      child: Row(
-                        children: [
-                          for (final ing in _quickIngredients)
-                            Padding(
-                              padding: const EdgeInsets.only(right: 8),
-                              child: InkWell(
-                                onTap: _loading ? null : () => _addIngredient(ing),
-                                borderRadius: BorderRadius.circular(10),
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.surface,
-                                    borderRadius: BorderRadius.circular(10),
-                                    border: Border.all(color: AppColors.border),
-                                  ),
-                                  child: Text(
-                                    ing,
-                                    style: const TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w600,
-                                      color: AppColors.textPrimary,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                        ],
                       ),
                     ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: Space.s16),
 
-                    // Meal Type Selector
-                    const Text(
-                      'Meal Category',
-                      style: TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primaryDeep,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
+                    Text('Meal', style: t.labelSecondary),
+                    const SizedBox(height: Space.s8),
                     Row(
                       children: [
-                        for (final m in _meals)
+                        for (var i = 0; i < _meals.length; i++) ...[
+                          if (i > 0) const SizedBox(width: Space.s8),
                           Expanded(
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 3),
-                              child: InkWell(
-                                onTap: _loading
-                                    ? null
-                                    : () {
-                                        HapticFeedback.selectionClick();
-                                        setState(() => _selectedMeal = m['name']!);
-                                      },
-                                borderRadius: BorderRadius.circular(12),
-                                child: AnimatedContainer(
-                                  duration: const Duration(milliseconds: 200),
-                                  padding: const EdgeInsets.symmetric(vertical: 10),
-                                  decoration: BoxDecoration(
-                                    color: _selectedMeal == m['name']
-                                        ? AppColors.primary
-                                        : AppColors.surface,
-                                    borderRadius: BorderRadius.circular(12),
-                                    border: Border.all(
-                                      color: _selectedMeal == m['name']
-                                          ? AppColors.primary
-                                          : AppColors.border,
-                                      width: 1.2,
-                                    ),
-                                    boxShadow: _selectedMeal == m['name']
-                                        ? [
-                                            BoxShadow(
-                                              color: AppColors.primary.withValues(alpha: 0.2),
-                                              blurRadius: 6,
-                                              offset: const Offset(0, 2),
-                                            ),
-                                          ]
-                                        : null,
-                                  ),
-                                  child: Column(
-                                    children: [
-                                      Text(
-                                        m['icon']!,
-                                        style: const TextStyle(fontSize: 16),
-                                      ),
-                                      const SizedBox(height: 4),
-                                      Text(
-                                        m['name']!,
-                                        style: TextStyle(
-                                          fontSize: 11.5,
-                                          fontWeight: FontWeight.w700,
-                                          color: _selectedMeal == m['name']
-                                              ? Colors.white
-                                              : AppColors.textSecondary,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
+                            child: _MealTile(
+                              label: _meals[i],
+                              selected: _selectedMeal == _meals[i],
+                              onTap: _loading
+                                  ? null
+                                  : () {
+                                      HapticFeedback.selectionClick();
+                                      setState(() => _selectedMeal = _meals[i]);
+                                    },
                             ),
                           ),
+                        ],
                       ],
                     ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: Space.s20),
 
-                    // Dietary / Target Vibe Selector
-                    const Text(
-                      'Dietary Focus & Vibe',
-                      style: TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primaryDeep,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
+                    Text('Focus', style: t.labelSecondary),
+                    const SizedBox(height: Space.s4),
                     Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
+                      spacing: Space.s8,
                       children: [
                         for (final vibe in _vibes)
-                          FilterChip(
-                            label: Text(vibe),
+                          TagChip(
+                            label: vibe,
+                            dense: true,
                             selected: _selectedVibe == vibe,
-                            selectedColor: AppColors.mintSoft,
-                            checkmarkColor: AppColors.primary,
-                            backgroundColor: AppColors.surface,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                              side: BorderSide(
-                                color: _selectedVibe == vibe ? AppColors.primary : AppColors.border,
-                              ),
-                            ),
-                            labelStyle: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: _selectedVibe == vibe
-                                  ? AppColors.primaryDeep
-                                  : AppColors.textPrimary,
-                            ),
-                            onSelected: _loading ? null : (_) => _applyVibe(vibe),
+                            onTap: _loading ? null : () => _applyVibe(vibe),
                           ),
                       ],
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: Space.s24),
 
-                    // Quick Inspiration Prompts Carousel/Cards
-                    const Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    SectionHeader(title: 'Ideas'),
+                    const SizedBox(height: Space.s8),
+                    GroupedSection(
                       children: [
-                        Text(
-                          'Sri Lankan Cravings & Ideas',
-                          style: TextStyle(
-                            fontFamily: AppTheme.fontFamily,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.primaryDeep,
+                        for (final card in _inspirationCards)
+                          SettingsRow(
+                            icon: AppIcons.foodGroup(card['group']!),
+                            title: card['title']!,
+                            subtitle: card['subtitle']!,
+                            onTap: _loading
+                                ? null
+                                : () {
+                                    HapticFeedback.lightImpact();
+                                    _controller.text = card['prompt']!;
+                                    setState(
+                                      () => _selectedMeal = card['meal']!,
+                                    );
+                                  },
                           ),
-                        ),
-                        Text(
-                          'Tap to use',
-                          style: TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.textMuted,
-                          ),
-                        ),
                       ],
                     ),
-                    const SizedBox(height: 8),
-                    ListView.separated(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: _inspirationCards.length,
-                      separatorBuilder: (_, _) => const SizedBox(height: 8),
-                      itemBuilder: (context, i) {
-                        final card = _inspirationCards[i];
-                        return InkWell(
-                          onTap: _loading
-                              ? null
-                              : () {
-                                  HapticFeedback.lightImpact();
-                                  _controller.text = card['prompt']!;
-                                  setState(() {
-                                    _selectedMeal = card['meal']!;
-                                  });
-                                },
-                          borderRadius: BorderRadius.circular(14),
-                          child: Container(
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              color: AppColors.surface,
-                              borderRadius: BorderRadius.circular(14),
-                              border: Border.all(color: AppColors.border),
-                            ),
-                            child: Row(
-                              children: [
-                                Container(
-                                  width: 38,
-                                  height: 38,
-                                  decoration: BoxDecoration(
-                                    color: AppColors.mintSoft,
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                  alignment: Alignment.center,
-                                  child: Text(
-                                    card['icon']!,
-                                    style: const TextStyle(fontSize: 18),
-                                  ),
-                                ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        card['title']!,
-                                        style: const TextStyle(
-                                          fontWeight: FontWeight.w700,
-                                          fontSize: 13.5,
-                                          color: AppColors.textPrimary,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 2),
-                                      Text(
-                                        card['subtitle']!,
-                                        style: const TextStyle(
-                                          fontSize: 11.5,
-                                          color: AppColors.textSecondary,
-                                        ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                const Icon(
-                                  Icons.arrow_forward_ios_rounded,
-                                  size: 14,
-                                  color: AppColors.textMuted,
-                                ),
-                              ],
-                            ),
-                          ),
-                        );
-                      },
-                    ),
 
-                    // Error Alert
                     if (_error != null) ...[
-                      const SizedBox(height: 16),
-                      Container(
-                        padding: const EdgeInsets.all(14),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFFEF2F2),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: const Color(0xFFFECACA)),
-                        ),
-                        child: Row(
-                          children: [
-                            const Icon(Icons.error_outline_rounded, color: AppColors.danger, size: 20),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(
-                                _error!,
-                                style: const TextStyle(fontSize: 12.5, color: Color(0xFF991B1B), fontWeight: FontWeight.w500),
-                              ),
-                            ),
-                          ],
-                        ),
+                      const SizedBox(height: Space.s16),
+                      NoticeBanner(
+                        icon: AppIcons.error,
+                        tone: Tone.error,
+                        message: _error!,
                       ),
                     ],
-
-                    const SizedBox(height: 20),
-
-                    // Dynamic Loading Indicator Card
                     if (_loading) ...[
-                      Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [AppColors.primaryDeep, AppColors.primary],
+                      const SizedBox(height: Space.s16),
+                      Semantics(
+                        liveRegion: true,
+                        child: SurfaceCard(
+                          highlight: true,
+                          padding: const EdgeInsets.all(Space.s16),
+                          child: Row(
+                            children: [
+                              SizedBox(
+                                width: 22,
+                                height: 22,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: p.onAccent,
+                                ),
+                              ),
+                              const SizedBox(width: Space.s16),
+                              Expanded(
+                                child: AnimatedSwitcher(
+                                  duration: Motion.of(context, Motion.short),
+                                  child: Text(
+                                    _loadingMessages[_loadingStepIndex],
+                                    key: ValueKey(_loadingStepIndex),
+                                    style: t.label.copyWith(color: p.onAccent),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                          borderRadius: BorderRadius.circular(16),
-                          boxShadow: AppShadows.card,
-                        ),
-                        child: Row(
-                          children: [
-                            const SizedBox(
-                              width: 26,
-                              height: 26,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2.8,
-                                valueColor: AlwaysStoppedAnimation<Color>(AppColors.mint),
-                              ),
-                            ),
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  const Text(
-                                    'Synthesizing Recipe with AI',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 13.5,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 2),
-                                  AnimatedSwitcher(
-                                    duration: const Duration(milliseconds: 300),
-                                    child: Text(
-                                      _loadingMessages[_loadingStepIndex],
-                                      key: ValueKey(_loadingStepIndex),
-                                      style: TextStyle(
-                                        color: AppColors.mint.withValues(alpha: 0.9),
-                                        fontSize: 11.5,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
                         ),
                       ),
-                      const SizedBox(height: 16),
                     ],
-
-                    // Submit Action Button
-                    SizedBox(
-                      width: double.infinity,
-                      height: 54,
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primary,
-                          foregroundColor: Colors.white,
-                          elevation: 0,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                        ),
-                        onPressed: _loading ? null : () => _generate(_controller.text),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Icon(Icons.auto_awesome_rounded, color: AppColors.mint, size: 20),
-                            const SizedBox(width: 8),
-                            Text(
-                              _loading ? 'Generating Recipe...' : 'Invent Recipe with AI',
-                              style: const TextStyle(
-                                fontFamily: AppTheme.fontFamily,
-                                fontWeight: FontWeight.w700,
-                                fontSize: 16,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
                   ],
                 ),
               ),
+            ),
+            Padding(
+              padding: EdgeInsets.fromLTRB(
+                Space.screen,
+                Space.s8,
+                Space.screen,
+                Space.s12 + (insets > 0 ? 0 : bottom),
+              ),
+              child: AppButton(
+                label: _loading ? 'Generating recipe...' : 'Invent recipe',
+                icon: AppIcons.sparkle,
+                loading: _loading,
+                haptic: true,
+                onPressed: () => _generate(_controller.text),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MealTile extends StatelessWidget {
+  const _MealTile({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final t = context.type;
+    final fg = selected ? p.onAccent : p.textPrimary;
+    return Pressable(
+      onTap: onTap,
+      selected: selected,
+      semanticLabel: label,
+      excludeChildSemantics: true,
+      child: AnimatedContainer(
+        duration: Motion.of(context, Motion.short),
+        curve: Motion.spring,
+        padding: const EdgeInsets.symmetric(vertical: Space.s12),
+        decoration: ShapeDecoration(
+          color: selected
+              ? p.accent
+              : (p.isDark ? p.surfaceElevated : p.background),
+          shape: Radii.smooth(Radii.tile),
+        ),
+        child: Column(
+          children: [
+            Icon(AppIcons.meal(label), size: IconSizes.inline, color: fg),
+            const SizedBox(height: Space.s4),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: t.caption.copyWith(color: fg),
             ),
           ],
         ),

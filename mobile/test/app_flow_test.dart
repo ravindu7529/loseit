@@ -139,7 +139,12 @@ void main() {
     await tester.tap(next);
     await tester.pumpAndSettle();
 
-    // --- Step 2: goal & timeline ------------------------------------
+    // --- Step 2: activity -------------------------------------------
+    expect(find.text('How active are you?'), findsOneWidget);
+    await tester.tap(next);
+    await tester.pumpAndSettle();
+
+    // --- Step 3: goal & timeline ------------------------------------
     expect(find.text('Your goal and your deadline'), findsOneWidget);
     await tester.enterText(
         find.byKey(const ValueKey('goal_weight_field')), '80');
@@ -150,15 +155,17 @@ void main() {
     await tester.tap(next);
     await tester.pumpAndSettle();
 
-    // --- Step 3: diet & spice ---------------------------------------
+    // --- Steps 4-5: diet, then spice -------------------------------
     await tester.tap(find.byKey(const ValueKey('diet_Vegetarian')));
+    await tester.pumpAndSettle();
+    await tester.tap(next);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('spice_Hot')));
     await tester.pumpAndSettle();
     await tester.tap(next);
     await tester.pumpAndSettle();
 
-    // --- Step 4: allergies -> Calculate My Plan ---------------------
+    // --- Step 6: allergies -> Calculate My Plan ---------------------
     await tester.tap(find.text('Calculate My Plan'));
     await tester.pumpAndSettle();
 
@@ -174,7 +181,10 @@ void main() {
 
     // --- Dashboard rendered ----------------------------------------
     expect(find.textContaining('Ayubowan'), findsWidgets);
-    expect(find.text('CALORIES REMAINING'), findsOneWidget);
+    expect(find.text('Calories remaining'), findsOneWidget);
+    // The weight card sits further down the redesigned dashboard.
+    await tester.scrollUntilVisible(find.text('Weight Progress'), 200,
+        scrollable: find.byType(Scrollable).first);
     expect(find.text('Weight Progress'), findsOneWidget);
 
     // Backend is stubbed as down, so the fallback must have produced
@@ -213,7 +223,7 @@ void main() {
     );
 
     // --- Recipes tab -----------------------------------------------
-    await tester.tap(find.byIcon(Icons.restaurant_outlined).last);
+    await tester.tap(find.byKey(const ValueKey('nav_recipes')));
     await tester.pumpAndSettle();
     expect(find.text('Personalised nutrition paths tailored for you'), findsOneWidget);
 
@@ -224,7 +234,7 @@ void main() {
     expect(find.textContaining('Brinjal'), findsWidgets);
 
     // --- Assistant tab ---------------------------------------------
-    await tester.tap(find.byIcon(Icons.smart_toy_outlined).last);
+    await tester.tap(find.byKey(const ValueKey('nav_assistant')));
     await tester.pumpAndSettle();
     expect(find.text('Spice & Scale Assistant'), findsOneWidget);
     expect(find.textContaining('Kohomada'), findsOneWidget);
@@ -243,9 +253,9 @@ void main() {
     );
 
     // --- Profile tab -----------------------------------------------
-    await tester.tap(find.byIcon(Icons.person_outline_rounded).last);
+    await tester.tap(find.byKey(const ValueKey('nav_profile')));
     await tester.pumpAndSettle();
-    expect(find.text('YOUR TARGETS'), findsOneWidget);
+    expect(find.text('Your targets'), findsOneWidget);
     expect(find.text('Daily calorie target'), findsOneWidget);
   });
 

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import 'screens/home_shell.dart';
@@ -7,19 +8,18 @@ import 'screens/login_screen.dart';
 import 'screens/profile_setup_screen.dart';
 import 'state/app_state.dart';
 import 'theme/app_theme.dart';
+import 'ui/ui.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  // Draw behind transparent status and navigation bars; each screen pads
+  // itself with the real insets.
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
   final state = AppState();
   state.bootstrap();
 
-  runApp(
-    ChangeNotifierProvider.value(
-      value: state,
-      child: const LoseItApp(),
-    ),
-  );
+  runApp(ChangeNotifierProvider.value(value: state, child: const LoseItApp()));
 }
 
 class LoseItApp extends StatelessWidget {
@@ -31,26 +31,29 @@ class LoseItApp extends StatelessWidget {
       title: 'Spice & Scale - Sri Lankan Nutrition & AI Recipes',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.system,
       builder: (context, child) {
-        if (!kIsWeb) return child ?? const SizedBox.shrink();
-        return Container(
-          color: const Color(0xFFE8E5DF),
-          alignment: Alignment.center,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 480),
-            child: Container(
-              clipBehavior: Clip.antiAlias,
-              decoration: const BoxDecoration(
-                color: AppColors.background,
-                boxShadow: [
-                  BoxShadow(
-                    color: Color(0x1F000000),
-                    blurRadius: 28,
-                    offset: Offset(0, 8),
-                  ),
-                ],
+        final p = context.palette;
+        final app = AnnotatedRegion<SystemUiOverlayStyle>(
+          value: AppTheme.overlayFor(p.brightness),
+          child: child ?? const SizedBox.shrink(),
+        );
+        if (!kIsWeb) return app;
+        // On the web demo, frame the phone-sized layout in the middle of
+        // the browser window.
+        return ColoredBox(
+          color: p.isDark ? p.surface : p.surfaceMuted,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: p.background,
+                  boxShadow: Elevation.floating(p),
+                ),
+                child: ClipRect(child: app),
               ),
-              child: child,
             ),
           ),
         );
@@ -71,119 +74,70 @@ class RootRouter extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
 
+    final Widget page;
     if (!state.isReady) {
-      return const Scaffold(
-        backgroundColor: AppColors.background,
-        body: _SplashScreen(),
-      );
+      page = const _SplashScreen();
+    } else if (!state.isSignedIn) {
+      page = const LoginScreen();
+    } else if (!state.isOnboarded) {
+      page = const ProfileSetupScreen();
+    } else {
+      page = const HomeShell();
     }
-
-    if (!state.isSignedIn) return const LoginScreen();
-    if (!state.isOnboarded) return const ProfileSetupScreen();
-    return const HomeShell();
+    return AnimatedSwitcher(
+      duration: Motion.of(context, Motion.medium),
+      switchInCurve: Curves.easeOutCubic,
+      switchOutCurve: Curves.easeInCubic,
+      child: KeyedSubtree(key: ValueKey(page.runtimeType), child: page),
+    );
   }
 }
 
-/// Branded animated loading screen shown while app state bootstraps.
-class _SplashScreen extends StatefulWidget {
+/// Calm launch screen shown while app state bootstraps: the mark fades
+/// and settles in; no spinner.
+class _SplashScreen extends StatelessWidget {
   const _SplashScreen();
 
   @override
-  State<_SplashScreen> createState() => _SplashScreenState();
-}
-
-class _SplashScreenState extends State<_SplashScreen>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _pulse;
-
-  @override
-  void initState() {
-    super.initState();
-    _pulse = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1200),
-      lowerBound: 0.92,
-      upperBound: 1.0,
-    )..repeat(reverse: true);
-  }
-
-  @override
-  void dispose() {
-    _pulse.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          AnimatedBuilder(
-            animation: _pulse,
-            builder: (context, child) =>
-                Transform.scale(scale: _pulse.value, child: child),
-            child: Container(
-              width: 84,
-              height: 84,
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [AppColors.primaryDeep, AppColors.primary],
-                ),
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.primary.withValues(alpha: 0.4),
-                    blurRadius: 28,
-                    offset: const Offset(0, 8),
+    final p = context.palette;
+    final t = context.type;
+    return Scaffold(
+      body: Center(
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: 1),
+          duration: Motion.of(context, Motion.ring),
+          curve: Motion.springSoft,
+          builder: (context, v, child) => Opacity(
+            opacity: v.clamp(0.0, 1.0),
+            child: Transform.scale(scale: 0.94 + 0.06 * v, child: child),
+          ),
+          child: Semantics(
+            label: 'Spice and Scale is loading',
+            liveRegion: true,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 72,
+                  height: 72,
+                  decoration: BoxDecoration(
+                    color: p.accent,
+                    shape: BoxShape.circle,
                   ),
-                ],
-              ),
-              child: const Icon(
-                Icons.spa_rounded,
-                size: 40,
-                color: Colors.white,
-              ),
+                  child: Icon(AppIcons.leaf, size: 32, color: p.onAccent),
+                ),
+                const SizedBox(height: Space.s20),
+                Text('Spice & Scale', style: t.title),
+                const SizedBox(height: Space.s4),
+                Text(
+                  'Sri Lankan nutrition, planned to your date',
+                  style: t.bodySecondary,
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 24),
-          ShaderMask(
-            shaderCallback: (bounds) => const LinearGradient(
-              colors: [AppColors.primaryDeep, AppColors.primary],
-            ).createShader(bounds),
-            child: const Text(
-              'Spice & Scale',
-              style: TextStyle(
-                fontFamily: AppTheme.fontFamily,
-                fontSize: 32,
-                fontWeight: FontWeight.w800,
-                color: Colors.white,
-                letterSpacing: -0.6,
-              ),
-            ),
-          ),
-          const SizedBox(height: 8),
-          const Text(
-            'Sri Lankan Nutrition & AI Recipes',
-            style: TextStyle(
-              fontFamily: AppTheme.fontFamily,
-              fontSize: 13.5,
-              fontWeight: FontWeight.w500,
-              color: AppColors.textMuted,
-            ),
-          ),
-          const SizedBox(height: 40),
-          const SizedBox(
-            width: 28,
-            height: 28,
-            child: CircularProgressIndicator(
-              strokeWidth: 2.5,
-              color: AppColors.primary,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

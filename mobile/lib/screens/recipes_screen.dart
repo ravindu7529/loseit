@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 import '../models/recipe.dart';
 import '../services/recommender_rules.dart';
 import '../state/app_state.dart';
-import '../theme/app_theme.dart';
 import '../widgets/ai_recipe_generator_sheet.dart';
 import '../widgets/common.dart';
 import '../widgets/recipe_card.dart';
@@ -29,16 +28,16 @@ class _RecipesScreenState extends State<RecipesScreen> {
   String _query = '';
   String _filter = 'For You';
 
-  static const List<String> _filters = [
-    'For You',
-    'Composed',
-    'Favourites',
-    'Breakfast',
-    'Lunch',
-    'Dinner',
-    'Snack',
-    'High protein',
-    'Low calorie',
+  static const List<(String, IconData)> _filters = [
+    ('For You', AppIcons.sparkle),
+    ('Favourites', AppIcons.heart),
+    ('Breakfast', AppIcons.breakfast),
+    ('Lunch', AppIcons.lunch),
+    ('Dinner', AppIcons.dinner),
+    ('Snack', AppIcons.snack),
+    ('High protein', AppIcons.protein),
+    ('Low calorie', AppIcons.flame),
+    ('Composed', AppIcons.chef),
   ];
 
   @override
@@ -56,38 +55,41 @@ class _RecipesScreenState extends State<RecipesScreen> {
     if (_filter == 'For You' && !searching) {
       items = List.of(state.recommendations);
     } else {
-      final ranked = {
-        for (final s in state.recommendations) s.recipe.id: s,
-      };
+      final ranked = {for (final s in state.recommendations) s.recipe.id: s};
       items = state.allRecipes
           .where((r) => profile.allowsRecipe(r))
-          .map((r) =>
-              ranked[r.id] ??
-              ScoredRecipe(
-                recipe: r,
-                score: 0,
-                source: state.scoreSource,
-                portion: RecommenderRules.bestPortion(
-                        r.calories, profile.mealTarget(r.mealType)) ??
-                    1.0,
-              ))
+          .map(
+            (r) =>
+                ranked[r.id] ??
+                ScoredRecipe(
+                  recipe: r,
+                  score: 0,
+                  source: state.scoreSource,
+                  portion:
+                      RecommenderRules.bestPortion(
+                        r.calories,
+                        profile.mealTarget(r.mealType),
+                      ) ??
+                      1.0,
+                ),
+          )
           .toList();
     }
 
     switch (_filter) {
       case 'Composed':
         items = state.generatedRecipes
-            .map((r) => ScoredRecipe(
-                  recipe: r,
-                  score: 100,
-                  source: ScoreSource.trainedModel,
-                ))
+            .map(
+              (r) => ScoredRecipe(
+                recipe: r,
+                score: 100,
+                source: ScoreSource.trainedModel,
+              ),
+            )
             .toList();
         break;
       case 'Favourites':
-        items = items
-            .where((s) => state.isFavourite(s.recipe.id))
-            .toList();
+        items = items.where((s) => state.isFavourite(s.recipe.id)).toList();
         break;
       case 'Breakfast':
       case 'Lunch':
@@ -95,9 +97,11 @@ class _RecipesScreenState extends State<RecipesScreen> {
       case 'Snack':
         final slotBudget = profile.mealTarget(_filter);
         items = items.where((s) => s.recipe.mealType == _filter).toList();
-        items.sort((a, b) => (a.portionKcal - slotBudget)
-            .abs()
-            .compareTo((b.portionKcal - slotBudget).abs()));
+        items.sort(
+          (a, b) => (a.portionKcal - slotBudget).abs().compareTo(
+            (b.portionKcal - slotBudget).abs(),
+          ),
+        );
         break;
       case 'High protein':
         items.sort((a, b) => b.recipe.protein.compareTo(a.recipe.protein));
@@ -121,298 +125,110 @@ class _RecipesScreenState extends State<RecipesScreen> {
     return items;
   }
 
+  void _open(BuildContext context, Recipe recipe, Object tag) {
+    _searchFocus.unfocus();
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => RecipeDetailsScreen(recipe: recipe, heroTag: tag),
+      ),
+    );
+  }
+
+  void _toggleFav(AppState state, String id) {
+    HapticFeedback.selectionClick();
+    state.toggleFavourite(id);
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
+    final t = context.type;
     final items = _visible(state);
     final isSearching = _query.trim().isNotEmpty;
+    final forYou = _filter == 'For You' && !isSearching;
+    final picks = forYou ? items.take(6).toList() : const <ScoredRecipe>[];
+    final rest = forYou ? items.skip(picks.length).toList() : items;
+    final bottom = navClearance(context);
 
     return Scaffold(
       body: RefreshIndicator(
+        color: context.palette.ink,
+        backgroundColor: context.palette.surface,
+        edgeOffset: MediaQuery.paddingOf(context).top,
         onRefresh: () => state.refreshRecommendations(),
         child: CustomScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           slivers: [
-            // ----- Clean Top Header ---------------------------------------
             SliverToBoxAdapter(
-              child: SafeArea(
-                bottom: false,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            ShaderMask(
-                              shaderCallback: (bounds) => const LinearGradient(
-                                colors: [
-                                  AppColors.primaryDeep,
-                                  AppColors.primary,
-                                ],
-                              ).createShader(bounds),
-                              child: const Text(
-                                'Recipes',
-                                style: TextStyle(
-                                  fontFamily: AppTheme.fontFamily,
-                                  fontSize: 28,
-                                  fontWeight: FontWeight.w800,
-                                  color: Colors.white,
-                                  letterSpacing: -0.5,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              'Personalised nutrition paths tailored for you',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(fontStyle: FontStyle.italic),
-                            ),
-                          ],
-                        ),
-                      ),
-                      InkWell(
-                        onTap: () {
-                          HapticFeedback.lightImpact();
-                          AiRecipeGeneratorSheet.show(context);
-                        },
-                        borderRadius: BorderRadius.circular(20),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 12, vertical: 7),
-                          decoration: BoxDecoration(
-                            color: AppColors.mintSoft,
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: AppColors.mint),
-                          ),
-                          child: const Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(Icons.auto_awesome_rounded,
-                                  size: 16, color: AppColors.primary),
-                              SizedBox(width: 5),
-                              Text(
-                                'AI Lab',
-                                style: TextStyle(
-                                  fontFamily: AppTheme.fontFamily,
-                                  fontSize: 12.5,
-                                  fontWeight: FontWeight.w800,
-                                  color: AppColors.primaryDeep,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
+              child: GreetingHeader(
+                eyebrow: 'Personalised nutrition paths tailored for you',
+                title: 'Recipes',
+                actions: [
+                  CircleIconButton(
+                    icon: AppIcons.sparkle,
+                    tooltip: 'AI Recipe Generator',
+                    onPressed: () {
+                      HapticFeedback.lightImpact();
+                      AiRecipeGeneratorSheet.show(context);
+                    },
                   ),
-                ),
+                ],
               ),
             ),
-
-            // ----- AI Craving Lab Banner Card ---------------------------
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-                child: InkWell(
-                  onTap: () {
-                    HapticFeedback.mediumImpact();
-                    AiRecipeGeneratorSheet.show(context);
-                  },
-                  borderRadius: AppRadius.card,
-                  child: Container(
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [AppColors.primary, AppColors.primaryLight],
-                      ),
-                      borderRadius: AppRadius.card,
-                      boxShadow: AppShadows.card,
-                    ),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 42,
-                          height: 42,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.15),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: const Icon(
-                            Icons.auto_awesome_rounded,
-                            color: AppColors.mint,
-                            size: 22,
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  const Text(
-                                    'AI Recipe Generator',
-                                    style: TextStyle(
-                                      fontFamily: AppTheme.fontFamily,
-                                      fontSize: 14.5,
-                                      fontWeight: FontWeight.w800,
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 6),
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 6, vertical: 2),
-                                    decoration: BoxDecoration(
-                                      color: AppColors.mint,
-                                      borderRadius: BorderRadius.circular(6),
-                                    ),
-                                    child: const Text(
-                                      'GEN AI',
-                                      style: TextStyle(
-                                        fontSize: 9,
-                                        fontWeight: FontWeight.w800,
-                                        color: AppColors.primaryDeep,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                'Got ingredients or a craving? Invent a custom Sri Lankan meal.',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: Colors.white.withValues(alpha: 0.88),
-                                  height: 1.25,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Container(
-                          width: 30,
-                          height: 30,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.2),
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            Icons.arrow_forward_rounded,
-                            size: 16,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(
+                Space.screen,
+                Space.s20,
+                Space.screen,
+                0,
               ),
-            ),
-
-            // ----- Search bar ------------------------------------------
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
-                child: TextField(
+              sliver: SliverToBoxAdapter(
+                child: PillSearchField(
                   controller: _searchController,
-                  focusNode: _searchFocus,
+                  hint: 'Search 300 Sri Lankan recipes',
                   onChanged: (v) => setState(() => _query = v),
-                  decoration: InputDecoration(
-                    hintText: 'Search healthy recipes...',
-                    prefixIcon: const Icon(Icons.search_rounded),
-                    filled: true,
-                    fillColor: AppColors.surfaceMuted,
-                    contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 14),
-                    suffixIcon: _query.isEmpty
-                        ? null
-                        : IconButton(
-                            icon: const Icon(Icons.close_rounded),
-                            onPressed: () {
-                              _searchController.clear();
-                              setState(() => _query = '');
-                              _searchFocus.unfocus();
-                            },
-                          ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: AppRadius.card,
-                      borderSide: BorderSide.none,
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: AppRadius.card,
-                      borderSide: const BorderSide(
-                          color: AppColors.primary, width: 1.5),
-                    ),
-                    border: OutlineInputBorder(
-                      borderRadius: AppRadius.card,
-                      borderSide: BorderSide.none,
-                    ),
-                  ),
+                  onClear: () => _searchFocus.unfocus(),
                 ),
               ),
             ),
 
-            // ----- Filter chips ----------------------------------------
+            // ----- Categories ------------------------------------------
             SliverToBoxAdapter(
               child: SizedBox(
-                height: 50,
+                height:
+                    104 *
+                    MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.3),
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
-                  physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.fromLTRB(20, 7, 20, 7),
+                  padding: const EdgeInsets.fromLTRB(
+                    Space.screen,
+                    Space.s20,
+                    Space.screen,
+                    0,
+                  ),
                   itemCount: _filters.length,
-                  separatorBuilder: (_, _) => const SizedBox(width: 8),
+                  separatorBuilder: (_, _) => const SizedBox(width: Space.s12),
                   itemBuilder: (context, i) {
-                    final f = _filters[i];
-                    final selected = f == _filter;
-                    return GestureDetector(
-                      onTap: () {
-                        HapticFeedback.selectionClick();
-                        setState(() => _filter = f);
-                      },
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 180),
-                        curve: Curves.easeInOut,
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: selected
-                              ? AppColors.primary
-                              : AppColors.surface,
-                          borderRadius: AppRadius.pill,
-                          border: selected
-                              ? null
-                              : Border.all(
-                                  color: AppColors.border, width: 1),
-                          boxShadow: selected ? AppShadows.card : null,
-                        ),
-                        child: Text(
-                          f,
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: selected
-                                ? Colors.white
-                                : AppColors.textSecondary,
-                          ),
-                        ),
-                      ),
+                    final (label, icon) = _filters[i];
+                    return _CategoryTile(
+                      label: label,
+                      icon: icon,
+                      selected: label == _filter,
+                      onTap: () => setState(() => _filter = label),
                     );
                   },
                 ),
               ),
             ),
 
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 10, 20, 4),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(
+                Space.screen,
+                Space.s8,
+                Space.screen,
+                0,
+              ),
+              sliver: SliverToBoxAdapter(
                 child: ModelSourceBanner(
                   source: state.scoreSource,
                   onRetry: () => state.refreshRecommendations(),
@@ -420,205 +236,254 @@ class _RecipesScreenState extends State<RecipesScreen> {
               ),
             ),
 
-            // Result count
-            if (items.isNotEmpty)
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding:
-                      const EdgeInsets.fromLTRB(20, 8, 20, 0),
-                  child: Text(
-                    '${items.length} recipe${items.length == 1 ? '' : 's'}',
-                    style: Theme.of(context).textTheme.labelSmall,
-                  ),
-                ),
-              ),
-
-            // ----- Recipe list / empty / loading -----------------------
             if (state.isLoadingRecommendations && items.isEmpty)
-              const SliverFillRemaining(
-                hasScrollBody: false,
-                child: Center(child: CircularProgressIndicator()),
+              const SliverPadding(
+                padding: EdgeInsets.fromLTRB(
+                  Space.screen,
+                  Space.s24,
+                  Space.screen,
+                  0,
+                ),
+                sliver: SliverToBoxAdapter(
+                  child: SkeletonList(count: 3, itemHeight: 220),
+                ),
               )
             else if (items.isEmpty)
               SliverFillRemaining(
                 hasScrollBody: false,
-                child: EmptyState(
-                  icon: _filter == 'Favourites'
-                      ? Icons.favorite_border_rounded
-                      : Icons.search_off_rounded,
-                  title: _filter == 'Favourites'
-                      ? 'No favourites yet'
-                      : 'Nothing matched',
-                  message: _filter == 'Favourites'
-                      ? 'Tap the heart on any recipe to save it here.'
-                      : 'Try a different search term or filter.',
-                ),
-              )
-            else if (isSearching)
-              // Search results: single-column for better readability
-              SliverPadding(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
-                sliver: SliverList.separated(
-                  itemCount: items.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 14),
-                  itemBuilder: (context, i) => _buildCard(
-                      context, items[i], state, isForYou: false),
-                ),
-              )
-            else
-              // Browsing: 2-column grid
-              SliverPadding(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
-                sliver: SliverGrid.builder(
-                  gridDelegate:
-                      const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 12,
-                    mainAxisSpacing: 12,
-                    childAspectRatio: 0.72,
+                child: Padding(
+                  padding: EdgeInsets.only(bottom: bottom),
+                  child: EmptyState(
+                    icon: _filter == 'Favourites'
+                        ? AppIcons.heart
+                        : AppIcons.noResults,
+                    title: _filter == 'Favourites'
+                        ? 'No favourites yet'
+                        : 'Nothing matched',
+                    message: _filter == 'Favourites'
+                        ? 'Tap the heart on any recipe to save it here.'
+                        : 'Try a different search term or filter.',
+                    actionLabel: isSearching ? 'Clear search' : 'Show For You',
+                    onAction: () {
+                      _searchController.clear();
+                      _searchFocus.unfocus();
+                      setState(() {
+                        _query = '';
+                        _filter = 'For You';
+                      });
+                    },
                   ),
-                  itemCount: items.length,
-                  itemBuilder: (context, i) => _buildGridCard(
-                      context, items[i], state),
+                ),
+              )
+            else ...[
+              if (picks.isNotEmpty) ...[
+                const SliverPadding(
+                  padding: EdgeInsets.fromLTRB(
+                    Space.screen,
+                    Space.s24,
+                    Space.screen,
+                    Space.s12,
+                  ),
+                  sliver: SliverToBoxAdapter(
+                    child: SectionHeader(title: 'Top picks for you'),
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: SizedBox(
+                    height: RecipeCarouselCard.heightFor(context, 176),
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      padding: Space.screenH,
+                      itemCount: picks.length,
+                      separatorBuilder: (_, _) =>
+                          const SizedBox(width: Space.s12),
+                      itemBuilder: (context, i) {
+                        final r = picks[i].recipe;
+                        final tag = recipeHeroTag(r, 'pick');
+                        return RecipeCarouselCard(
+                          recipe: r,
+                          heroTag: tag,
+                          isFavourite: state.isFavourite(r.id),
+                          onFavourite: () => _toggleFav(state, r.id),
+                          onTap: () => _open(context, r, tag),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+              ],
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(
+                  Space.screen,
+                  Space.s32,
+                  Space.screen,
+                  Space.s12,
+                ),
+                sliver: SliverToBoxAdapter(
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Semantics(
+                          header: true,
+                          child: Text(
+                            isSearching
+                                ? 'Results'
+                                : forYou
+                                ? 'More for your plan'
+                                : _filter,
+                            style: t.headline,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        '${items.length} recipe${items.length == 1 ? '' : 's'}',
+                        style: t.caption.copyWith(
+                          fontFeatures: AppType.tabular,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
+              if (isSearching || forYou)
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(
+                    Space.screen,
+                    0,
+                    Space.screen,
+                    bottom,
+                  ),
+                  sliver: SliverList.separated(
+                    itemCount: rest.length,
+                    separatorBuilder: (_, _) =>
+                        const SizedBox(height: Space.s12),
+                    itemBuilder: (context, i) {
+                      final s = rest[i];
+                      final tag = recipeHeroTag(s.recipe, 'list');
+                      return StaggeredEntry(
+                        index: i,
+                        child: RecipeCard(
+                          recipe: s.recipe,
+                          heroTag: tag,
+                          source: null,
+                          isFavourite: state.isFavourite(s.recipe.id),
+                          portion: s.portion,
+                          reasons: forYou ? s.reasons : const [],
+                          onFavourite: () => _toggleFav(state, s.recipe.id),
+                          onTap: () => _open(context, s.recipe, tag),
+                        ),
+                      );
+                    },
+                  ),
+                )
+              else
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(
+                    Space.screen,
+                    0,
+                    Space.screen,
+                    bottom,
+                  ),
+                  sliver: SliverLayoutBuilder(
+                    builder: (context, c) {
+                      final w = (c.crossAxisExtent - Space.s12) / 2;
+                      return SliverGrid.builder(
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          crossAxisSpacing: Space.s12,
+                          mainAxisSpacing: Space.s20,
+                          mainAxisExtent: RecipeCarouselCard.heightFor(
+                            context,
+                            w,
+                          ),
+                        ),
+                        itemCount: items.length,
+                        itemBuilder: (context, i) {
+                          final r = items[i].recipe;
+                          final tag = recipeHeroTag(r, 'grid');
+                          return StaggeredEntry(
+                            index: i,
+                            child: RecipeCarouselCard(
+                              recipe: r,
+                              width: w,
+                              heroTag: tag,
+                              isFavourite: state.isFavourite(r.id),
+                              onFavourite: () => _toggleFav(state, r.id),
+                              onTap: () => _open(context, r, tag),
+                            ),
+                          );
+                        },
+                      );
+                    },
+                  ),
+                ),
+            ],
           ],
         ),
       ),
     );
   }
+}
 
-  Widget _buildCard(
-    BuildContext context,
-    ScoredRecipe scored,
-    AppState state, {
-    required bool isForYou,
-  }) {
-    return RecipeCard(
-      recipe: scored.recipe,
-      source: isForYou ? scored.source : null,
-      isFavourite: state.isFavourite(scored.recipe.id),
-      portion: scored.portion,
-      reasons: isForYou && _filter == 'For You' ? scored.reasons : const [],
-      onFavourite: () => state.toggleFavourite(scored.recipe.id),
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => RecipeDetailsScreen(recipe: scored.recipe),
+/// Category tile: icon in a circle with a label below; the selected one
+/// is lime.
+class _CategoryTile extends StatelessWidget {
+  const _CategoryTile({
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final t = context.type;
+    return Pressable(
+      onTap: () {
+        HapticFeedback.selectionClick();
+        onTap();
+      },
+      selected: selected,
+      semanticLabel: '$label category',
+      excludeChildSemantics: true,
+      child: SizedBox(
+        width: 68,
+        child: Column(
+          children: [
+            AnimatedContainer(
+              duration: Motion.of(context, Motion.short),
+              curve: Motion.spring,
+              width: Sizes.thumb,
+              height: Sizes.thumb,
+              decoration: ShapeDecoration(
+                color: selected ? p.accent : p.surface,
+                shape: Radii.smooth(Radii.tile + 2),
+              ),
+              child: Icon(
+                icon,
+                size: IconSizes.nav,
+                color: selected ? p.onAccent : p.textPrimary,
+              ),
+            ),
+            const SizedBox(height: Space.s8),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: t.caption.copyWith(
+                color: selected ? p.textPrimary : p.textSecondary,
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
-
-  Widget _buildGridCard(
-      BuildContext context, ScoredRecipe scored, AppState state) {
-    final recipe = scored.recipe;
-    final isFav = state.isFavourite(recipe.id);
-
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: AppRadius.card,
-        boxShadow: AppShadows.card,
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: () {
-            HapticFeedback.lightImpact();
-            Navigator.of(context).push(
-              MaterialPageRoute(
-                  builder: (_) => RecipeDetailsScreen(recipe: recipe)),
-            );
-          },
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Stack(
-                children: [
-                  RecipeThumbnail(
-                    recipe: recipe,
-                    height: 120,
-                    showFoodGroup: false,
-                  ),
-                  Positioned(
-                    top: 8,
-                    right: 8,
-                    child: Material(
-                      color: Colors.white.withValues(alpha: 0.92),
-                      shape: const CircleBorder(),
-                      child: InkWell(
-                        customBorder: const CircleBorder(),
-                        onTap: () {
-                          HapticFeedback.lightImpact();
-                          state.toggleFavourite(recipe.id);
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.all(6),
-                          child: Icon(
-                            isFav
-                                ? Icons.favorite
-                                : Icons.favorite_border_rounded,
-                            color: isFav
-                                ? AppColors.accent
-                                : AppColors.textSecondary,
-                            size: 16,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    bottom: 8,
-                    left: 8,
-                    child: Pill(
-                      '${recipe.totalTimeMin} min',
-                      icon: Icons.schedule_rounded,
-                      background: Colors.white.withValues(alpha: 0.92),
-                      dense: true,
-                    ),
-                  ),
-                ],
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      recipe.name,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.w700,
-                        height: 1.3,
-                        color: AppColors.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 4,
-                      runSpacing: 4,
-                      children: [
-                        Pill('${recipe.calories} kcal', dense: true),
-                        Pill(
-                          '${recipe.protein.toStringAsFixed(0)}g P',
-                          background: const Color(0xFFFBE4D8),
-                          foreground: AppColors.accentDeep,
-                          dense: true,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
 }

@@ -5,23 +5,24 @@ import 'package:provider/provider.dart';
 import '../models/user_profile.dart';
 import '../services/energy_planner.dart';
 import '../state/app_state.dart';
-import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 
-/// Onboarding / profile editing in five steps:
+/// Onboarding / profile editing, one topic per screen:
 ///
 ///  0. Safety screening (proposal section 3.5) - adults only, and not for
 ///     pregnancy, eating disorders or conditions needing a supervised diet.
-///  1. Body: age, sex, height, weight, activity.
-///  2. Goal & timeline: target weight and goal date, with a live preview of
+///  1. Body: age, sex, height, weight.
+///  2. Activity level.
+///  3. Goal & timeline: target weight and goal date, with a live preview of
 ///     the timeline-aware plan (tier, daily target, earliest safe date).
-///  3. Diet and spice preference.
-///  4. Allergies and foods to avoid.
+///  4. Diet.
+///  5. Spice.
+///  6. Allergies and foods to avoid.
 class ProfileSetupScreen extends StatefulWidget {
   const ProfileSetupScreen({super.key, this.isEditing = false});
 
-  /// When true the screen is opened from Settings rather than onboarding,
-  /// so it shows a back button and "Save changes" instead of a stepper.
+  /// When true the screen is opened from the app rather than onboarding,
+  /// so it starts after the screening step and ends with "Save changes".
   final bool isEditing;
 
   @override
@@ -30,10 +31,13 @@ class ProfileSetupScreen extends StatefulWidget {
 
 class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _pageController = PageController();
 
-  static const int _lastStep = 4;
+  static const int _lastStep = 6;
+  static const int _goalStep = 3;
   int _currentStep = 0;
+  bool _forward = true;
+
+  int get _firstStep => widget.isEditing && _disclaimer ? 1 : 0;
 
   late TextEditingController _age;
   late TextEditingController _height;
@@ -56,16 +60,16 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   bool _busy = false;
 
   static const List<Map<String, String>> _commonAllergens = [
-    {'label': '🥜 Peanuts & Nuts', 'value': 'nuts'},
-    {'label': '🥛 Dairy & Milk', 'value': 'dairy'},
-    {'label': '🦐 Shellfish & Prawns', 'value': 'shellfish'},
-    {'label': '🥚 Eggs', 'value': 'egg'},
-    {'label': '🌾 Gluten / Wheat', 'value': 'gluten'},
-    {'label': '🍈 Bitter Gourd (Karawila)', 'value': 'karawila'},
-    {'label': '🍄 Mushrooms', 'value': 'mushroom'},
-    {'label': '🥥 Coconut Milk/Pol', 'value': 'coconut'},
-    {'label': '🍯 Kithul Treacle', 'value': 'kithul'},
-    {'label': '🐟 Fish / Sprats', 'value': 'fish'},
+    {'label': 'Peanuts & nuts', 'value': 'nuts'},
+    {'label': 'Dairy & milk', 'value': 'dairy'},
+    {'label': 'Shellfish & prawns', 'value': 'shellfish'},
+    {'label': 'Eggs', 'value': 'egg'},
+    {'label': 'Gluten / wheat', 'value': 'gluten'},
+    {'label': 'Bitter gourd (karawila)', 'value': 'karawila'},
+    {'label': 'Mushrooms', 'value': 'mushroom'},
+    {'label': 'Coconut milk / pol', 'value': 'coconut'},
+    {'label': 'Kithul treacle', 'value': 'kithul'},
+    {'label': 'Fish / sprats', 'value': 'fish'},
   ];
 
   @override
@@ -138,20 +142,23 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   }
 
   bool get _canContinue => switch (_currentStep) {
-        0 => _screeningPassed,
-        2 => _goalStepOk,
-        _ => true,
-      };
+    0 => _screeningPassed,
+    _goalStep => _goalStepOk,
+    _ => true,
+  };
 
   Future<void> _pickGoalDate() async {
     final today = DateTime.now();
     final plan = _previewPlan;
-    final initial = _goalDate ??
+    final initial =
+        _goalDate ??
         plan?.standardPaceDate ??
         today.add(const Duration(days: 90));
     final picked = await showDatePicker(
       context: context,
-      initialDate: initial.isAfter(today) ? initial : today.add(const Duration(days: 30)),
+      initialDate: initial.isAfter(today)
+          ? initial
+          : today.add(const Duration(days: 30)),
       firstDate: today.add(const Duration(days: 1)),
       lastDate: today.add(const Duration(days: 3 * 365)),
       helpText: 'Reach my goal by',
@@ -169,7 +176,6 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
 
   @override
   void dispose() {
-    _pageController.dispose();
     for (final c in [_age, _height, _weight, _targetWeight]) {
       c.removeListener(_refresh);
     }
@@ -184,7 +190,10 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   bool _isAllergenSelected(String value) {
     final currentText = _allergies.text.trim();
     if (currentText.isEmpty) return false;
-    final items = currentText.split(',').map((s) => s.trim().toLowerCase()).toList();
+    final items = currentText
+        .split(',')
+        .map((s) => s.trim().toLowerCase())
+        .toList();
     return items.contains(value.toLowerCase());
   }
 
@@ -208,12 +217,16 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
 
   void _nextStep() {
     FocusManager.instance.primaryFocus?.unfocus();
-    if (_currentStep == 1 || _currentStep == 2) {
+    if (_currentStep == 1 || _currentStep == _goalStep) {
       if (!_formKey.currentState!.validate()) return;
     }
     if (!_canContinue) return;
     if (_currentStep < _lastStep) {
-      setState(() => _currentStep++);
+      HapticFeedback.selectionClick();
+      setState(() {
+        _forward = true;
+        _currentStep++;
+      });
     } else {
       _submit();
     }
@@ -221,8 +234,13 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
 
   void _prevStep() {
     FocusManager.instance.primaryFocus?.unfocus();
-    if (_currentStep > (widget.isEditing && _disclaimer ? 1 : 0)) {
-      setState(() => _currentStep--);
+    if (_currentStep > _firstStep) {
+      setState(() {
+        _forward = false;
+        _currentStep--;
+      });
+    } else if (widget.isEditing) {
+      Navigator.of(context).maybePop();
     }
   }
 
@@ -251,545 +269,495 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
 
     if (widget.isEditing) {
       Navigator.of(context).pop();
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Nutrition plan updated.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Nutrition plan updated.')));
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final stepTitles = [
-      'Safety check',
-      'About you',
-      'Goal & timeline',
-      'Diet & spice',
-      'Allergies',
-    ];
-    final progressValue = (_currentStep + 1) / (_lastStep + 1);
+    final t = context.type;
+    final p = context.palette;
+    final total = _lastStep + 1 - _firstStep;
+    final index = _currentStep - _firstStep;
+    final isLast = _currentStep == _lastStep;
+    final bottom = MediaQuery.viewPaddingOf(context).bottom;
 
     return Scaffold(
-      appBar: widget.isEditing
-          ? AppBar(title: const Text('Edit Your Nutrition Plan'))
-          : null,
-      body: SafeArea(
-        child: Form(
-          key: _formKey,
-          child: Column(
-            children: [
-              // --- Fixed Top Step Header & Progress Bar --------------
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          'Step ${_currentStep + 1} of ${_lastStep + 1} • ${stepTitles[_currentStep]}',
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                fontSize: 14.5,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.primaryDeep,
-                              ),
-                        ),
-                        const Spacer(),
-                        Text(
-                          '${(progressValue * 100).round()}%',
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w800,
-                                color: AppColors.primary,
-                              ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    Container(
-                      height: 8,
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFE2E5E3),
-                        borderRadius: BorderRadius.circular(999),
-                      ),
-                      child: LayoutBuilder(
-                        builder: (context, constraints) => Align(
-                          alignment: Alignment.centerLeft,
-                          child: Container(
-                            width: constraints.maxWidth * progressValue,
-                            height: 8,
-                            decoration: BoxDecoration(
-                              color: AppColors.primary,
-                              borderRadius: BorderRadius.circular(999),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+      body: Form(
+        key: _formKey,
+        child: Column(
+          children: [
+            // --- Top: back + segmented progress ------------------------
+            Padding(
+              padding: EdgeInsets.fromLTRB(
+                Space.screen,
+                MediaQuery.paddingOf(context).top + Space.s8,
+                Space.screen,
+                Space.s8,
               ),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: Space.touchTarget,
+                    child: (_currentStep > _firstStep || widget.isEditing)
+                        ? CircleIconButton(
+                            icon: _currentStep > _firstStep
+                                ? AppIcons.back
+                                : AppIcons.close,
+                            tooltip: _currentStep > _firstStep
+                                ? 'Back'
+                                : 'Close',
+                            onPressed: _busy ? null : _prevStep,
+                          )
+                        : null,
+                  ),
+                  const SizedBox(width: Space.s16),
+                  Expanded(
+                    child: Semantics(
+                      label: 'Step ${index + 1} of $total',
+                      child: ExcludeSemantics(
+                        child: Row(
+                          children: [
+                            for (var i = 0; i < total; i++) ...[
+                              if (i > 0) const SizedBox(width: Space.s4),
+                              Expanded(
+                                child: AnimatedContainer(
+                                  duration: Motion.of(context, Motion.medium),
+                                  curve: Motion.spring,
+                                  height: 4,
+                                  decoration: BoxDecoration(
+                                    color: i <= index ? p.ink : p.hairline,
+                                    borderRadius: Radii.pillR,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: Space.s16),
+                  Text(
+                    '${index + 1}/$total',
+                    style: t.caption.copyWith(fontFeatures: AppType.tabular),
+                  ),
+                ],
+              ),
+            ),
 
-              // --- Wizard Step Content -------------------------------
-              Expanded(
+            // --- Step content -------------------------------------------
+            Expanded(
+              child: AnimatedSwitcher(
+                duration: Motion.of(context, Motion.medium),
+                switchInCurve: Motion.spring,
+                switchOutCurve: Curves.easeInCubic,
+                transitionBuilder: (child, anim) {
+                  final incoming =
+                      child.key == ValueKey('step_page_$_currentStep');
+                  final dx = (incoming ? 1 : -1) * (_forward ? 1 : -1) * 0.08;
+                  return FadeTransition(
+                    opacity: anim,
+                    child: SlideTransition(
+                      position: Tween(
+                        begin: Offset(dx, 0),
+                        end: Offset.zero,
+                      ).animate(anim),
+                      child: child,
+                    ),
+                  );
+                },
+                layoutBuilder: (current, previous) => Stack(
+                  alignment: Alignment.topCenter,
+                  children: [...previous, ?current],
+                ),
                 child: SingleChildScrollView(
                   key: ValueKey('step_page_$_currentStep'),
-                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  padding: const EdgeInsets.fromLTRB(
+                    Space.screen,
+                    Space.s24,
+                    Space.screen,
+                    Space.s24,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      // =================================================
-                      // STEP 0: Safety screening
-                      // =================================================
-                      if (_currentStep == 0) ...[
-                        Text('Before we start',
-                            style: Theme.of(context).textTheme.displayLarge),
-                        const SizedBox(height: 8),
-                        Text(
-                          'Spice & Scale is for healthy adults who want to lose '
-                          'weight. A few questions make sure it is safe for you.',
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                color: AppColors.textSecondary,
-                              ),
-                        ),
-                        const SizedBox(height: 20),
-                        _ScreeningQuestion(
-                          key: const ValueKey('screen_pregnant'),
-                          question: 'Are you pregnant or breastfeeding?',
-                          value: _pregnant,
-                          onChanged: (v) => setState(() => _pregnant = v),
-                        ),
-                        _ScreeningQuestion(
-                          key: const ValueKey('screen_eating'),
-                          question:
-                              'Do you have, or have you had, an eating disorder?',
-                          value: _eatingDisorder,
-                          onChanged: (v) => setState(() => _eatingDisorder = v),
-                        ),
-                        _ScreeningQuestion(
-                          key: const ValueKey('screen_medical'),
-                          question:
-                              'Has a doctor asked you to follow a special diet '
-                              '(for example for diabetes or kidney disease)?',
-                          value: _medical,
-                          onChanged: (v) => setState(() => _medical = v),
-                        ),
-                        if (_pregnant || _eatingDisorder || _medical) ...[
-                          const SizedBox(height: 8),
-                          _NoticeCard(
-                            icon: Icons.health_and_safety_outlined,
-                            color: AppColors.danger,
-                            title: 'This app is not the right tool for you',
-                            body: _draft.exclusionReason ?? '',
-                          ),
-                        ],
-                        const SizedBox(height: 16),
-                        CheckboxListTile(
-                          key: const ValueKey('screen_disclaimer'),
-                          contentPadding: EdgeInsets.zero,
-                          controlAffinity: ListTileControlAffinity.leading,
-                          value: _disclaimer,
-                          onChanged: (v) =>
-                              setState(() => _disclaimer = v ?? false),
-                          title: const Text(
-                            'I understand Spice & Scale gives general guidance '
-                            'only. It is not medical advice and does not replace '
-                            'a doctor or dietitian.',
-                            style: TextStyle(fontSize: 13.5),
-                          ),
-                        ),
-                      ],
-
-                      // =================================================
-                      // STEP 1: About you
-                      // =================================================
-                      if (_currentStep == 1) ...[
-                        Text('Tell us about yourself',
-                            style: Theme.of(context).textTheme.displayLarge),
-                        const SizedBox(height: 8),
-                        Text(
-                          "We'll compute your baseline metabolic rate (Mifflin-St Jeor) "
-                          "and safe calorie deficit.",
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                color: AppColors.textSecondary,
-                              ),
-                        ),
-                        const SizedBox(height: 24),
-
-                        // --- Age + gender ---
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: _Field(
-                                label: 'Age',
-                                child: TextFormField(
-                                  controller: _age,
-                                  keyboardType: TextInputType.number,
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.digitsOnly
-                                  ],
-                                  validator: (v) => _validateRange(
-                                      v, UserProfile.minAge, 100, 'age'),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: _Field(
-                                label: 'Gender',
-                                child: _SegmentedChoice(
-                                  options: kGenders,
-                                  selected: _gender,
-                                  onChanged: (v) => setState(() => _gender = v),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 18),
-
-                        // --- Height + Current Weight ---
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: _Field(
-                                label: 'Height (cm)',
-                                child: TextFormField(
-                                  controller: _height,
-                                  keyboardType: TextInputType.number,
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.digitsOnly
-                                  ],
-                                  validator: (v) => _validateRange(v, 100, 250, 'height'),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: _Field(
-                                label: 'Current Weight (kg)',
-                                child: TextFormField(
-                                  controller: _weight,
-                                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                                  inputFormatters: [_decimalFormatter],
-                                  validator: (v) => _validateRange(v, 25, 300, 'weight'),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 18),
-
-                        const SizedBox(height: 6),
-
-                        // --- Activity Level ---
-                        Text('Activity Level',
-                            style: Theme.of(context).textTheme.titleMedium),
-                        const SizedBox(height: 12),
-                        for (final level in kActivityLevels) ...[
-                          _ActivityOption(
-                            level: level,
-                            selected: _activity == level,
-                            onTap: () => setState(() => _activity = level),
-                          ),
-                          const SizedBox(height: 10),
-                        ],
-                      ],
-
-                      // =================================================
-                      // STEP 2: Goal & timeline (RQ1)
-                      // =================================================
-                      if (_currentStep == 2) ...[
-                        Text('Your goal and your deadline',
-                            style: Theme.of(context).textTheme.displayLarge),
-                        const SizedBox(height: 8),
-                        Text(
-                          'Pick the weight you want to reach and when. Your daily '
-                          'calories are worked out from both, and unsafe dates '
-                          'are moved to the earliest safe one.',
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                color: AppColors.textSecondary,
-                              ),
-                        ),
-                        const SizedBox(height: 22),
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: _Field(
-                                label: 'Goal weight (kg)',
-                                child: TextFormField(
-                                  key: const ValueKey('goal_weight_field'),
-                                  controller: _targetWeight,
-                                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                                  inputFormatters: [_decimalFormatter],
-                                  validator: (v) => _validateRange(v, 30, 300, 'goal weight'),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: _Field(
-                                label: 'Reach it by',
-                                child: OutlinedButton.icon(
-                                  key: const ValueKey('goal_date_button'),
-                                  style: OutlinedButton.styleFrom(
-                                    minimumSize: const Size.fromHeight(54),
-                                    alignment: Alignment.centerLeft,
-                                  ),
-                                  onPressed: _pickGoalDate,
-                                  icon: const Icon(Icons.event_rounded, size: 18),
-                                  label: Text(
-                                    _goalDate == null
-                                        ? 'Choose date'
-                                        : _formatDate(_goalDate!),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 18),
-                        if (_previewPlan case final plan?)
-                          _PlanPreview(
-                            plan: plan,
-                            userPickedDate: _goalDate != null,
-                            acknowledged: _ackAssertive,
-                            onAcknowledge: (v) =>
-                                setState(() => _ackAssertive = v),
-                            onUseDate: (d) => setState(() {
-                              _goalDate = d;
-                              _ackAssertive = false;
-                            }),
-                          ),
-                      ],
-
-                      // =================================================
-                      // STEP 3: Diet & Spice Preferences
-                      // =================================================
-                      if (_currentStep == 3) ...[
-                        Text('Taste & Dietary Rules',
-                            style: Theme.of(context).textTheme.displayLarge),
-                        const SizedBox(height: 8),
-                        Text(
-                          'Condition recommendations and AI recipe creations to your taste profile.',
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                color: AppColors.textSecondary,
-                              ),
-                        ),
-                        const SizedBox(height: 24),
-
-                        // --- Dietary preference ---
-                        Text('Dietary Preference',
-                            style: Theme.of(context).textTheme.titleMedium),
-                        const SizedBox(height: 6),
-                        Text(
-                          'Applied as a hard filter — recipes outside this boundary are strictly excluded.',
-                          style: Theme.of(context).textTheme.bodyMedium,
-                        ),
-                        const SizedBox(height: 14),
-                        Wrap(
-                          spacing: 10,
-                          runSpacing: 10,
-                          children: [
-                            for (final d in kDietaryPrefs)
-                              _ChoiceChipTile(
-                                key: ValueKey('diet_$d'),
-                                label: d == 'Non-Vegetarian' ? 'Non-Veg' : d,
-                                selected: _diet == d,
-                                onTap: () => setState(() => _diet = d),
-                              ),
-                          ],
-                        ),
-                        const SizedBox(height: 28),
-
-                        // --- Spice preference ---
-                        Text('Spice Preference',
-                            style: Theme.of(context).textTheme.titleMedium),
-                        const SizedBox(height: 6),
-                        Text(
-                          'Used to match recipes to the heat you enjoy.',
-                          style: Theme.of(context).textTheme.bodyMedium,
-                        ),
-                        const SizedBox(height: 14),
-                        Wrap(
-                          spacing: 10,
-                          runSpacing: 10,
-                          children: [
-                            for (final s in kSpicePrefs)
-                              _ChoiceChipTile(
-                                key: ValueKey('spice_$s'),
-                                label: s == 'Mild'
-                                    ? '🟢 Mild'
-                                    : s == 'Medium'
-                                        ? '🟡 Medium'
-                                        : '🔴 Hot & Spicy',
-                                selected: _spice == s,
-                                onTap: () => setState(() => _spice = s),
-                              ),
-                          ],
-                        ),
-                      ],
-
-                      // =================================================
-                      // STEP 4: Allergies & Food Avoidances
-                      // =================================================
-                      if (_currentStep == 4) ...[
-                        Text('Allergies & Avoidances',
-                            style: Theme.of(context).textTheme.displayLarge),
-                        const SizedBox(height: 8),
-                        Text(
-                          'Tell us any foods, allergens, or ingredients you want to avoid. '
-                          'Our recommender and generative AI models will strictly exclude them.',
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                color: AppColors.textSecondary,
-                              ),
-                        ),
-                        const SizedBox(height: 22),
-
-                        // Quick allergen chips
-                        Text('Quick Allergen Select',
-                            style: Theme.of(context).textTheme.titleMedium),
-                        const SizedBox(height: 6),
-                        Text(
-                          'Tap any item to quickly add or remove it from your avoidance list:',
-                          style: Theme.of(context).textTheme.bodyMedium,
-                        ),
-                        const SizedBox(height: 10),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          children: [
-                            for (final item in _commonAllergens)
-                              _AllergenChip(
-                                key: ValueKey('allergen_${item['value']}'),
-                                label: item['label']!,
-                                selected: _isAllergenSelected(item['value']!),
-                                onTap: () => _toggleAllergen(item['value']!),
-                              ),
-                          ],
-                        ),
-                        const SizedBox(height: 20),
-
-                        // Freeform text input
-                        _Field(
-                          label: 'Foods or Ingredients to Avoid (Comma-separated)',
-                          child: TextFormField(
-                            controller: _allergies,
-                            maxLines: 3,
-                            decoration: InputDecoration(
-                              hintText: 'e.g. peanuts, dairy, shellfish, mushrooms, bitter gourd, kithul...',
-                              hintStyle: const TextStyle(fontSize: 13.5, color: AppColors.textMuted),
-                              filled: true,
-                              fillColor: AppColors.surfaceMuted,
-                              border: OutlineInputBorder(
-                                borderRadius: AppRadius.card,
-                                borderSide: BorderSide.none,
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Row(
-                          children: [
-                            const Icon(Icons.shield_outlined, size: 16, color: AppColors.primary),
-                            const SizedBox(width: 6),
-                            Expanded(
-                              child: Text(
-                                'Active filter: Any recipe containing these terms will be hidden.',
-                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                      fontSize: 12.5,
-                                      fontStyle: FontStyle.italic,
-                                    ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ],
+                    children: _stepContent(context),
                   ),
                 ),
               ),
+            ),
 
-              // --- Fixed Bottom Navigation Bar -----------------------
-              Container(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
-                decoration: const BoxDecoration(
-                  color: AppColors.surface,
-                  border: Border(top: BorderSide(color: AppColors.border, width: 1)),
-                ),
-                child: Row(
-                  children: [
-                    if (_currentStep > (widget.isEditing && _disclaimer ? 1 : 0)) ...[
-                      OutlinedButton(
-                        style: OutlinedButton.styleFrom(
-                          minimumSize: const Size(0, 50),
-                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                        ),
-                        onPressed: _busy ? null : _prevStep,
-                        child: const Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(Icons.arrow_back_rounded, size: 18),
-                            SizedBox(width: 6),
-                            Text('Back'),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                    ],
-                    Expanded(
-                      child: ElevatedButton(
-                        key: const ValueKey('wizard_next_button'),
-                        style: ElevatedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                        ),
-                        onPressed: _busy || !_canContinue ? null : _nextStep,
-                        child: _busy
-                            ? const SizedBox(
-                                width: 22,
-                                height: 22,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2.4,
-                                  color: Colors.white,
-                                ),
-                              )
-                            : Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    _currentStep < _lastStep
-                                        ? 'Next'
-                                        : (widget.isEditing ? 'Save Changes' : 'Calculate My Plan'),
-                                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
-                                  ),
-                                  if (_currentStep < _lastStep) ...[
-                                    const SizedBox(width: 6),
-                                    const Icon(Icons.arrow_forward_rounded, size: 18),
-                                  ],
-                                ],
-                              ),
-                      ),
-                    ),
-                  ],
-                ),
+            // --- Bottom action ------------------------------------------
+            Padding(
+              padding: EdgeInsets.fromLTRB(
+                Space.screen,
+                Space.s8,
+                Space.screen,
+                Space.s12 + bottom,
               ),
-            ],
-          ),
+              child: ElevatedButton(
+                key: const ValueKey('wizard_next_button'),
+                style: ElevatedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(Space.buttonHeight),
+                ),
+                onPressed: _busy || !_canContinue ? null : _nextStep,
+                child: _busy
+                    ? SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: p.onInk,
+                        ),
+                      )
+                    : Text(
+                        !isLast
+                            ? 'Continue'
+                            : (widget.isEditing
+                                  ? 'Save Changes'
+                                  : 'Calculate My Plan'),
+                      ),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 
-  static final _decimalFormatter =
-      FilteringTextInputFormatter.allow(RegExp(r'^\d{0,3}\.?\d{0,1}'));
+  Widget _title(String title, String subtitle) {
+    final t = context.type;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Space.s32),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Semantics(header: true, child: Text(title, style: t.display)),
+          const SizedBox(height: Space.s8),
+          Text(subtitle, style: t.bodySecondary),
+        ],
+      ),
+    );
+  }
+
+  TextStyle get _bigInput => context.type.number(22, weight: FontWeight.w500);
+
+  List<Widget> _stepContent(BuildContext context) {
+    switch (_currentStep) {
+      // ---------------------------------------------------------------
+      case 0:
+        return [
+          _title(
+            'Before we start',
+            'Spice & Scale is for healthy adults who want to lose weight. '
+                'A few questions make sure it is safe for you.',
+          ),
+          _ScreeningQuestion(
+            key: const ValueKey('screen_pregnant'),
+            question: 'Are you pregnant or breastfeeding?',
+            value: _pregnant,
+            onChanged: (v) => setState(() => _pregnant = v),
+          ),
+          _ScreeningQuestion(
+            key: const ValueKey('screen_eating'),
+            question: 'Do you have, or have you had, an eating disorder?',
+            value: _eatingDisorder,
+            onChanged: (v) => setState(() => _eatingDisorder = v),
+          ),
+          _ScreeningQuestion(
+            key: const ValueKey('screen_medical'),
+            question:
+                'Has a doctor asked you to follow a special diet '
+                '(for example for diabetes or kidney disease)?',
+            value: _medical,
+            onChanged: (v) => setState(() => _medical = v),
+          ),
+          if (_pregnant || _eatingDisorder || _medical) ...[
+            const SizedBox(height: Space.s4),
+            NoticeBanner(
+              icon: AppIcons.health,
+              tone: Tone.error,
+              message:
+                  'This app is not the right tool for you. ${_draft.exclusionReason ?? ''}',
+            ),
+          ],
+          const SizedBox(height: Space.s16),
+          CheckboxListTile(
+            key: const ValueKey('screen_disclaimer'),
+            contentPadding: EdgeInsets.zero,
+            controlAffinity: ListTileControlAffinity.leading,
+            value: _disclaimer,
+            onChanged: (v) {
+              HapticFeedback.selectionClick();
+              setState(() => _disclaimer = v ?? false);
+            },
+            title: Text(
+              'I understand Spice & Scale gives general guidance only. It is '
+              'not medical advice and does not replace a doctor or dietitian.',
+              style: context.type.caption.copyWith(
+                color: context.palette.textPrimary,
+              ),
+            ),
+          ),
+        ];
+
+      // ---------------------------------------------------------------
+      case 1:
+        return [
+          _title(
+            'Tell us about yourself',
+            "We'll compute your baseline metabolic rate (Mifflin-St Jeor) and a safe calorie deficit.",
+          ),
+          _Field(
+            label: 'Sex',
+            child: _SegmentedChoice(
+              options: kGenders,
+              selected: _gender,
+              onChanged: (v) => setState(() => _gender = v),
+            ),
+          ),
+          const SizedBox(height: Space.s20),
+          _Field(
+            label: 'Age',
+            child: TextFormField(
+              controller: _age,
+              style: _bigInput,
+              keyboardType: TextInputType.number,
+              textInputAction: TextInputAction.next,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              decoration: const InputDecoration(suffixText: 'years'),
+              validator: (v) =>
+                  _validateRange(v, UserProfile.minAge, 100, 'age'),
+            ),
+          ),
+          const SizedBox(height: Space.s20),
+          _Field(
+            label: 'Height',
+            child: TextFormField(
+              controller: _height,
+              style: _bigInput,
+              keyboardType: TextInputType.number,
+              textInputAction: TextInputAction.next,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              decoration: const InputDecoration(suffixText: 'cm'),
+              validator: (v) => _validateRange(v, 100, 250, 'height'),
+            ),
+          ),
+          const SizedBox(height: Space.s20),
+          _Field(
+            label: 'Current weight',
+            child: TextFormField(
+              controller: _weight,
+              style: _bigInput,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              textInputAction: TextInputAction.done,
+              inputFormatters: [_decimalFormatter],
+              decoration: const InputDecoration(suffixText: 'kg'),
+              validator: (v) => _validateRange(v, 25, 300, 'weight'),
+            ),
+          ),
+        ];
+
+      // ---------------------------------------------------------------
+      case 2:
+        return [
+          _title(
+            'How active are you?',
+            'Your activity level sets how many calories you burn on a normal day.',
+          ),
+          for (final level in kActivityLevels) ...[
+            _OptionCard(
+              key: ValueKey('activity_$level'),
+              title: level,
+              subtitle: kActivityBlurb[level],
+              icon: AppIcons.run,
+              selected: _activity == level,
+              onTap: () => setState(() => _activity = level),
+            ),
+            const SizedBox(height: Space.s12),
+          ],
+        ];
+
+      // ---------------------------------------------------------------
+      case _goalStep:
+        return [
+          _title(
+            'Your goal and your deadline',
+            'Pick the weight you want to reach and when. Your daily calories '
+                'are worked out from both, and unsafe dates are moved to the '
+                'earliest safe one.',
+          ),
+          _Field(
+            label: 'Goal weight',
+            child: TextFormField(
+              key: const ValueKey('goal_weight_field'),
+              controller: _targetWeight,
+              style: _bigInput,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              inputFormatters: [_decimalFormatter],
+              decoration: const InputDecoration(suffixText: 'kg'),
+              validator: (v) => _validateRange(v, 30, 300, 'goal weight'),
+            ),
+          ),
+          const SizedBox(height: Space.s20),
+          _Field(
+            label: 'Reach it by',
+            child: _DateField(
+              key: const ValueKey('goal_date_button'),
+              text: _goalDate == null
+                  ? 'Choose a date'
+                  : _formatDate(_goalDate!),
+              placeholder: _goalDate == null,
+              onTap: _pickGoalDate,
+            ),
+          ),
+          const SizedBox(height: Space.s24),
+          if (_previewPlan case final plan?)
+            _PlanPreview(
+              plan: plan,
+              userPickedDate: _goalDate != null,
+              acknowledged: _ackAssertive,
+              onAcknowledge: (v) => setState(() => _ackAssertive = v),
+              onUseDate: (d) => setState(() {
+                _goalDate = d;
+                _ackAssertive = false;
+              }),
+            ),
+        ];
+
+      // ---------------------------------------------------------------
+      case 4:
+        return [
+          _title(
+            'How do you eat?',
+            'Applied as a hard filter: recipes outside this are never shown.',
+          ),
+          for (final d in kDietaryPrefs) ...[
+            _OptionCard(
+              key: ValueKey('diet_$d'),
+              title: d,
+              icon: d == 'Vegan'
+                  ? AppIcons.leaf
+                  : d == 'Vegetarian'
+                  ? AppIcons.carbs
+                  : d == 'Pescatarian'
+                  ? AppIcons.foodGroup('Seafood')
+                  : AppIcons.recipes,
+              selected: _diet == d,
+              onTap: () => setState(() => _diet = d),
+            ),
+            const SizedBox(height: Space.s12),
+          ],
+        ];
+
+      // ---------------------------------------------------------------
+      case 5:
+        return [
+          _title(
+            'How much heat do you like?',
+            'Used to match recipes to the spice level you enjoy.',
+          ),
+          for (final s in kSpicePrefs) ...[
+            _OptionCard(
+              key: ValueKey('spice_$s'),
+              title: s == 'Hot' ? 'Hot & spicy' : s,
+              subtitle: switch (s) {
+                'Mild' => 'Gentle, family-friendly heat',
+                'Medium' => 'A noticeable kick',
+                _ => 'Bring on the chilli',
+              },
+              icon: AppIcons.flame,
+              selected: _spice == s,
+              onTap: () => setState(() => _spice = s),
+            ),
+            const SizedBox(height: Space.s12),
+          ],
+        ];
+
+      // ---------------------------------------------------------------
+      default:
+        return [
+          _title(
+            'Anything to avoid?',
+            'Recipes containing these are never recommended or generated for you.',
+          ),
+          Wrap(
+            spacing: Space.s8,
+            runSpacing: Space.s4,
+            children: [
+              for (final item in _commonAllergens)
+                TagChip(
+                  key: ValueKey('allergen_${item['value']}'),
+                  label: item['label']!,
+                  icon: _isAllergenSelected(item['value']!)
+                      ? AppIcons.check
+                      : null,
+                  selected: _isAllergenSelected(item['value']!),
+                  onTap: () => _toggleAllergen(item['value']!),
+                ),
+            ],
+          ),
+          const SizedBox(height: Space.s24),
+          _Field(
+            label: 'Other foods or ingredients (comma-separated)',
+            child: TextFormField(
+              controller: _allergies,
+              maxLines: 3,
+              minLines: 2,
+              decoration: InputDecoration(
+                hintText: 'e.g. peanuts, dairy, mushrooms, kithul',
+                border: OutlineInputBorder(
+                  borderRadius: Radii.cardR,
+                  borderSide: BorderSide.none,
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: Radii.cardR,
+                  borderSide: BorderSide.none,
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: Radii.cardR,
+                  borderSide: BorderSide(
+                    color: context.palette.ink,
+                    width: 1.2,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: Space.s12),
+          NoticeBanner(
+            icon: AppIcons.shield,
+            message: 'Any recipe containing these terms will be hidden.',
+          ),
+        ];
+    }
+  }
+
+  static final _decimalFormatter = FilteringTextInputFormatter.allow(
+    RegExp(r'^\d{0,3}\.?\d{0,1}'),
+  );
 
   static const _months = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
   ];
 
   static String _formatDate(DateTime d) =>
@@ -814,220 +782,229 @@ class _Field extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 13.5,
-            fontWeight: FontWeight.w700,
-            color: AppColors.textSecondary,
-          ),
+        Padding(
+          padding: const EdgeInsets.only(left: Space.s4, bottom: Space.s8),
+          child: Text(label, style: context.type.labelSecondary),
         ),
-        const SizedBox(height: 8),
         child,
       ],
     );
   }
 }
 
-class _ActivityOption extends StatelessWidget {
-  const _ActivityOption({
-    required this.level,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String level;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return AppCard(
-      onTap: onTap,
-      color: selected ? AppColors.mint : AppColors.surface,
-      border: Border.all(
-        color: selected ? AppColors.primary : AppColors.border,
-        width: selected ? 1.6 : 1.2,
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 20,
-            height: 20,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: selected ? AppColors.primary : AppColors.textMuted,
-                width: 2,
-              ),
-              color: selected ? AppColors.primary : Colors.transparent,
-            ),
-            child: selected
-                ? const Center(
-                    child: Icon(Icons.circle, size: 8, color: Colors.white),
-                  )
-                : null,
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  level,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    color: selected
-                        ? AppColors.primaryDeep
-                        : AppColors.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  kActivityBlurb[level] ?? '',
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SegmentedChoice extends StatelessWidget {
-  const _SegmentedChoice({
-    required this.options,
-    required this.selected,
-    required this.onChanged,
-  });
-
-  final List<String> options;
-  final String selected;
-  final ValueChanged<String> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.surfaceMuted,
-        borderRadius: AppRadius.card,
-      ),
-      padding: const EdgeInsets.all(4),
-      child: Row(
-        children: [
-          for (final opt in options)
-            Expanded(
-              child: GestureDetector(
-                onTap: () => onChanged(opt),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 13),
-                  decoration: BoxDecoration(
-                    color: opt == selected ? AppColors.surface : Colors.transparent,
-                    borderRadius: BorderRadius.circular(10),
-                    boxShadow: opt == selected
-                        ? [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.05),
-                              blurRadius: 4,
-                              offset: const Offset(0, 2),
-                            ),
-                          ]
-                        : null,
-                  ),
-                  child: Center(
-                    child: Text(
-                      opt,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w700,
-                        color: opt == selected
-                            ? AppColors.primaryDeep
-                            : AppColors.textSecondary,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ChoiceChipTile extends StatelessWidget {
-  const _ChoiceChipTile({
+class _DateField extends StatelessWidget {
+  const _DateField({
     super.key,
-    required this.label,
-    required this.selected,
+    required this.text,
+    required this.placeholder,
     required this.onTap,
   });
 
-  final String label;
-  final bool selected;
+  final String text;
+  final bool placeholder;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return AppCard(
+    final p = context.palette;
+    final t = context.type;
+    return Pressable(
       onTap: onTap,
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-      color: selected ? AppColors.mint : AppColors.surface,
-      border: Border.all(
-        color: selected ? AppColors.primary : AppColors.border,
-        width: selected ? 1.6 : 1.2,
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w700,
-          color: selected ? AppColors.primaryDeep : AppColors.textSecondary,
+      semanticLabel: 'Goal date: $text',
+      excludeChildSemantics: true,
+      child: Container(
+        height: 60,
+        padding: const EdgeInsets.symmetric(horizontal: Space.s20),
+        decoration: ShapeDecoration(
+          color: p.surface,
+          shape: const StadiumBorder(),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                text,
+                style: placeholder
+                    ? t.body.copyWith(color: p.textTertiary)
+                    : t.number(20, weight: FontWeight.w500),
+              ),
+            ),
+            Icon(
+              AppIcons.calendar,
+              size: IconSizes.inline,
+              color: p.textSecondary,
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-class _AllergenChip extends StatelessWidget {
-  const _AllergenChip({
+/// Big selectable card - lime when selected.
+class _OptionCard extends StatelessWidget {
+  const _OptionCard({
     super.key,
-    required this.label,
+    required this.title,
     required this.selected,
     required this.onTap,
+    this.subtitle,
+    this.icon,
   });
 
-  final String label;
+  final String title;
+  final String? subtitle;
+  final IconData? icon;
   final bool selected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return AppCard(
-      onTap: onTap,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      color: selected ? AppColors.mint : AppColors.surface,
-      border: Border.all(
-        color: selected ? AppColors.primary : AppColors.border,
-        width: selected ? 1.6 : 1.1,
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (selected) ...[
-            const Icon(Icons.check_rounded, size: 14, color: AppColors.primaryDeep),
-            const SizedBox(width: 4),
-          ],
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w600,
-              color: selected ? AppColors.primaryDeep : AppColors.textSecondary,
+    final p = context.palette;
+    final t = context.type;
+    final fg = selected ? p.onAccent : p.textPrimary;
+    return Pressable(
+      onTap: () {
+        HapticFeedback.selectionClick();
+        onTap();
+      },
+      selected: selected,
+      semanticLabel: subtitle == null ? title : '$title. $subtitle',
+      excludeChildSemantics: true,
+      child: AnimatedContainer(
+        duration: Motion.of(context, Motion.short),
+        curve: Motion.spring,
+        constraints: const BoxConstraints(minHeight: 72),
+        padding: const EdgeInsets.symmetric(
+          horizontal: Space.s20,
+          vertical: Space.s16,
+        ),
+        decoration: ShapeDecoration(
+          color: selected ? p.accent : p.surface,
+          shape: Radii.smooth(Radii.card),
+        ),
+        child: Row(
+          children: [
+            if (icon != null) ...[
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: selected
+                      ? p.onAccent.withValues(alpha: 0.08)
+                      : p.surfaceMuted,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, size: IconSizes.inline, color: fg),
+              ),
+              const SizedBox(width: Space.s16),
+            ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: t.headline.copyWith(color: fg)),
+                  if (subtitle != null && subtitle!.isNotEmpty) ...[
+                    const SizedBox(height: Space.s2),
+                    Text(
+                      subtitle!,
+                      style: t.caption.copyWith(
+                        color: selected
+                            ? p.onAccent.withValues(alpha: 0.7)
+                            : p.textSecondary,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
             ),
-          ),
-        ],
+            AnimatedOpacity(
+              opacity: selected ? 1 : 0,
+              duration: Motion.of(context, Motion.short),
+              child: Icon(AppIcons.checkCircle, size: IconSizes.nav, color: fg),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Two-option pill segmented control (also used for yes/no).
+class _SegmentedChoice extends StatelessWidget {
+  const _SegmentedChoice({
+    required this.options,
+    required this.selected,
+    required this.onChanged,
+    this.labels,
+  });
+
+  final List<String> options;
+  final String selected;
+  final ValueChanged<String> onChanged;
+  final Map<String, String>? labels;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final t = context.type;
+    final i = options.indexOf(selected).clamp(0, options.length - 1);
+    return Container(
+      height: 52,
+      padding: const EdgeInsets.all(Space.s4),
+      decoration: ShapeDecoration(
+        color: p.isDark ? p.surfaceElevated : p.surfaceMuted,
+        shape: const StadiumBorder(),
+      ),
+      child: LayoutBuilder(
+        builder: (context, c) {
+          final w = c.maxWidth / options.length;
+          return Stack(
+            children: [
+              AnimatedPositioned(
+                duration: Motion.of(context, Motion.medium),
+                curve: Motion.spring,
+                left: w * i,
+                top: 0,
+                bottom: 0,
+                width: w,
+                child: DecoratedBox(
+                  decoration: ShapeDecoration(
+                    color: p.isDark ? p.surfaceMuted : p.surface,
+                    shape: const StadiumBorder(),
+                    shadows: Elevation.soft(p),
+                  ),
+                ),
+              ),
+              Row(
+                children: [
+                  for (final opt in options)
+                    Expanded(
+                      child: Pressable(
+                        onTap: () {
+                          HapticFeedback.selectionClick();
+                          onChanged(opt);
+                        },
+                        selected: opt == selected,
+                        semanticLabel: labels?[opt] ?? opt,
+                        excludeChildSemantics: true,
+                        child: Center(
+                          child: Text(
+                            labels?[opt] ?? opt,
+                            style: t.label.copyWith(
+                              color: opt == selected
+                                  ? p.textPrimary
+                                  : p.textSecondary,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -1049,72 +1026,21 @@ class _ScreeningQuestion extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: AppCard(
-        child: Row(
+      padding: const EdgeInsets.only(bottom: Space.s12),
+      child: SurfaceCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Expanded(
-              child: Text(question,
-                  style: const TextStyle(
-                      fontSize: 14, fontWeight: FontWeight.w600)),
-            ),
-            const SizedBox(width: 10),
-            SegmentedButton<bool>(
-              showSelectedIcon: false,
-              segments: const [
-                ButtonSegment(value: false, label: Text('No')),
-                ButtonSegment(value: true, label: Text('Yes')),
-              ],
-              selected: {value},
-              onSelectionChanged: (s) => onChanged(s.first),
+            Text(question, style: context.type.body),
+            const SizedBox(height: Space.s12),
+            _SegmentedChoice(
+              options: const ['no', 'yes'],
+              labels: const {'no': 'No', 'yes': 'Yes'},
+              selected: value ? 'yes' : 'no',
+              onChanged: (v) => onChanged(v == 'yes'),
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _NoticeCard extends StatelessWidget {
-  const _NoticeCard({
-    required this.icon,
-    required this.color,
-    required this.title,
-    required this.body,
-  });
-
-  final IconData icon;
-  final Color color;
-  final String title;
-  final String body;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
-        borderRadius: AppRadius.card,
-        border: Border.all(color: color.withValues(alpha: 0.35)),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, color: color, size: 22),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title,
-                    style: TextStyle(
-                        fontWeight: FontWeight.w800, color: color)),
-                const SizedBox(height: 4),
-                Text(body, style: const TextStyle(fontSize: 13.5, height: 1.4)),
-              ],
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -1138,88 +1064,137 @@ class _PlanPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tierColor = tierColorOf(plan.tier);
-    return AppCard(
+    final t = context.type;
+    final p = context.palette;
+    return SurfaceCard(
       key: const ValueKey('plan_preview'),
-      border: Border.all(color: tierColor.withValues(alpha: 0.5), width: 1.4),
+      highlight: !plan.isBlocked,
+      color: plan.isBlocked ? p.errorSoft : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: Space.s12,
+            runSpacing: Space.s8,
             children: [
               TierBadge(tier: plan.tier, label: plan.tierLabel),
-              const Spacer(),
               if (!plan.isBlocked)
-                Text('${plan.dailyTargetKcal} kcal/day',
-                    key: const ValueKey('plan_preview_target'),
-                    style: const TextStyle(
-                        fontSize: 18, fontWeight: FontWeight.w800)),
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: '${plan.dailyTargetKcal}',
+                        style: t.number(24).copyWith(color: p.onAccent),
+                      ),
+                      TextSpan(
+                        text: ' kcal/day',
+                        style: t.unit().copyWith(
+                          color: p.onAccent.withValues(alpha: 0.7),
+                        ),
+                      ),
+                    ],
+                  ),
+                  key: const ValueKey('plan_preview_target'),
+                ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: Space.s12),
           if (!userPickedDate)
-            const Padding(
-              padding: EdgeInsets.only(bottom: 6),
+            Padding(
+              padding: const EdgeInsets.only(bottom: Space.s8),
               child: Text(
                 'No date chosen yet - showing a steady 0.5 kg/week pace.',
-                style: TextStyle(
-                    fontSize: 12.5, color: AppColors.textSecondary),
+                style: t.caption.copyWith(
+                  color: p.onAccent.withValues(alpha: 0.7),
+                ),
               ),
             ),
           for (final m in plan.messages)
             Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: Text(m, style: const TextStyle(fontSize: 13.5, height: 1.4)),
+              padding: const EdgeInsets.only(bottom: Space.s8),
+              child: Text(
+                m,
+                style: t.body.copyWith(
+                  color: plan.isBlocked ? p.error : p.onAccent,
+                ),
+              ),
             ),
           if (!plan.isBlocked && plan.tier != 'maintain') ...[
-            const Divider(height: 18),
+            const SizedBox(height: Space.s8),
             Wrap(
-              spacing: 16,
-              runSpacing: 6,
+              spacing: Space.s20,
+              runSpacing: Space.s12,
               children: [
-                _mini('Maintenance', '${plan.maintenanceKcal} kcal'),
-                _mini('Deficit', '${plan.dailyDeficitKcal} kcal'),
-                _mini('Pace', '${plan.weeklyRateKg.toStringAsFixed(2)} kg/wk'),
-                _mini('Goal date', EnergyPlanner.iso(plan.effectiveGoalDate)),
+                _mini(context, 'Maintenance', '${plan.maintenanceKcal} kcal'),
+                _mini(context, 'Deficit', '${plan.dailyDeficitKcal} kcal'),
+                _mini(
+                  context,
+                  'Pace',
+                  '${plan.weeklyRateKg.toStringAsFixed(2)} kg/wk',
+                ),
+                _mini(
+                  context,
+                  'Goal date',
+                  EnergyPlanner.iso(plan.effectiveGoalDate),
+                ),
               ],
             ),
           ],
-          if (plan.wasAdjusted || (plan.standardPaceDate != null &&
-              plan.tier == 'assertive')) ...[
-            const SizedBox(height: 10),
+          if (plan.wasAdjusted ||
+              (plan.standardPaceDate != null && plan.tier == 'assertive')) ...[
+            const SizedBox(height: Space.s16),
             Wrap(
-              spacing: 8,
-              runSpacing: 8,
+              spacing: Space.s8,
+              runSpacing: Space.s8,
               children: [
                 if (plan.earliestSafeDate != null && plan.wasAdjusted)
-                  OutlinedButton(
+                  AppButton.secondary(
                     key: const ValueKey('use_earliest_date'),
+                    expand: false,
+                    label: 'Use ${EnergyPlanner.iso(plan.earliestSafeDate!)}',
                     onPressed: () => onUseDate(plan.earliestSafeDate!),
-                    child: Text(
-                        'Use ${EnergyPlanner.iso(plan.earliestSafeDate!)}'),
                   ),
                 if (plan.standardPaceDate != null)
-                  OutlinedButton(
+                  AppButton.secondary(
                     key: const ValueKey('use_standard_date'),
+                    expand: false,
+                    label:
+                        'Steadier: ${EnergyPlanner.iso(plan.standardPaceDate!)}',
                     onPressed: () => onUseDate(plan.standardPaceDate!),
-                    child: Text(
-                        'Steadier: ${EnergyPlanner.iso(plan.standardPaceDate!)}'),
                   ),
               ],
             ),
           ],
           if (plan.requiresAcknowledgement) ...[
-            const SizedBox(height: 6),
-            CheckboxListTile(
-              key: const ValueKey('ack_assertive'),
-              contentPadding: EdgeInsets.zero,
-              controlAffinity: ListTileControlAffinity.leading,
-              value: acknowledged,
-              onChanged: (v) => onAcknowledge(v ?? false),
-              title: const Text(
-                'I understand this is a demanding pace (0.75-1 kg a week) '
-                'and will stop and seek advice if I feel unwell.',
-                style: TextStyle(fontSize: 13),
+            const SizedBox(height: Space.s8),
+            Theme(
+              data: Theme.of(context).copyWith(
+                checkboxTheme: Theme.of(context).checkboxTheme.copyWith(
+                  side: BorderSide(color: p.onAccent, width: 1.5),
+                  fillColor: WidgetStateProperty.resolveWith(
+                    (s) => s.contains(WidgetState.selected)
+                        ? p.onAccent
+                        : Colors.transparent,
+                  ),
+                  checkColor: WidgetStatePropertyAll(p.accent),
+                ),
+              ),
+              child: CheckboxListTile(
+                key: const ValueKey('ack_assertive'),
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                value: acknowledged,
+                onChanged: (v) {
+                  HapticFeedback.selectionClick();
+                  onAcknowledge(v ?? false);
+                },
+                title: Text(
+                  'I understand this is a demanding pace (0.75-1 kg a week) '
+                  'and will stop and seek advice if I feel unwell.',
+                  style: t.caption.copyWith(color: p.onAccent),
+                ),
               ),
             ),
           ],
@@ -1228,14 +1203,22 @@ class _PlanPreview extends StatelessWidget {
     );
   }
 
-  Widget _mini(String label, String value) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label,
-              style: const TextStyle(
-                  fontSize: 11.5, color: AppColors.textSecondary)),
-          Text(value,
-              style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700)),
-        ],
-      );
+  Widget _mini(BuildContext context, String label, String value) {
+    final t = context.type;
+    final p = context.palette;
+    final fg = plan.isBlocked ? p.textPrimary : p.onAccent;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: t.caption.copyWith(color: fg.withValues(alpha: 0.7)),
+        ),
+        Text(
+          value,
+          style: t.label.copyWith(color: fg, fontFeatures: AppType.tabular),
+        ),
+      ],
+    );
+  }
 }

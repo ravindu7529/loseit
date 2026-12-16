@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../state/app_state.dart';
-import '../theme/app_theme.dart';
+import '../widgets/common.dart';
 
-/// Account creation connected to MongoDB database.
+/// Account creation.
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
 
@@ -39,10 +39,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
     });
 
     final res = await context.read<AppState>().register(
-          name: _name.text.trim(),
-          email: _email.text.trim(),
-          password: _password.text,
-        );
+      name: _name.text.trim(),
+      email: _email.text.trim(),
+      password: _password.text,
+    );
 
     if (!mounted) return;
     setState(() => _busy = false);
@@ -52,24 +52,30 @@ class _RegisterScreenState extends State<RegisterScreen> {
       Navigator.of(context).pop();
     } else {
       setState(() => _errorMessage = res.message);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(res.message),
-          backgroundColor: AppColors.danger,
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(res.message)));
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final t = context.type;
+    final pad = MediaQuery.paddingOf(context);
+
     return Scaffold(
-      body: SafeArea(
+      body: SingleChildScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: EdgeInsets.fromLTRB(
+          Space.screen,
+          pad.top + Space.s8,
+          Space.screen,
+          pad.bottom + Space.s24,
+        ),
         child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 460),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 460),
+            child: AutofillGroup(
               child: Form(
                 key: _formKey,
                 child: Column(
@@ -77,73 +83,55 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   children: [
                     Align(
                       alignment: Alignment.centerLeft,
-                      child: IconButton(
-                        icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
+                      child: CircleIconButton(
+                        icon: AppIcons.back,
                         tooltip: 'Back to Login',
                         onPressed: () => Navigator.of(context).pop(),
                       ),
                     ),
-                    const SizedBox(height: 12),
-                    Text(
-                      'Start your journey',
-                      style: Theme.of(context).textTheme.displayLarge,
+                    const SizedBox(height: Space.s24),
+                    Semantics(
+                      header: true,
+                      child: Text('Start your journey', style: t.display),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: Space.s8),
                     Text(
-                      'A few details and we will build your personalised '
-                      'Sri Lankan meal plan.',
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            color: AppColors.textSecondary,
-                          ),
+                      'A few details and we will build your personalised Sri Lankan meal plan.',
+                      style: t.bodySecondary,
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: Space.s32),
                     if (_errorMessage != null) ...[
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                        decoration: BoxDecoration(
-                          color: AppColors.danger.withValues(alpha: 0.08),
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: AppColors.danger.withValues(alpha: 0.3)),
-                        ),
-                        child: Row(
-                          children: [
-                            const Icon(Icons.error_outline_rounded, color: AppColors.danger, size: 20),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(
-                                _errorMessage!,
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  color: AppColors.danger,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
+                      NoticeBanner(
+                        icon: AppIcons.error,
+                        tone: Tone.error,
+                        message: _errorMessage!,
                       ),
-                      const SizedBox(height: 18),
+                      const SizedBox(height: Space.s16),
                     ],
                     TextFormField(
                       controller: _name,
                       textCapitalization: TextCapitalization.words,
                       textInputAction: TextInputAction.next,
+                      autofillHints: const [AutofillHints.name],
                       decoration: const InputDecoration(
                         hintText: 'Full name',
-                        prefixIcon: Icon(Icons.person_outline_rounded),
+                        prefixIcon: Icon(
+                          AppIcons.profile,
+                          size: IconSizes.inline,
+                        ),
                       ),
-                      validator: (v) => (v ?? '').trim().isEmpty
-                          ? 'Enter your name'
-                          : null,
+                      validator: (v) =>
+                          (v ?? '').trim().isEmpty ? 'Enter your name' : null,
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: Space.s12),
                     TextFormField(
                       controller: _email,
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.next,
+                      autofillHints: const [AutofillHints.email],
                       decoration: const InputDecoration(
                         hintText: 'Email',
-                        prefixIcon: Icon(Icons.mail_outline_rounded),
+                        prefixIcon: Icon(AppIcons.mail, size: IconSizes.inline),
                       ),
                       validator: (v) {
                         final value = (v ?? '').trim();
@@ -154,19 +142,23 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         return null;
                       },
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: Space.s12),
                     TextFormField(
                       controller: _password,
                       obscureText: _obscure,
                       textInputAction: TextInputAction.next,
+                      autofillHints: const [AutofillHints.newPassword],
                       decoration: InputDecoration(
                         hintText: 'Password',
-                        prefixIcon: const Icon(Icons.lock_outline_rounded),
+                        prefixIcon: const Icon(
+                          AppIcons.lock,
+                          size: IconSizes.inline,
+                        ),
                         suffixIcon: IconButton(
+                          tooltip: _obscure ? 'Show password' : 'Hide password',
                           icon: Icon(
-                            _obscure
-                                ? Icons.visibility_off_outlined
-                                : Icons.visibility_outlined,
+                            _obscure ? AppIcons.eyeOff : AppIcons.eye,
+                            size: IconSizes.inline,
                           ),
                           onPressed: () => setState(() => _obscure = !_obscure),
                         ),
@@ -175,7 +167,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ? 'Use at least 6 characters'
                           : null,
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: Space.s12),
                     TextFormField(
                       controller: _confirm,
                       obscureText: _obscure,
@@ -183,33 +175,25 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       onFieldSubmitted: (_) => _submit(),
                       decoration: const InputDecoration(
                         hintText: 'Confirm password',
-                        prefixIcon: Icon(Icons.lock_reset_rounded),
+                        prefixIcon: Icon(AppIcons.key, size: IconSizes.inline),
                       ),
-                      validator: (v) => v != _password.text
-                          ? 'Passwords do not match'
-                          : null,
+                      validator: (v) =>
+                          v != _password.text ? 'Passwords do not match' : null,
                     ),
-                    const SizedBox(height: 28),
-                    ElevatedButton(
-                      onPressed: _busy ? null : _submit,
-                      child: _busy
-                          ? const SizedBox(
-                              width: 22,
-                              height: 22,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2.4,
-                                color: Colors.white,
-                              ),
-                            )
-                          : const Text('Sign Up'),
+                    const SizedBox(height: Space.s24),
+                    AppButton(
+                      label: 'Sign Up',
+                      loading: _busy,
+                      onPressed: _submit,
                     ),
-                    const SizedBox(height: 18),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    const SizedBox(height: Space.s16),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Text(
                           'Already have an account?',
-                          style: Theme.of(context).textTheme.bodyMedium,
+                          style: t.bodySecondary,
                         ),
                         TextButton(
                           onPressed: () => Navigator.of(context).pop(),
@@ -227,4 +211,3 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 }
-

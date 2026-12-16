@@ -1,419 +1,390 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../models/recipe.dart';
 import '../services/recommender_rules.dart';
 import '../state/app_state.dart';
-import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 
-/// Full recipe view: hero, macros, a healthier-swap suggestion,
-/// ingredients, and the log/favourite actions.
+/// Food details: a full-bleed photo with a sheet overlapping it, chips,
+/// the name, a kcal row, three macro rings, then provenance, swap,
+/// ingredients and method. Save / Add meal stay pinned at the bottom.
 class RecipeDetailsScreen extends StatelessWidget {
-  const RecipeDetailsScreen({super.key, required this.recipe});
+  const RecipeDetailsScreen({super.key, required this.recipe, this.heroTag});
 
   final Recipe recipe;
+
+  /// Shared-element tag of the photo the user tapped, if any.
+  final Object? heroTag;
+
+  static const double _imageHeight = 360;
+
+  Future<void> _logMeal(BuildContext context, AppState state) async {
+    HapticFeedback.mediumImpact();
+    await state.logMeal(recipe);
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          '${recipe.name} logged - ${state.caloriesRemainingToday} kcal left today',
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
+    final p = context.palette;
+    final t = context.type;
     final isFav = state.isFavourite(recipe.id);
     final slotBudget = state.profile.mealTarget(recipe.mealType);
+    final top = MediaQuery.paddingOf(context).top;
+    final bottom = MediaQuery.viewPaddingOf(context).bottom;
 
-    return Scaffold(
-      body: CustomScrollView(
-        slivers: [
-          SliverAppBar(
-            expandedHeight: 260,
-            pinned: true,
-            backgroundColor: AppColors.primary,
-            foregroundColor: Colors.white,
-            iconTheme: const IconThemeData(color: Colors.white),
-            actions: [
-              IconButton(
-                tooltip: isFav ? 'Remove from favourites' : 'Save to favourites',
-                icon: Icon(
-                  isFav ? Icons.favorite : Icons.favorite_border_rounded,
-                  color: Colors.white,
-                ),
-                onPressed: () => state.toggleFavourite(recipe.id),
-              ),
-            ],
-            flexibleSpace: FlexibleSpaceBar(
-              background: Stack(
-                fit: StackFit.expand,
-                children: [
-                  RecipeThumbnail(
-                    recipe: recipe,
-                    height: 260,
-                    borderRadius: BorderRadius.zero,
-                    showFoodGroup: false,
-                  ),
-                  // Scrim so the overlaid title stays readable.
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.transparent,
-                          Colors.black.withValues(alpha: 0.55),
-                        ],
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    left: 20,
-                    right: 20,
-                    bottom: 20,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Pill(
-                          recipe.dietaryTag,
-                          background: Colors.white.withValues(alpha: 0.92),
-                          dense: true,
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          recipe.name,
-                          style: const TextStyle(
-                            fontFamily: AppTheme.fontFamily,
-                            fontSize: 26,
-                            height: 1.15,
-                            fontWeight: FontWeight.w800,
-                            color: Colors.white,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Wrap(
-                          spacing: 14,
-                          runSpacing: 6,
-                          children: [
-                            _HeroFact(
-                              icon: Icons.schedule_rounded,
-                              label: '${recipe.totalTimeMin} Min',
-                            ),
-                            _HeroFact(
-                              icon: Icons.local_fire_department_outlined,
-                              label: '${recipe.calories} Cal',
-                            ),
-                            _HeroFact(
-                              icon: Icons.people_outline_rounded,
-                              label: '${recipe.servings} Servings',
-                            ),
-                            _HeroFact(
-                              icon: Icons.whatshot_outlined,
-                              label: recipe.spiceLevel,
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+    final kcal = recipe.calories <= 0 ? 1 : recipe.calories;
+    double share(double grams, int kcalPerG) =>
+        ((grams * kcalPerG) / kcal).clamp(0.0, 1.0);
+
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      // Light status-bar icons over the photo.
+      value: SystemUiOverlayStyle.light.copyWith(
+        statusBarColor: Colors.transparent,
+        systemNavigationBarColor: Colors.transparent,
+        systemNavigationBarIconBrightness: p.isDark
+            ? Brightness.light
+            : Brightness.dark,
+      ),
+      child: Scaffold(
+        body: Stack(
+          children: [
+            // --- Photo ---------------------------------------------------
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              height: _imageHeight,
+              child: RecipeThumbnail(
+                recipe: recipe,
+                height: _imageHeight,
+                borderRadius: BorderRadius.zero,
+                heroTag: heroTag,
               ),
             ),
-          ),
 
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 40),
-            sliver: SliverList.list(
-              children: [
-                // --- Macros -------------------------------------
-                Row(
-                  children: [
-                    Expanded(
-                      child: _MacroTile(
-                        label: 'PROTEIN',
-                        grams: recipe.protein,
-                        fraction: (recipe.protein / 40).clamp(0.0, 1.0),
-                        color: AppColors.primary,
+            // --- Sheet over the photo -----------------------------------
+            CustomScrollView(
+              slivers: [
+                const SliverToBoxAdapter(
+                  child: SizedBox(height: _imageHeight - Radii.sheet),
+                ),
+                SliverToBoxAdapter(
+                  child: Container(
+                    decoration: ShapeDecoration(
+                      color: p.background,
+                      shape: const RoundedSuperellipseBorder(
+                        borderRadius: Radii.sheetTop,
                       ),
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: _MacroTile(
-                        label: 'CARBS',
-                        grams: recipe.carbs,
-                        fraction: (recipe.carbs / 80).clamp(0.0, 1.0),
-                        color: AppColors.accent,
-                      ),
+                    padding: EdgeInsets.fromLTRB(
+                      Space.screen,
+                      0,
+                      Space.screen,
+                      Space.s24 + 80 + bottom,
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: _MacroTile(
-                        label: 'FAT',
-                        grams: recipe.fat,
-                        fraction: (recipe.fat / 40).clamp(0.0, 1.0),
-                        color: AppColors.fat,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-
-                // --- Fit against the user's budget ---------------
-                AppCard(
-                  color: AppColors.mintSoft,
-                  child: Row(
-                    children: [
-                      const Icon(Icons.insights_rounded,
-                          color: AppColors.primary, size: 22),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          _budgetFit(recipe.calories, slotBudget,
-                              recipe.mealType),
-                          style: const TextStyle(
-                            fontSize: 13.5,
-                            height: 1.45,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.primaryDeep,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 16),
-
-                // --- Provenance, allergens, data quality ----------
-                AppCard(
-                  key: const ValueKey('recipe_provenance'),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Wrap(spacing: 8, runSpacing: 8, children: [
-                        ProvenanceBadge(recipe: recipe, dense: false),
-                        if (recipe.servingG > 0)
-                          Pill('1 serving ≈ ${recipe.servingG} g'),
-                      ]),
-                      const SizedBox(height: 10),
-                      Text(
-                        recipe.allergens.isEmpty
-                            ? 'No common allergens found in the ingredient list.'
-                            : 'Contains: ${recipe.allergenLabels.join(', ')}',
-                        style: const TextStyle(
-                            fontSize: 13.5, fontWeight: FontWeight.w600),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        _nutritionNote(recipe),
-                        style: const TextStyle(
-                            fontSize: 12.5,
-                            height: 1.4,
-                            color: AppColors.textSecondary),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 16),
-
-                // --- Healthier swap ------------------------------
-                _HealthierSwapCard(recipe: recipe),
-                const SizedBox(height: 16),
-
-                // --- AI Generative Novelty Banner ----------------
-                if (recipe.isGenerated) ...[
-                  AppCard(
-                    color: AppColors.mintSoft,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        const SheetHandle(),
+                        const SizedBox(height: Space.s8),
+                        Wrap(
+                          spacing: Space.s8,
+                          runSpacing: Space.s8,
+                          children: [
+                            TagChip(label: recipe.dietaryTag, dense: true),
+                            TagChip(label: recipe.mealType, dense: true),
+                            if (recipe.spiceLevel.isNotEmpty)
+                              TagChip(
+                                label: recipe.spiceLevel,
+                                dense: true,
+                                icon: AppIcons.flame,
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: Space.s16),
+                        Semantics(
+                          header: true,
+                          child: Text(recipe.name, style: t.display),
+                        ),
+                        const SizedBox(height: Space.s12),
+                        _FactsRow(recipe: recipe),
+                        const SizedBox(height: Space.s24),
                         Row(
                           children: [
-                            Container(
-                              padding: const EdgeInsets.all(8),
-                              decoration: const BoxDecoration(
-                                color: AppColors.primary,
-                                shape: BoxShape.circle,
-                              ),
-                              child: const Icon(Icons.auto_awesome_rounded, color: AppColors.mint, size: 18),
-                            ),
-                            const SizedBox(width: 12),
                             Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  const Text(
-                                    'Composed for your meal budget',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 15,
-                                      color: AppColors.primaryDeep,
-                                    ),
-                                  ),
-                                  Text(
-                                    'Novelty: ${recipe.noveltyScorePercent ?? 0}% different from the closest database recipe',
-                                    style: const TextStyle(
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w600,
-                                      color: AppColors.primary,
-                                    ),
-                                  ),
-                                ],
+                              child: MacroRingTile(
+                                label: 'Protein',
+                                grams: recipe.protein,
+                                share: share(recipe.protein, 4),
+                                color: p.protein,
+                              ),
+                            ),
+                            const SizedBox(width: Space.s12),
+                            Expanded(
+                              child: MacroRingTile(
+                                label: 'Carbs',
+                                grams: recipe.carbs,
+                                share: share(recipe.carbs, 4),
+                                color: p.carbs,
+                              ),
+                            ),
+                            const SizedBox(width: Space.s12),
+                            Expanded(
+                              child: MacroRingTile(
+                                label: 'Fat',
+                                grams: recipe.fat,
+                                share: share(recipe.fat, 9),
+                                color: p.fat,
                               ),
                             ),
                           ],
                         ),
-                        if (recipe.inspirationRecipe != null) ...[
-                          const SizedBox(height: 10),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.85),
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: AppColors.mint),
-                            ),
-                            child: Row(
-                              children: [
-                                const Icon(Icons.lightbulb_outline_rounded, size: 16, color: AppColors.primary),
-                                const SizedBox(width: 6),
-                                Expanded(
-                                  child: Text(
-                                    'Closest database recipe: ${recipe.inspirationRecipe}',
-                                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primaryDeep),
-                                  ),
-                                ),
-                              ],
-                            ),
+                        const SizedBox(height: Space.s16),
+                        NoticeBanner(
+                          icon: AppIcons.target,
+                          tone: Tone.accent,
+                          message: _budgetFit(
+                            recipe.calories,
+                            slotBudget,
+                            recipe.mealType,
                           ),
-                        ],
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                ],
+                        ),
+                        const SizedBox(height: Space.s12),
 
-                Text('Ingredients',
-                    style: Theme.of(context).textTheme.titleLarge),
-                const SizedBox(height: 12),
-                AppCard(
-                  padding: const EdgeInsets.symmetric(horizontal: 18),
-                  child: Column(
-                    children: [
-                      for (var i = 0;
-                          i < recipe.fullIngredientLines.length;
-                          i++) ...[
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          child: Row(
+                        // --- Provenance, allergens, data quality ----------
+                        SurfaceCard(
+                          key: const ValueKey('recipe_provenance'),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Icon(Icons.circle,
-                                  size: 6, color: AppColors.textMuted),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Text(
-                                  _capitalise(recipe.fullIngredientLines[i]),
-                                  style: const TextStyle(
-                                    fontSize: 14.5,
-                                    color: AppColors.textPrimary,
-                                  ),
+                              Wrap(
+                                spacing: Space.s8,
+                                runSpacing: Space.s8,
+                                children: [
+                                  ProvenanceBadge(recipe: recipe, dense: false),
+                                  if (recipe.servingG > 0)
+                                    StatusPill(
+                                      '1 serving ≈ ${recipe.servingG} g',
+                                    ),
+                                ],
+                              ),
+                              const SizedBox(height: Space.s12),
+                              Text(
+                                recipe.allergens.isEmpty
+                                    ? 'No common allergens found in the ingredient list.'
+                                    : 'Contains: ${recipe.allergenLabels.join(', ')}',
+                                style: t.body.copyWith(
+                                  fontWeight: FontWeight.w500,
                                 ),
                               ),
+                              const SizedBox(height: Space.s4),
+                              Text(_nutritionNote(recipe), style: t.caption),
                             ],
                           ),
                         ),
-                        if (i != recipe.fullIngredientLines.length - 1)
-                          const Divider(height: 1),
-                      ],
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 20),
 
-                // --- Cooking Steps (if available) ----------------
-                if (recipe.cookingSteps != null && recipe.cookingSteps!.trim().isNotEmpty) ...[
-                  Text('Cooking Instructions',
-                      style: Theme.of(context).textTheme.titleLarge),
-                  const SizedBox(height: 12),
-                  AppCard(
-                    padding: const EdgeInsets.all(18),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        for (final step in recipe.cookingSteps!.split('\n').where((s) => s.trim().isNotEmpty))
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Icon(Icons.restaurant_menu_rounded, size: 18, color: AppColors.primary),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: Text(
-                                    step.trim(),
-                                    style: const TextStyle(fontSize: 14, height: 1.45, color: AppColors.textPrimary),
+                        if (recipe.isGenerated) ...[
+                          const SizedBox(height: Space.s12),
+                          _ComposedCard(recipe: recipe),
+                        ],
+
+                        const SizedBox(height: Space.s12),
+                        _HealthierSwapCard(recipe: recipe),
+
+                        const SizedBox(height: Space.s32),
+                        SectionHeader(title: 'Ingredients'),
+                        const SizedBox(height: Space.s12),
+                        SurfaceCard(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: Space.s20,
+                            vertical: Space.s8,
+                          ),
+                          child: Column(
+                            children: [
+                              for (
+                                var i = 0;
+                                i < recipe.fullIngredientLines.length;
+                                i++
+                              ) ...[
+                                if (i > 0) Divider(color: p.hairline),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: Space.s12,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Container(
+                                        width: Sizes.dot,
+                                        height: Sizes.dot,
+                                        decoration: BoxDecoration(
+                                          color: p.accent,
+                                          shape: BoxShape.circle,
+                                        ),
+                                      ),
+                                      const SizedBox(width: Space.s12),
+                                      Expanded(
+                                        child: Text(
+                                          _capitalise(
+                                            recipe.fullIngredientLines[i],
+                                          ),
+                                          style: t.body,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ],
-                            ),
+                            ],
                           ),
+                        ),
+
+                        if (recipe.cookingSteps != null &&
+                            recipe.cookingSteps!.trim().isNotEmpty) ...[
+                          const SizedBox(height: Space.s32),
+                          SectionHeader(title: 'Method'),
+                          const SizedBox(height: Space.s12),
+                          _Steps(
+                            steps: recipe.cookingSteps!
+                                .split('\n')
+                                .map((s) => s.trim())
+                                .where((s) => s.isNotEmpty)
+                                .toList(),
+                          ),
+                        ],
+
+                        const SizedBox(height: Space.s32),
+                        SectionHeader(title: 'About this dish'),
+                        const SizedBox(height: Space.s12),
+                        if (recipe.description.isNotEmpty) ...[
+                          Text(recipe.description, style: t.bodySecondary),
+                          const SizedBox(height: Space.s16),
+                        ],
+                        GroupedSection(
+                          children: [
+                            SettingsRow(
+                              title: 'Category',
+                              value: recipe.category,
+                            ),
+                            SettingsRow(
+                              title: 'Food group',
+                              value: recipe.foodGroup,
+                            ),
+                            SettingsRow(
+                              title: 'Main ingredient',
+                              value: recipe.mainIngredient,
+                            ),
+                            SettingsRow(
+                              title: 'Prep / cook',
+                              value:
+                                  '${recipe.prepTimeMin} / ${recipe.cookTimeMin} min',
+                            ),
+                            SettingsRow(
+                              title: 'Fibre',
+                              value: '${recipe.fiber.toStringAsFixed(1)} g',
+                            ),
+                            SettingsRow(title: 'Recipe ID', value: recipe.id),
+                          ],
+                        ),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 20),
-                ],
-
-                Text('About this dish',
-                    style: Theme.of(context).textTheme.titleLarge),
-                const SizedBox(height: 10),
-                AppCard(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        recipe.description,
-                        style: Theme.of(context).textTheme.bodyLarge,
-                      ),
-                      const SizedBox(height: 14),
-                      const Divider(height: 1),
-                      const SizedBox(height: 14),
-                      _DetailRow('Category', recipe.category),
-                      _DetailRow('Food group', recipe.foodGroup),
-                      _DetailRow('Main ingredient', recipe.mainIngredient),
-                      _DetailRow('Meal type', recipe.mealType),
-                      _DetailRow('Prep / cook',
-                          '${recipe.prepTimeMin} / ${recipe.cookTimeMin} min'),
-                      _DetailRow('Fibre',
-                          '${recipe.fiber.toStringAsFixed(1)} g'),
-                      _DetailRow('Recipe ID', recipe.id, isLast: true),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 26),
-
-                ElevatedButton.icon(
-                  icon: const Icon(Icons.check_circle_outline_rounded),
-                  label: const Text('Log this Meal'),
-                  onPressed: () async {
-                    await state.logMeal(recipe);
-                    if (!context.mounted) return;
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          '${recipe.name} logged - '
-                          '${state.caloriesRemainingToday} kcal left today',
-                        ),
-                      ),
-                    );
-                  },
-                ),
-                const SizedBox(height: 12),
-                OutlinedButton.icon(
-                  icon: Icon(
-                    isFav ? Icons.favorite : Icons.favorite_border_rounded,
-                  ),
-                  label: Text(
-                    isFav ? 'Saved to Favourites' : 'Save to Favourites',
-                  ),
-                  onPressed: () => state.toggleFavourite(recipe.id),
                 ),
               ],
             ),
-          ),
-        ],
+
+            // --- Floating top buttons -----------------------------------
+            Positioned(
+              top: top + Space.s8,
+              left: Space.screen,
+              right: Space.screen,
+              child: Row(
+                children: [
+                  CircleIconButton(
+                    icon: AppIcons.back,
+                    tooltip: 'Back',
+                    background: p.onImage,
+                    foreground: p.onImageInk,
+                    onPressed: () => Navigator.of(context).maybePop(),
+                  ),
+                  const Spacer(),
+                  CircleIconButton(
+                    icon: isFav ? AppIcons.heartFilled : AppIcons.heart,
+                    tooltip: isFav
+                        ? 'Remove from favourites'
+                        : 'Save to favourites',
+                    background: p.onImage,
+                    foreground: isFav ? p.carbs : p.onImageInk,
+                    onPressed: () {
+                      HapticFeedback.selectionClick();
+                      state.toggleFavourite(recipe.id);
+                    },
+                  ),
+                ],
+              ),
+            ),
+
+            // --- Pinned actions -----------------------------------------
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [p.background.withValues(alpha: 0), p.background],
+                    stops: const [0, 0.35],
+                  ),
+                ),
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    Space.screen,
+                    Space.s24,
+                    Space.screen,
+                    Space.s12 + bottom,
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: AppButton.secondary(
+                          key: const ValueKey('recipe_favourite_button'),
+                          label: isFav ? 'Saved' : 'Save',
+                          icon: isFav ? AppIcons.heartFilled : AppIcons.heart,
+                          onPressed: () {
+                            HapticFeedback.selectionClick();
+                            state.toggleFavourite(recipe.id);
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: Space.s12),
+                      Expanded(
+                        flex: 2,
+                        child: AppButton(
+                          key: const ValueKey('recipe_log_button'),
+                          label: 'Add meal',
+                          icon: AppIcons.add,
+                          onPressed: () => _logMeal(context, state),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -428,10 +399,14 @@ class RecipeDetailsScreen extends StatelessWidget {
       final portion = RecommenderRules.bestPortion(calories, budget);
       return portion == null
           ? 'One serving is ${delta.round()} kcal over your ${budget.round()} kcal '
-              '$meal budget, even at half a portion. Keep it for an occasional treat.'
+                '$meal budget, even at half a portion. Keep it for an occasional treat.'
           : 'One serving is ${delta.round()} kcal over your ${budget.round()} kcal '
-              '$meal budget. A ${portion == 1.0 ? 'full' : portion == 0.75 ? '¾' : '½'} '
-              'portion (${(calories * portion).round()} kcal) fits.';
+                '$meal budget. A ${portion == 1.0
+                    ? 'full'
+                    : portion == 0.75
+                    ? '¾'
+                    : '½'} '
+                'portion (${(calories * portion).round()} kcal) fits.';
     }
     return 'One serving is ${delta.abs().round()} kcal under your ${budget.round()} '
         'kcal $meal budget, leaving room for a side.';
@@ -441,7 +416,7 @@ class RecipeDetailsScreen extends StatelessWidget {
     final base = r.nutritionConfidence == 'unknown'
         ? 'Nutrition values as supplied with the recipe.'
         : 'Nutrition is calculated from the ingredient quantities'
-            '${r.nutritionConfidence == 'high' ? '' : ' (some quantities estimated)'}.';
+              '${r.nutritionConfidence == 'high' ? '' : ' (some quantities estimated)'}.';
     return r.isApproved
         ? '$base Reviewed by ${r.reviewer ?? 'a nutritionist'}.'
         : '$base Values are estimates and have not yet been checked by a nutritionist.';
@@ -451,77 +426,155 @@ class RecipeDetailsScreen extends StatelessWidget {
       s.isEmpty ? s : '${s[0].toUpperCase()}${s.substring(1)}';
 }
 
-class _HeroFact extends StatelessWidget {
-  const _HeroFact({required this.icon, required this.label});
-
-  final IconData icon;
-  final String label;
+class _FactsRow extends StatelessWidget {
+  const _FactsRow({required this.recipe});
+  final Recipe recipe;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    final t = context.type;
+    final p = context.palette;
+    Widget fact(IconData icon, Widget value) => Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 15, color: Colors.white.withValues(alpha: 0.9)),
-        const SizedBox(width: 5),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-            color: Colors.white.withValues(alpha: 0.95),
-          ),
-        ),
+        Icon(icon, size: IconSizes.small, color: p.textSecondary),
+        const SizedBox(width: Space.s4),
+        value,
       ],
+    );
+    return Semantics(
+      label:
+          '${recipe.calories} kilocalories, ${recipe.totalTimeMin} minutes, '
+          '${recipe.servings} servings',
+      child: ExcludeSemantics(
+        child: Wrap(
+          spacing: Space.s20,
+          runSpacing: Space.s8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            fact(
+              AppIcons.flame,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  AnimatedNumber(value: recipe.calories, style: t.number(20)),
+                  const SizedBox(width: Space.s4),
+                  Text('kcal', style: t.unit()),
+                ],
+              ),
+            ),
+            fact(
+              AppIcons.clock,
+              Text('${recipe.totalTimeMin} min', style: t.bodySecondary),
+            ),
+            fact(
+              AppIcons.users,
+              Text('${recipe.servings} servings', style: t.bodySecondary),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
 
-class _MacroTile extends StatelessWidget {
-  const _MacroTile({
-    required this.label,
-    required this.grams,
-    required this.fraction,
-    required this.color,
-  });
-
-  final String label;
-  final double grams;
-  final double fraction;
-  final Color color;
+class _Steps extends StatelessWidget {
+  const _Steps({required this.steps});
+  final List<String> steps;
 
   @override
   Widget build(BuildContext context) {
-    return AppCard(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+    final t = context.type;
+    final p = context.palette;
+    return SurfaceCard(
+      child: Column(
+        children: [
+          for (var i = 0; i < steps.length; i++)
+            Padding(
+              padding: EdgeInsets.only(
+                bottom: i == steps.length - 1 ? 0 : Space.s16,
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 28,
+                    height: 28,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: p.surfaceMuted,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Text(
+                      '${i + 1}',
+                      style: t.caption.copyWith(
+                        color: p.textPrimary,
+                        fontFeatures: AppType.tabular,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: Space.s12),
+                  Expanded(child: Text(steps[i], style: t.body)),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ComposedCard extends StatelessWidget {
+  const _ComposedCard({required this.recipe});
+  final Recipe recipe;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.type;
+    final p = context.palette;
+    return SurfaceCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: Theme.of(context).textTheme.labelSmall),
-          const SizedBox(height: 6),
-          Text(
-            '${grams.toStringAsFixed(grams >= 10 ? 0 : 1)}g',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w800,
-              color: color,
-            ),
-          ),
-          const SizedBox(height: 10),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(999),
-            child: TweenAnimationBuilder<double>(
-              tween: Tween(begin: 0, end: fraction),
-              duration: const Duration(milliseconds: 650),
-              curve: Curves.easeOutCubic,
-              builder: (context, t, _) => LinearProgressIndicator(
-                value: t,
-                minHeight: 5,
-                backgroundColor: const Color(0xFFECEFEE),
-                valueColor: AlwaysStoppedAnimation<Color>(color),
+          Row(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(color: p.ink, shape: BoxShape.circle),
+                child: Icon(
+                  AppIcons.sparkle,
+                  color: p.accent,
+                  size: IconSizes.inline,
+                ),
               ),
-            ),
+              const SizedBox(width: Space.s12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Composed for your meal budget',
+                      style: t.body.copyWith(fontWeight: FontWeight.w500),
+                    ),
+                    Text(
+                      'Novelty: ${recipe.noveltyScorePercent ?? 0}% different from the closest database recipe',
+                      style: t.caption,
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
+          if (recipe.inspirationRecipe != null) ...[
+            const SizedBox(height: Space.s12),
+            NoticeBanner(
+              icon: AppIcons.lightbulb,
+              message: 'Closest database recipe: ${recipe.inspirationRecipe}',
+            ),
+          ],
         ],
       ),
     );
@@ -608,146 +661,71 @@ class _HealthierSwapCard extends StatelessWidget {
     final swap = _findSwap();
     if (swap == null) return const SizedBox.shrink();
     final (from, to, why) = swap;
+    final t = context.type;
+    final p = context.palette;
 
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: AppColors.primary,
-        borderRadius: AppRadius.card,
-      ),
+    return SurfaceCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.auto_awesome, size: 20, color: Color(0xFFFFB690)),
-              const SizedBox(width: 9),
-              Text(
-                'Healthier Swap',
-                style: TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: 17,
-                  fontWeight: FontWeight.w800,
-                  color: Colors.white.withValues(alpha: 0.95),
-                ),
-              ),
+              Icon(AppIcons.leaf, size: IconSizes.inline, color: p.success),
+              const SizedBox(width: Space.s8),
+              Text('Healthier swap', style: t.headline),
             ],
           ),
-          const SizedBox(height: 14),
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Expanded(
+          const SizedBox(height: Space.s16),
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Traditional', style: t.caption),
+                    const SizedBox(height: Space.s4),
+                    Text(from, style: t.body.copyWith(color: p.textSecondary)),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Space.s12),
+                child: Icon(
+                  AppIcons.forward,
+                  size: IconSizes.small,
+                  color: p.textTertiary,
+                ),
+              ),
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.all(Space.s12),
+                  decoration: ShapeDecoration(
+                    color: p.accent,
+                    shape: Radii.smooth(Radii.tile),
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Traditional',
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white.withValues(alpha: 0.6),
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        from,
-                        style: TextStyle(
-                          fontSize: 14,
-                          height: 1.3,
-                          color: Colors.white.withValues(alpha: 0.75),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10),
-                  child: Icon(Icons.arrow_forward_rounded,
-                      size: 18, color: Colors.white),
-                ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
                         'Lighter choice',
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white.withValues(alpha: 0.6),
-                        ),
+                        style: t.caption.copyWith(color: p.onAccent),
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: Space.s4),
                       Text(
                         to,
-                        textAlign: TextAlign.right,
-                        style: const TextStyle(
-                          fontSize: 14,
-                          height: 1.3,
-                          fontWeight: FontWeight.w700,
-                          color: Color(0xFFFFB690),
+                        style: t.body.copyWith(
+                          color: p.onAccent,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
                     ],
                   ),
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            why,
-            style: TextStyle(
-              fontSize: 12.5,
-              height: 1.5,
-              fontStyle: FontStyle.italic,
-              color: Colors.white.withValues(alpha: 0.72),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _DetailRow extends StatelessWidget {
-  const _DetailRow(this.label, this.value, {this.isLast = false});
-
-  final String label;
-  final String value;
-  final bool isLast;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: isLast ? 0 : 10),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 128,
-            child: Text(
-              label,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-          ),
-          Expanded(
-            child: Text(
-              value,
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
               ),
-            ),
+            ],
           ),
+          const SizedBox(height: Space.s12),
+          Text(why, style: t.caption),
         ],
       ),
     );

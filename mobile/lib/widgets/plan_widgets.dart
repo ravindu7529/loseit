@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../models/recipe.dart';
 import '../models/user_profile.dart';
 import '../services/energy_planner.dart';
 import '../state/app_state.dart';
-import '../theme/app_theme.dart';
 import 'common.dart';
 
 /// Goal, deadline and pace at a glance, with the planner's explanation and
-/// the latest weekly re-plan note. Shown on the dashboard and profile.
+/// the latest weekly re-plan note. Shown on the dashboard.
 class GoalTimelineCard extends StatelessWidget {
   const GoalTimelineCard({super.key, required this.state, this.onEdit});
 
@@ -16,236 +16,296 @@ class GoalTimelineCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = context.type;
+    final p = context.palette;
     final plan = state.plan;
     final profile = state.profile;
-    final now = DateTime.now();
-    final daysLeft = EnergyPlanner.daysBetween(now, plan.effectiveGoalDate);
+    final daysLeft = EnergyPlanner.daysBetween(
+      DateTime.now(),
+      plan.effectiveGoalDate,
+    );
     final replan = state.lastReplan;
 
-    return AppCard(
+    return SurfaceCard(
       key: const ValueKey('goal_timeline_card'),
       onTap: onEdit,
+      semanticLabel: 'Your goal. Edit goal and date',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Text('Your goal',
-                  style: Theme.of(context).textTheme.titleLarge),
-              const SizedBox(width: 10),
+              Expanded(child: Text('Your goal', style: t.headline)),
               TierBadge(tier: plan.tier, label: plan.tierLabel),
-              const Spacer(),
-              if (onEdit != null)
-                const Icon(Icons.edit_calendar_rounded,
-                    size: 18, color: AppColors.textSecondary),
+              if (onEdit != null) ...[
+                const SizedBox(width: Space.s8),
+                Icon(
+                  AppIcons.chevron,
+                  size: IconSizes.small,
+                  color: p.textTertiary,
+                ),
+              ],
             ],
           ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              _Stat(
-                label: 'Goal weight',
-                value: '${profile.targetWeightKg.toStringAsFixed(1)} kg',
-              ),
-              _Stat(
-                label: 'Goal date',
-                value: EnergyPlanner.iso(plan.effectiveGoalDate),
-              ),
-              _Stat(
-                label: 'Days left',
-                value: daysLeft <= 0 ? '-' : '$daysLeft',
-              ),
-              _Stat(
-                label: 'Pace',
-                value: '${plan.weeklyRateKg.toStringAsFixed(2)} kg/wk',
-              ),
-            ],
+          const SizedBox(height: Space.s16),
+          LayoutBuilder(
+            builder: (context, c) {
+              final cols = c.maxWidth < 300 ? 2 : 4;
+              final w = (c.maxWidth - Space.s12 * (cols - 1)) / cols;
+              final stats = [
+                (
+                  'Goal weight',
+                  profile.targetWeightKg.toStringAsFixed(1),
+                  'kg',
+                ),
+                ('Goal date', EnergyPlanner.iso(plan.effectiveGoalDate), null),
+                ('Days left', daysLeft <= 0 ? '-' : '$daysLeft', null),
+                ('Pace', plan.weeklyRateKg.toStringAsFixed(2), 'kg/wk'),
+              ];
+              return Wrap(
+                spacing: Space.s12,
+                runSpacing: Space.s16,
+                children: [
+                  for (final s in stats)
+                    SizedBox(
+                      width: w,
+                      child: _Stat(label: s.$1, value: s.$2, unit: s.$3),
+                    ),
+                ],
+              );
+            },
           ),
           if (plan.wasAdjusted || plan.isBlocked) ...[
-            const SizedBox(height: 12),
-            _Note(
-              icon: Icons.info_outline_rounded,
-              color: plan.isBlocked ? AppColors.danger : AppColors.accent,
-              text: plan.messages.join(' '),
+            const SizedBox(height: Space.s16),
+            NoticeBanner(
+              icon: plan.isBlocked ? AppIcons.blocked : AppIcons.info,
+              tone: plan.isBlocked ? Tone.error : Tone.warning,
+              message: plan.messages.join(' '),
             ),
           ],
           if (replan != null && replan.applied) ...[
-            const SizedBox(height: 10),
-            _Note(
+            const SizedBox(height: Space.s12),
+            NoticeBanner(
               key: const ValueKey('replan_note'),
-              icon: Icons.autorenew_rounded,
-              color: AppColors.primary,
-              text: 'Weekly check-in: ${replan.reason}',
+              icon: AppIcons.refresh,
+              tone: Tone.success,
+              message: 'Weekly check-in: ${replan.reason}',
             ),
           ] else if (replan != null && !replan.applied) ...[
-            const SizedBox(height: 10),
+            const SizedBox(height: Space.s12),
             Text(
-              'Weekly re-planning starts after two weeks of weigh-ins. '
-              '${replan.reason}',
-              style: const TextStyle(
-                  fontSize: 12, color: AppColors.textSecondary),
+              'Weekly re-planning starts after two weeks of weigh-ins. ${replan.reason}',
+              style: t.caption,
             ),
           ],
         ],
       ),
-    );
-  }
-}
-
-/// Calorie budget for each meal slot today against what has been logged.
-class MealSlotBudgets extends StatelessWidget {
-  const MealSlotBudgets({super.key, required this.state});
-
-  final AppState state;
-
-  static const _icons = {
-    'Breakfast': Icons.free_breakfast_rounded,
-    'Lunch': Icons.lunch_dining_rounded,
-    'Dinner': Icons.dinner_dining_rounded,
-    'Snack': Icons.cookie_rounded,
-  };
-
-  @override
-  Widget build(BuildContext context) {
-    final plan = state.plan;
-    return AppCard(
-      key: const ValueKey('meal_slot_budgets'),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text("Today's meal budgets",
-              style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: 4),
-          Text(
-            'Your daily target split 25% / 35% / 30% / 10%.',
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-          const SizedBox(height: 12),
-          for (final slot in kMealSlots) ...[
-            _SlotRow(
-              icon: _icons[slot]!,
-              slot: slot,
-              budget: plan.mealTarget(slot),
-              eaten: state.caloriesInSlotToday(slot),
-            ),
-            if (slot != kMealSlots.last) const SizedBox(height: 10),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _SlotRow extends StatelessWidget {
-  const _SlotRow({
-    required this.icon,
-    required this.slot,
-    required this.budget,
-    required this.eaten,
-  });
-
-  final IconData icon;
-  final String slot;
-  final int budget;
-  final int eaten;
-
-  @override
-  Widget build(BuildContext context) {
-    final over = eaten > budget;
-    final progress = budget <= 0 ? 0.0 : (eaten / budget).clamp(0.0, 1.0);
-    return Row(
-      children: [
-        Icon(icon, size: 20, color: AppColors.primary),
-        const SizedBox(width: 10),
-        SizedBox(
-          width: 74,
-          child: Text(slot,
-              style: const TextStyle(fontWeight: FontWeight.w700)),
-        ),
-        Expanded(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(99),
-            child: LinearProgressIndicator(
-              value: progress,
-              minHeight: 8,
-              backgroundColor: AppColors.surfaceMuted,
-              color: over ? AppColors.accent : AppColors.primary,
-            ),
-          ),
-        ),
-        const SizedBox(width: 10),
-        SizedBox(
-          width: 86,
-          child: Text(
-            '$eaten / $budget',
-            textAlign: TextAlign.right,
-            style: TextStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w700,
-              color: over ? AppColors.accentDeep : AppColors.textSecondary,
-            ),
-          ),
-        ),
-      ],
     );
   }
 }
 
 class _Stat extends StatelessWidget {
-  const _Stat({required this.label, required this.value});
+  const _Stat({required this.label, required this.value, this.unit});
 
   final String label;
   final String value;
+  final String? unit;
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
+    final t = context.type;
+    return MergeSemantics(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label,
-              style: const TextStyle(
-                  fontSize: 11.5, color: AppColors.textSecondary)),
-          const SizedBox(height: 2),
-          Text(value,
-              style: const TextStyle(
-                  fontSize: 13.5, fontWeight: FontWeight.w800)),
+          Text(
+            label,
+            style: t.caption,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: Space.s4),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: value,
+                    style: t.number(17, weight: FontWeight.w500),
+                  ),
+                  if (unit != null) TextSpan(text: ' $unit', style: t.unit(12)),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );
   }
 }
 
-class _Note extends StatelessWidget {
-  const _Note({
-    super.key,
-    required this.icon,
-    required this.color,
-    required this.text,
-  });
+/// One card per meal slot: name, eaten / budget kcal, thumbnails of what
+/// was logged in that slot (overlapping), and a round "+" that logs into
+/// that slot.
+class MealSlotBudgets extends StatelessWidget {
+  const MealSlotBudgets({super.key, required this.state, required this.onAdd});
 
-  final IconData icon;
-  final Color color;
-  final String text;
+  final AppState state;
+  final ValueChanged<String> onAdd;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: 18, color: color),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(text,
-                style: const TextStyle(fontSize: 12.5, height: 1.4)),
+    final plan = state.plan;
+    final today = state.todaysMeals;
+    return Column(
+      key: const ValueKey('meal_slot_budgets'),
+      children: [
+        for (var i = 0; i < kMealSlots.length; i++) ...[
+          if (i > 0) const SizedBox(height: Space.s12),
+          StaggeredEntry(
+            index: i,
+            child: MealRowCard(
+              slot: kMealSlots[i],
+              budget: plan.mealTarget(kMealSlots[i]),
+              eaten: state.caloriesInSlotToday(kMealSlots[i]),
+              recipes: [
+                for (final m in today.where((m) => m.mealType == kMealSlots[i]))
+                  ?state.recipeById(m.recipeId),
+              ],
+              onAdd: () => onAdd(kMealSlots[i]),
+            ),
           ),
         ],
+      ],
+    );
+  }
+}
+
+class MealRowCard extends StatelessWidget {
+  const MealRowCard({
+    super.key,
+    required this.slot,
+    required this.budget,
+    required this.eaten,
+    required this.recipes,
+    required this.onAdd,
+  });
+
+  final String slot;
+  final int budget;
+  final int eaten;
+  final List<Recipe> recipes;
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final t = context.type;
+    final over = eaten > budget;
+    final low = (budget * 0.9).round();
+    final high = (budget * 1.1).round();
+    return Semantics(
+      container: true,
+      label: '$slot: $eaten of $budget kilocalories eaten',
+      child: SurfaceCard(
+        padding: const EdgeInsets.fromLTRB(
+          Space.s16,
+          Space.s16,
+          Space.s12,
+          Space.s16,
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: Sizes.iconBadge,
+              height: Sizes.iconBadge,
+              decoration: ShapeDecoration(
+                color: p.surfaceMuted,
+                shape: Radii.smooth(14),
+              ),
+              child: Icon(
+                AppIcons.meal(slot),
+                size: IconSizes.inline,
+                color: p.textPrimary,
+              ),
+            ),
+            const SizedBox(width: Space.s12),
+            Expanded(
+              child: ExcludeSemantics(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      slot,
+                      style: t.body.copyWith(fontWeight: FontWeight.w500),
+                    ),
+                    const SizedBox(height: Space.s2),
+                    Text(
+                      eaten == 0
+                          ? '$low – $high kcal suggested'
+                          : '$eaten of $budget kcal',
+                      style: t.caption.copyWith(
+                        color: over ? p.warning : p.textSecondary,
+                        fontFeatures: AppType.tabular,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            if (recipes.isNotEmpty) ...[
+              _Stack(recipes: recipes),
+              const SizedBox(width: Space.s4),
+            ],
+            AddButton(onPressed: onAdd, tooltip: 'Log $slot', size: 36),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Up to three overlapping round thumbnails.
+class _Stack extends StatelessWidget {
+  const _Stack({required this.recipes});
+  final List<Recipe> recipes;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final shown = recipes.take(3).toList();
+    const d = 30.0, overlap = 10.0;
+    return ExcludeSemantics(
+      child: SizedBox(
+        width: d + (shown.length - 1) * (d - overlap),
+        height: d,
+        child: Stack(
+          children: [
+            for (var i = 0; i < shown.length; i++)
+              Positioned(
+                left: i * (d - overlap),
+                child: Container(
+                  width: d,
+                  height: d,
+                  padding: const EdgeInsets.all(Space.s2),
+                  decoration: BoxDecoration(
+                    color: p.surface,
+                    shape: BoxShape.circle,
+                  ),
+                  child: ClipOval(
+                    child: RecipeThumbnail(
+                      recipe: shown[i],
+                      height: d - 4,
+                      width: d - 4,
+                      borderRadius: BorderRadius.circular(d),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

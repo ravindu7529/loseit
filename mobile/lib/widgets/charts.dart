@@ -1,179 +1,47 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
-import '../theme/app_theme.dart';
+import '../ui/ui.dart';
 
-/// All charts are hand-drawn with CustomPaint - no charting package, as
-/// specified in the build spec. Each one animates its value so the
-/// dashboard feels alive on load.
+/// Charts are hand-drawn with CustomPaint (no charting package). Thin
+/// lines, rounded bars, lime for the most recent value, and a tooltip
+/// on press.
 
-/// Circular calorie-progress ring with a percentage in the middle.
-class CalorieRing extends StatelessWidget {
-  const CalorieRing({
-    super.key,
-    required this.progress,
-    this.size = 92,
-    this.strokeWidth = 10,
-    this.color = AppColors.primary,
-    this.trackColor = const Color(0xFFE2E5E3),
-  });
-
-  /// 0.0 - 1.0
-  final double progress;
-  final double size;
-  final double strokeWidth;
-  final Color color;
-  final Color trackColor;
-
-  @override
-  Widget build(BuildContext context) {
-    final value = progress.clamp(0.0, 1.0);
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: value),
-      duration: const Duration(milliseconds: 700),
-      curve: Curves.easeOutCubic,
-      builder: (context, animated, _) {
-        return SizedBox(
-          width: size,
-          height: size,
-          child: CustomPaint(
-            painter: _RingPainter(
-              progress: animated,
-              strokeWidth: strokeWidth,
-              color: color,
-              trackColor: trackColor,
-            ),
-            child: Center(
-              child: Text(
-                '${(animated * 100).round()}%',
-                style: TextStyle(
-                  fontSize: size * 0.22,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.primaryDeep,
-                ),
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-class _RingPainter extends CustomPainter {
-  _RingPainter({
-    required this.progress,
-    required this.strokeWidth,
-    required this.color,
-    required this.trackColor,
-  });
-
-  final double progress;
-  final double strokeWidth;
-  final Color color;
-  final Color trackColor;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final rect = Offset.zero & size;
-    final center = rect.center;
-    final radius = (math.min(size.width, size.height) - strokeWidth) / 2;
-
-    final track = Paint()
-      ..color = trackColor
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round;
-    canvas.drawCircle(center, radius, track);
-
-    if (progress <= 0) return;
-
-    final arc = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round;
-    canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius),
-      -math.pi / 2,
-      2 * math.pi * progress,
-      false,
-      arc,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_RingPainter old) =>
-      old.progress != progress || old.color != color;
-}
-
-/// Vertical "thermometer" gauge used by the macro cards.
-class MacroGauge extends StatelessWidget {
-  const MacroGauge({
-    super.key,
-    required this.value,
-    required this.target,
-    required this.color,
-    this.height = 56,
-    this.width = 12,
-  });
-
-  final double value;
-  final double target;
-  final Color color;
-  final double height;
-  final double width;
-
-  @override
-  Widget build(BuildContext context) {
-    final fill = target <= 0 ? 0.0 : (value / target).clamp(0.0, 1.0);
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: fill),
-      duration: const Duration(milliseconds: 700),
-      curve: Curves.easeOutCubic,
-      builder: (context, animated, _) => Container(
-        width: width,
-        height: height,
-        decoration: BoxDecoration(
-          color: const Color(0xFFECEFEE),
-          borderRadius: BorderRadius.circular(width),
-        ),
-        alignment: Alignment.bottomCenter,
-        child: Container(
-          width: width,
-          height: height * animated,
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(width),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Compact bar chart of recent weigh-ins, used on the dashboard.
-/// The most recent bar is highlighted.
-class WeightBarChart extends StatelessWidget {
+/// Compact rounded bar chart of recent weigh-ins. The latest bar is lime;
+/// press any bar to see its value.
+class WeightBarChart extends StatefulWidget {
   const WeightBarChart({
     super.key,
     required this.values,
-    this.height = 84,
+    this.labels,
+    this.height = 96,
   });
 
   final List<double> values;
+  final List<String>? labels;
   final double height;
 
   @override
+  State<WeightBarChart> createState() => _WeightBarChartState();
+}
+
+class _WeightBarChartState extends State<WeightBarChart> {
+  int? _active;
+
+  @override
   Widget build(BuildContext context) {
+    final p = context.palette;
+    final t = context.type;
+    final values = widget.values;
     if (values.isEmpty) {
       return SizedBox(
-        height: height,
+        height: widget.height,
         child: Center(
           child: Text(
             'Log a weigh-in to see your trend',
-            style: Theme.of(context).textTheme.bodyMedium,
+            style: t.bodySecondary,
           ),
         ),
       );
@@ -181,113 +49,248 @@ class WeightBarChart extends StatelessWidget {
 
     final maxV = values.reduce(math.max);
     final minV = values.reduce(math.min);
-    // Pad the range so a flat series still renders visible bars.
     final range = (maxV - minV).abs() < 0.6 ? 0.6 : (maxV - minV);
     final floor = minV - range * 0.35;
+    final n = values.length;
 
-    const gap = 8.0;
-    const maxBarWidth = 32.0;
+    final summary = n == 1
+        ? 'One weigh-in: ${values.first.toStringAsFixed(1)} kilograms'
+        : 'Last $n weigh-ins, from ${values.first.toStringAsFixed(1)} to '
+              '${values.last.toStringAsFixed(1)} kilograms';
 
-    return SizedBox(
-      height: height,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          // Cap bar width so one or two weigh-ins don't render as a
-          // full-width slab.
-          final n = values.length;
-          final barWidth = ((constraints.maxWidth - gap * (n - 1)) / n)
-              .clamp(4.0, maxBarWidth);
-          final bars = Row(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              for (var i = 0; i < n; i++) ...[
-                TweenAnimationBuilder<double>(
-                  tween: Tween(
-                    begin: 0,
-                    end: n == 1
-                        ? 0.6
-                        : ((values[i] - floor) / (maxV - floor))
-                            .clamp(0.15, 1.0),
-                  ),
-                  duration: Duration(milliseconds: 450 + i * 60),
-                  curve: Curves.easeOutCubic,
-                  builder: (context, t, _) => Container(
-                    width: barWidth,
-                    height: height * t,
-                    decoration: BoxDecoration(
-                      color: i == n - 1 ? AppColors.primary : AppColors.mint,
-                      borderRadius: BorderRadius.circular(6),
+    return Semantics(
+      label: summary,
+      container: true,
+      child: ExcludeSemantics(
+        child: SizedBox(
+          height: widget.height + 28,
+          child: LayoutBuilder(
+            builder: (context, c) {
+              const gap = Space.s8;
+              final barW = ((c.maxWidth - gap * (n - 1)) / n).clamp(6.0, 28.0);
+              final used = barW * n + gap * (n - 1);
+              int? hit(Offset pos) {
+                final x = pos.dx - (c.maxWidth - used) / 2;
+                if (x < 0 || x > used) return null;
+                return (x / (barW + gap)).floor().clamp(0, n - 1);
+              }
+
+              void select(Offset pos) {
+                final i = hit(pos);
+                if (i != _active) {
+                  if (i != null) HapticFeedback.selectionClick();
+                  setState(() => _active = i);
+                }
+              }
+
+              return GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTapDown: (d) => select(d.localPosition),
+                onTapUp: (_) => setState(() => _active = null),
+                onTapCancel: () => setState(() => _active = null),
+                onHorizontalDragUpdate: (d) => select(d.localPosition),
+                onHorizontalDragEnd: (_) => setState(() => _active = null),
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Positioned.fill(
+                      top: 28,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          for (var i = 0; i < n; i++) ...[
+                            TweenAnimationBuilder<double>(
+                              tween: Tween(
+                                begin: 0,
+                                end: n == 1
+                                    ? 0.6
+                                    : ((values[i] - floor) / (maxV - floor))
+                                          .clamp(0.15, 1.0),
+                              ),
+                              duration: Motion.of(
+                                context,
+                                Motion.ring +
+                                    Motion.stagger *
+                                        math.min(i, Motion.maxStaggered),
+                              ),
+                              curve: Motion.springSoft,
+                              builder: (context, v, _) => AnimatedContainer(
+                                duration: Motion.of(context, Motion.short),
+                                width: barW,
+                                height: math.max(4, widget.height * v),
+                                decoration: BoxDecoration(
+                                  color: i == n - 1
+                                      ? p.accent
+                                      : (_active == i
+                                            ? p.textTertiary
+                                            : p.surfaceMuted),
+                                  borderRadius: BorderRadius.circular(barW / 2),
+                                ),
+                              ),
+                            ),
+                            if (i != n - 1) const SizedBox(width: gap),
+                          ],
+                        ],
+                      ),
                     ),
-                  ),
+                    if (_active != null)
+                      Positioned(
+                        top: 0,
+                        left:
+                            ((c.maxWidth - used) / 2 +
+                                    _active! * (barW + gap) +
+                                    barW / 2 -
+                                    40)
+                                .clamp(0.0, c.maxWidth - 80),
+                        width: 80,
+                        child: _Bubble(
+                          text:
+                              '${values[_active!].toStringAsFixed(1)} kg'
+                              '${widget.labels != null ? ' · ${widget.labels![_active!]}' : ''}',
+                        ),
+                      ),
+                  ],
                 ),
-                if (i != n - 1) const SizedBox(width: gap),
-              ],
-            ],
-          );
-          if (n > 1) {
-            return Align(alignment: Alignment.bottomCenter, child: bars);
-          }
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Expanded(
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    'Log another weigh-in to see your trend',
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              bars,
-            ],
-          );
-        },
+              );
+            },
+          ),
+        ),
       ),
     );
   }
 }
 
-/// Smooth weight-over-time line chart with a soft area fill, used on the
-/// progress screen. Drawn with a Catmull-Rom-style cubic through the
-/// points so it matches the curved line in the mockup.
-class WeightLineChart extends StatelessWidget {
+class _Bubble extends StatelessWidget {
+  const _Bubble({required this.text});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Center(
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: Space.s12,
+          vertical: Space.s4,
+        ),
+        decoration: ShapeDecoration(
+          color: p.isDark ? p.surfaceElevated : p.ink,
+          shape: const StadiumBorder(),
+        ),
+        child: Text(
+          text,
+          maxLines: 1,
+          style: context.type.caption.copyWith(
+            color: p.isDark ? p.textPrimary : p.onInk,
+            fontFeatures: AppType.tabular,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Thin weight-over-time line with a soft lime area fill. Press and drag
+/// to read any point.
+class WeightLineChart extends StatefulWidget {
   const WeightLineChart({
     super.key,
     required this.values,
+    this.labels,
     this.height = 180,
   });
 
   final List<double> values;
+  final List<String>? labels;
   final double height;
 
   @override
+  State<WeightLineChart> createState() => _WeightLineChartState();
+}
+
+class _WeightLineChartState extends State<WeightLineChart> {
+  int? _active;
+
+  @override
   Widget build(BuildContext context) {
+    final p = context.palette;
+    final t = context.type;
+    final values = widget.values;
     if (values.length < 2) {
       return SizedBox(
-        height: height,
+        height: widget.height,
         child: Center(
           child: Text(
             values.isEmpty
                 ? 'No weigh-ins recorded yet'
                 : 'Log another weigh-in to draw your trend',
-            style: Theme.of(context).textTheme.bodyMedium,
+            style: t.bodySecondary,
           ),
         ),
       );
     }
 
-    return SizedBox(
-      height: height,
-      width: double.infinity,
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: 1),
-        duration: const Duration(milliseconds: 800),
-        curve: Curves.easeOutCubic,
-        builder: (context, t, _) => CustomPaint(
-          painter: _LinePainter(values: values, reveal: t),
+    return Semantics(
+      container: true,
+      label:
+          'Weight trend over ${values.length} weigh-ins, from '
+          '${values.first.toStringAsFixed(1)} to ${values.last.toStringAsFixed(1)} kilograms',
+      child: ExcludeSemantics(
+        child: SizedBox(
+          height: widget.height,
+          width: double.infinity,
+          child: LayoutBuilder(
+            builder: (context, c) {
+              void select(Offset pos) {
+                final i = ((pos.dx / c.maxWidth) * (values.length - 1))
+                    .round()
+                    .clamp(0, values.length - 1);
+                if (i != _active) {
+                  HapticFeedback.selectionClick();
+                  setState(() => _active = i);
+                }
+              }
+
+              return GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTapDown: (d) => select(d.localPosition),
+                onTapUp: (_) => setState(() => _active = null),
+                onHorizontalDragUpdate: (d) => select(d.localPosition),
+                onHorizontalDragEnd: (_) => setState(() => _active = null),
+                onTapCancel: () => setState(() => _active = null),
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: 1),
+                  duration: Motion.of(
+                    context,
+                    const Duration(milliseconds: 800),
+                  ),
+                  curve: Curves.easeOutCubic,
+                  builder: (context, reveal, _) => CustomPaint(
+                    size: Size(c.maxWidth, widget.height),
+                    painter: _LinePainter(
+                      values: values,
+                      reveal: reveal,
+                      line: p.ink,
+                      fill: p.accent,
+                      dotRing: p.surface,
+                      active: _active,
+                      bubble: p.isDark ? p.surfaceElevated : p.ink,
+                      bubbleText:
+                          (p.isDark
+                                  ? t.caption.copyWith(color: p.textPrimary)
+                                  : t.caption.copyWith(color: p.onInk))
+                              .copyWith(fontFeatures: AppType.tabular),
+                      label: _active == null
+                          ? null
+                          : '${values[_active!].toStringAsFixed(1)} kg'
+                                '${widget.labels != null ? ' · ${widget.labels![_active!]}' : ''}',
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
         ),
       ),
     );
@@ -295,83 +298,283 @@ class WeightLineChart extends StatelessWidget {
 }
 
 class _LinePainter extends CustomPainter {
-  _LinePainter({required this.values, required this.reveal});
+  _LinePainter({
+    required this.values,
+    required this.reveal,
+    required this.line,
+    required this.fill,
+    required this.dotRing,
+    required this.bubble,
+    required this.bubbleText,
+    this.active,
+    this.label,
+  });
 
   final List<double> values;
   final double reveal;
+  final Color line;
+  final Color fill;
+  final Color dotRing;
+  final Color bubble;
+  final TextStyle bubbleText;
+  final int? active;
+  final String? label;
 
   @override
   void paint(Canvas canvas, Size size) {
     final maxV = values.reduce(math.max);
     final minV = values.reduce(math.min);
     final span = (maxV - minV).abs() < 0.5 ? 0.5 : (maxV - minV);
-    final top = maxV + span * 0.25;
+    final top = maxV + span * 0.45;
     final bottom = minV - span * 0.25;
+    const inset = 6.0;
 
-    Offset pointAt(int i) {
-      final x = values.length == 1
-          ? size.width / 2
-          : size.width * (i / (values.length - 1));
-      final y = size.height * ((top - values[i]) / (top - bottom));
-      return Offset(x, y);
-    }
-
-    final points = [for (var i = 0; i < values.length; i++) pointAt(i)];
-
-    final path = Path()..moveTo(points.first.dx, points.first.dy);
-    for (var i = 0; i < points.length - 1; i++) {
-      final p0 = points[i];
-      final p1 = points[i + 1];
-      final dx = (p1.dx - p0.dx) / 2;
-      path.cubicTo(p0.dx + dx, p0.dy, p1.dx - dx, p1.dy, p1.dx, p1.dy);
-    }
-
-    // Area fill under the curve.
-    final fillPath = Path.from(path)
-      ..lineTo(points.last.dx, size.height)
-      ..lineTo(points.first.dx, size.height)
-      ..close();
-    canvas.drawPath(
-      fillPath,
-      Paint()..color = AppColors.mintSoft.withValues(alpha: 0.9 * reveal),
+    Offset at(int i) => Offset(
+      inset + (size.width - inset * 2) * (i / (values.length - 1)),
+      size.height * ((top - values[i]) / (top - bottom)),
     );
 
-    // The stroke itself, revealed left-to-right.
-    final metrics = path.computeMetrics().toList();
+    final pts = [for (var i = 0; i < values.length; i++) at(i)];
+    final path = Path()..moveTo(pts.first.dx, pts.first.dy);
+    for (var i = 0; i < pts.length - 1; i++) {
+      final a = pts[i], b = pts[i + 1];
+      final dx = (b.dx - a.dx) / 2;
+      path.cubicTo(a.dx + dx, a.dy, b.dx - dx, b.dy, b.dx, b.dy);
+    }
+
+    final area = Path.from(path)
+      ..lineTo(pts.last.dx, size.height)
+      ..lineTo(pts.first.dx, size.height)
+      ..close();
+    canvas.drawPath(
+      area,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            fill.withValues(alpha: 0.55 * reveal),
+            fill.withValues(alpha: 0),
+          ],
+        ).createShader(Offset.zero & size),
+    );
+
     final stroke = Paint()
-      ..color = const Color(0xFF3E6B57)
+      ..color = line
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 3.5
+      ..strokeWidth = 2
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
-
-    for (final m in metrics) {
+    for (final m in path.computeMetrics()) {
       canvas.drawPath(m.extractPath(0, m.length * reveal), stroke);
     }
 
-    // Dots on each recorded point that has been revealed.
-    final dot = Paint()..color = const Color(0xFF3E6B57);
-    final dotRing = Paint()
-      ..color = Colors.white
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.5;
-    for (var i = 0; i < points.length; i++) {
-      final progressAt = points.length == 1 ? 1.0 : i / (points.length - 1);
-      if (progressAt > reveal) continue;
-      canvas.drawCircle(points[i], 4.5, dot);
-      canvas.drawCircle(points[i], 4.5, dotRing);
+    // Only the latest point (and the pressed one) get a dot.
+    void dot(Offset o, double r) {
+      canvas.drawCircle(o, r + 2.5, Paint()..color = dotRing);
+      canvas.drawCircle(o, r, Paint()..color = line);
+    }
+
+    if (reveal >= 1) dot(pts.last, 4);
+    if (active != null && label != null) {
+      final o = pts[active!];
+      canvas.drawLine(
+        Offset(o.dx, 0),
+        Offset(o.dx, size.height),
+        Paint()
+          ..color = line.withValues(alpha: 0.15)
+          ..strokeWidth = 1,
+      );
+      dot(o, 4.5);
+      final tp = TextPainter(
+        text: TextSpan(text: label, style: bubbleText),
+        textDirection: TextDirection.ltr,
+        maxLines: 1,
+      )..layout();
+      final w = tp.width + 20, h = tp.height + 8;
+      final left = (o.dx - w / 2).clamp(0.0, size.width - w);
+      final topY = math.max(0.0, o.dy - h - 14);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(left, topY, w, h),
+          Radius.circular(h / 2),
+        ),
+        Paint()..color = bubble,
+      );
+      tp.paint(canvas, Offset(left + 10, topY + 4));
     }
   }
 
   @override
   bool shouldRepaint(_LinePainter old) =>
-      old.reveal != reveal || !listEquals(old.values, values);
+      old.reveal != reveal ||
+      old.active != active ||
+      old.line != line ||
+      old.values.length != values.length ||
+      !_eq(old.values, values);
 
-  static bool listEquals(List<double> a, List<double> b) {
-    if (a.length != b.length) return false;
+  static bool _eq(List<double> a, List<double> b) {
     for (var i = 0; i < a.length; i++) {
       if (a[i] != b[i]) return false;
     }
     return true;
+  }
+}
+
+/// Seven rounded bars of daily calories with a thin goal line. Today is
+/// lime; press a bar for its value.
+class WeekCaloriesChart extends StatefulWidget {
+  const WeekCaloriesChart({
+    super.key,
+    required this.values,
+    required this.labels,
+    required this.goal,
+    this.height = 132,
+  });
+
+  final List<int> values;
+  final List<String> labels;
+  final int goal;
+  final double height;
+
+  @override
+  State<WeekCaloriesChart> createState() => _WeekCaloriesChartState();
+}
+
+class _WeekCaloriesChartState extends State<WeekCaloriesChart> {
+  int? _active;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final t = context.type;
+    final n = widget.values.length;
+    final top = math.max(
+      widget.goal * 1.15,
+      widget.values.fold<int>(0, math.max).toDouble(),
+    );
+    final goalFrac = top <= 0 ? 0.0 : widget.goal / top;
+    final labelH =
+        t.caption.fontSize! * MediaQuery.textScalerOf(context).scale(1) +
+        Space.s12;
+
+    return Semantics(
+      container: true,
+      label:
+          'Calories over the last $n days: '
+          '${[for (var i = 0; i < n; i++) '${widget.labels[i]} ${widget.values[i]}'].join(', ')}. '
+          'Goal ${widget.goal} kilocalories.',
+      child: ExcludeSemantics(
+        child: SizedBox(
+          height: widget.height + labelH + 28,
+          child: LayoutBuilder(
+            builder: (context, c) {
+              final slot = c.maxWidth / n;
+              final barW = (slot * 0.5).clamp(8.0, 26.0);
+              void select(Offset pos) {
+                final i = (pos.dx / slot).floor().clamp(0, n - 1);
+                if (i != _active) {
+                  HapticFeedback.selectionClick();
+                  setState(() => _active = i);
+                }
+              }
+
+              return GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTapDown: (d) => select(d.localPosition),
+                onTapUp: (_) => setState(() => _active = null),
+                onTapCancel: () => setState(() => _active = null),
+                onHorizontalDragUpdate: (d) => select(d.localPosition),
+                onHorizontalDragEnd: (_) => setState(() => _active = null),
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    // goal line
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      top: 28 + widget.height * (1 - goalFrac),
+                      child: Container(height: 1, color: p.hairline),
+                    ),
+                    Positioned.fill(
+                      top: 28,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          for (var i = 0; i < n; i++)
+                            SizedBox(
+                              width: slot,
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  TweenAnimationBuilder<double>(
+                                    tween: Tween(
+                                      begin: 0,
+                                      end: top <= 0
+                                          ? 0
+                                          : widget.values[i] / top,
+                                    ),
+                                    duration: Motion.of(
+                                      context,
+                                      Motion.ring +
+                                          Motion.stagger *
+                                              math.min(i, Motion.maxStaggered),
+                                    ),
+                                    curve: Motion.springSoft,
+                                    builder: (context, v, _) => Container(
+                                      width: barW,
+                                      height: math.max(
+                                        barW,
+                                        widget.height * v.clamp(0.0, 1.0),
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: i == n - 1
+                                            ? p.accent
+                                            : (_active == i
+                                                  ? p.textTertiary
+                                                  : p.surfaceMuted),
+                                        borderRadius: BorderRadius.circular(
+                                          barW / 2,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    height: labelH,
+                                    child: Center(
+                                      child: Text(
+                                        widget.labels[i],
+                                        style: t.caption.copyWith(
+                                          color: i == n - 1
+                                              ? p.textPrimary
+                                              : p.textTertiary,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    if (_active != null)
+                      Positioned(
+                        top: 0,
+                        left: (slot * _active! + slot / 2 - 50).clamp(
+                          0.0,
+                          c.maxWidth - 100,
+                        ),
+                        width: 100,
+                        child: _Bubble(text: '${widget.values[_active!]} kcal'),
+                      ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
   }
 }
