@@ -1,0 +1,51 @@
+label,sex,age,height_cm,weight_kg,target_kg,activity,goal_date,status,tier,maintenance,target_kcal,effective_date,rate
+"worked example, 1 month",Female,30,160,60,55,Light,2027-02-03,adjusted,standard,1772,1200,2027-03-13,0.52
+"worked example, 2 months",Female,30,160,60,55,Light,2027-03-06,adjusted,standard,1772,1200,2027-03-13,0.52
+"worked example, 3 months",Female,30,160,60,55,Light,2027-04-05,ok,standard,1772,1349,2027-04-05,0.38
+"worked example, 6 months",Female,30,160,60,55,Light,2027-07-05,ok,gentle,1772,1561,2027-07-05,0.19
+"male, rate cap binds",Male,35,180,110,90,Active,2027-03-05,adjusted,assertive,3545,2445,2027-05-24,1.0
+male floor binds,Male,60,165,70,65,Sedentary,2027-02-13,adjusted,gentle,1724,1500,2027-06-26,0.2
+assertive but allowed,Male,28,178,95,88,Moderate,2027-03-01,needs_acknowledgement,assertive,2988,2025,2027-03-01,0.88
+gentle,Female,45,158,72,70,Sedentary,2027-05-04,ok,gentle,1586,1457,2027-05-04,0.12
+already at goal,Female,25,165,60,62,Light,2027-02-03,maintain,maintain,1850,1850,2027-02-03,0.0
+goal below BMI 18.5,Female,22,170,60,50,Light,2027-07-23,target_weight_unsafe,infeasible,1913,1913,2027-07-23,0.0
+no safe deficit,Female,75,145,50,45,Sedentary,2027-10-31,no_safe_deficit,infeasible,1044,1200,2027-10-31,0.0
+other sex,Other,33,170,85,75,Light,2027-06-03,ok,standard,2296,1782,2027-06-03,0.47
+random 13,Male,47,153,52.0,45.5,Light,2027-05-04,adjusted,gentle,1714,1500,2027-08-27,0.19
+random 14,Male,29,170,91.1,85.4,Sedentary,2028-01-04,ok,gentle,2200,2080,2028-01-04,0.11
+random 15,Female,37,152,60.2,46.4,Active,2027-03-05,adjusted,assertive,2080,1200,2027-05-05,0.8
+random 16,Other,32,158,84.2,77.5,Light,2027-04-04,ok,standard,2188,1615,2027-04-04,0.52
+random 17,Male,47,172,72.8,58.3,Moderate,2027-04-04,adjusted,assertive,2438,1500,2027-05-04,0.85
+random 18,Other,25,160,91.6,89.5,Moderate,2027-07-03,ok,gentle,2655,2565,2027-07-03,0.08
+random 19,Other,24,165,102.8,88.8,Very Active,2027-05-04,needs_acknowledgement,assertive,3536,2638,2027-05-04,0.82
+random 20,Male,29,165,85.5,83.2,Very Active,2028-01-04,ok,gentle,3318,3269,2028-01-04,0.04
+random 21,Other,44,152,69.0,64.3,Moderate,2027-01-25,adjusted,standard,2080,1500,2027-03-08,0.53
+random 22,Other,58,180,105.7,95.6,Sedentary,2028-01-04,ok,gentle,2177,1964,2028-01-04,0.19
+random 23,Other,26,169,83.5,80.3,Moderate,2027-01-18,adjusted,assertive,2609,1509,2027-01-27,1.0
+random 24,Female,50,166,82.7,67.7,Light,2027-07-03,ok,standard,1999,1357,2027-07-03,0.58
+random 25,Male,47,159,92.1,86.5,Sedentary,2028-01-04,ok,gentle,2022,1904,2028-01-04,0.11
+random 26,Male,62,164,100.9,88.6,Light,2027-10-01,ok,standard,2377,2027,2027-10-01,0.32
+random 27,Female,41,190,117.6,115.0,Moderate,2027-01-25,needs_acknowledgement,assertive,3096,2143,2027-01-25,0.87
+random 28,Male,45,156,79.5,71.0,Moderate,2027-02-03,adjusted,assertive,2403,1500,2027-03-18,0.82
+random 29,Other,45,165,101.2,96.1,Very Active,2028-01-04,ok,gentle,3306,3199,2028-01-04,0.1
+random 30,Male,59,181,117.5,103.9,Light,2027-07-03,ok,standard,2772,2191,2027-07-03,0.53
+random 31,Female,28,157,69.7,63.5,Moderate,2027-03-05,ok,standard,2135,1339,2027-03-05,0.72
+random 32,Other,30,187,98.7,86.1,Light,2027-03-05,adjusted,assertive,2651,1551,2027-04-03,1.0
+random 33,Male,24,162,68.3,65.8,Sedentary,2027-07-03,ok,gentle,1897,1790,2027-07-03,0.1
+random 34,Female,18,173,97.8,93.2,Moderate,2028-01-04,ok,gentle,2803,2706,2028-01-04,0.09
+random 35,Other,43,155,78.1,67.8,Moderate,2027-05-04,ok,standard,2258,1597,2027-05-04,0.6
+random 36,Male,30,172,90.2,83.9,Light,2027-02-18,adjusted,assertive,2519,1500,2027-02-21,0.93
+random 37,Male,57,158,81.1,63.6,Active,2027-05-04,adjusted,assertive,2619,1519,2027-05-07,1.0
+random 38,Female,62,151,56.8,46.1,Moderate,2027-10-01,ok,standard,1613,1308,2027-10-01,0.28
+random 39,Female,29,166,64.8,55.9,Sedentary,2027-02-18,adjusted,standard,1655,1200,2027-06-04,0.41
+random 40,Female,30,154,59.2,48.5,Light,2027-10-01,ok,standard,1710,1405,2027-10-01,0.28
+random 41,Male,22,172,76.6,61.8,Sedentary,2027-10-01,ok,standard,2083,1661,2027-10-01,0.38
+random 42,Male,27,158,73.2,69.0,Light,2027-01-25,adjusted,standard,2186,1500,2027-02-21,0.62
+random 43,Other,59,166,100.6,83.3,Light,2027-02-18,adjusted,standard,2297,1500,2027-06-21,0.72
+random 44,Other,61,177,109.2,93.8,Very Active,2027-05-04,needs_acknowledgement,assertive,3449,2461,2027-05-04,0.9
+random 45,Other,36,176,105.6,91.8,Active,2027-02-18,adjusted,assertive,3274,2174,2027-04-11,1.0
+random 46,Female,54,185,85.8,83.4,Active,2027-01-18,adjusted,assertive,2731,1631,2027-01-21,1.0
+random 47,Female,56,165,71.5,59.4,Light,2027-03-05,adjusted,standard,1795,1200,2027-06-10,0.54
+random 48,Female,27,190,116.0,99.8,Sedentary,2027-01-18,adjusted,assertive,2462,1362,2027-04-28,1.0
+random 49,Female,62,188,109.5,95.0,Very Active,2027-01-25,adjusted,assertive,3418,2318,2027-04-16,1.0
+random 50,Female,34,179,79.8,70.7,Light,2028-01-04,ok,gentle,2180,1988,2028-01-04,0.17

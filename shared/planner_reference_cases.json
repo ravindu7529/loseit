@@ -1,0 +1,1052 @@
+[
+ {
+  "label": "worked example, 1 month",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 60,
+   "target_weight_kg": 55,
+   "activity_level": "Light",
+   "goal_date": "2027-02-03"
+  },
+  "expected": {
+   "status": "adjusted",
+   "tier": "standard",
+   "maintenance_kcal": 1772,
+   "daily_target_kcal": 1200,
+   "effective_goal_date": "2027-03-13",
+   "weekly_rate_kg": 0.52
+  }
+ },
+ {
+  "label": "worked example, 2 months",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 60,
+   "target_weight_kg": 55,
+   "activity_level": "Light",
+   "goal_date": "2027-03-06"
+  },
+  "expected": {
+   "status": "adjusted",
+   "tier": "standard",
+   "maintenance_kcal": 1772,
+   "daily_target_kcal": 1200,
+   "effective_goal_date": "2027-03-13",
+   "weekly_rate_kg": 0.52
+  }
+ },
+ {
+  "label": "worked example, 3 months",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 60,
+   "target_weight_kg": 55,
+   "activity_level": "Light",
+   "goal_date": "2027-04-05"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "standard",
+   "maintenance_kcal": 1772,
+   "daily_target_kcal": 1349,
+   "effective_goal_date": "2027-04-05",
+   "weekly_rate_kg": 0.38
+  }
+ },
+ {
+  "label": "worked example, 6 months",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 60,
+   "target_weight_kg": 55,
+   "activity_level": "Light",
+   "goal_date": "2027-07-05"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "gentle",
+   "maintenance_kcal": 1772,
+   "daily_target_kcal": 1561,
+   "effective_goal_date": "2027-07-05",
+   "weekly_rate_kg": 0.19
+  }
+ },
+ {
+  "label": "male, rate cap binds",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Male",
+   "age": 35,
+   "height_cm": 180,
+   "weight_kg": 110,
+   "target_weight_kg": 90,
+   "activity_level": "Active",
+   "goal_date": "2027-03-05"
+  },
+  "expected": {
+   "status": "adjusted",
+   "tier": "assertive",
+   "maintenance_kcal": 3545,
+   "daily_target_kcal": 2445,
+   "effective_goal_date": "2027-05-24",
+   "weekly_rate_kg": 1.0
+  }
+ },
+ {
+  "label": "male floor binds",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Male",
+   "age": 60,
+   "height_cm": 165,
+   "weight_kg": 70,
+   "target_weight_kg": 65,
+   "activity_level": "Sedentary",
+   "goal_date": "2027-02-13"
+  },
+  "expected": {
+   "status": "adjusted",
+   "tier": "gentle",
+   "maintenance_kcal": 1724,
+   "daily_target_kcal": 1500,
+   "effective_goal_date": "2027-06-26",
+   "weekly_rate_kg": 0.2
+  }
+ },
+ {
+  "label": "assertive but allowed",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Male",
+   "age": 28,
+   "height_cm": 178,
+   "weight_kg": 95,
+   "target_weight_kg": 88,
+   "activity_level": "Moderate",
+   "goal_date": "2027-03-01"
+  },
+  "expected": {
+   "status": "needs_acknowledgement",
+   "tier": "assertive",
+   "maintenance_kcal": 2988,
+   "daily_target_kcal": 2025,
+   "effective_goal_date": "2027-03-01",
+   "weekly_rate_kg": 0.88
+  }
+ },
+ {
+  "label": "gentle",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Female",
+   "age": 45,
+   "height_cm": 158,
+   "weight_kg": 72,
+   "target_weight_kg": 70,
+   "activity_level": "Sedentary",
+   "goal_date": "2027-05-04"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "gentle",
+   "maintenance_kcal": 1586,
+   "daily_target_kcal": 1457,
+   "effective_goal_date": "2027-05-04",
+   "weekly_rate_kg": 0.12
+  }
+ },
+ {
+  "label": "already at goal",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Female",
+   "age": 25,
+   "height_cm": 165,
+   "weight_kg": 60,
+   "target_weight_kg": 62,
+   "activity_level": "Light",
+   "goal_date": "2027-02-03"
+  },
+  "expected": {
+   "status": "maintain",
+   "tier": "maintain",
+   "maintenance_kcal": 1850,
+   "daily_target_kcal": 1850,
+   "effective_goal_date": "2027-02-03",
+   "weekly_rate_kg": 0.0
+  }
+ },
+ {
+  "label": "goal below BMI 18.5",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Female",
+   "age": 22,
+   "height_cm": 170,
+   "weight_kg": 60,
+   "target_weight_kg": 50,
+   "activity_level": "Light",
+   "goal_date": "2027-07-23"
+  },
+  "expected": {
+   "status": "target_weight_unsafe",
+   "tier": "infeasible",
+   "maintenance_kcal": 1913,
+   "daily_target_kcal": 1913,
+   "effective_goal_date": "2027-07-23",
+   "weekly_rate_kg": 0.0
+  }
+ },
+ {
+  "label": "no safe deficit",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Female",
+   "age": 75,
+   "height_cm": 145,
+   "weight_kg": 50,
+   "target_weight_kg": 45,
+   "activity_level": "Sedentary",
+   "goal_date": "2027-10-31"
+  },
+  "expected": {
+   "status": "no_safe_deficit",
+   "tier": "infeasible",
+   "maintenance_kcal": 1044,
+   "daily_target_kcal": 1200,
+   "effective_goal_date": "2027-10-31",
+   "weekly_rate_kg": 0.0
+  }
+ },
+ {
+  "label": "other sex",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Other",
+   "age": 33,
+   "height_cm": 170,
+   "weight_kg": 85,
+   "target_weight_kg": 75,
+   "activity_level": "Light",
+   "goal_date": "2027-06-03"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "standard",
+   "maintenance_kcal": 2296,
+   "daily_target_kcal": 1782,
+   "effective_goal_date": "2027-06-03",
+   "weekly_rate_kg": 0.47
+  }
+ },
+ {
+  "label": "random 13",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Male",
+   "age": 47,
+   "height_cm": 153,
+   "weight_kg": 52.0,
+   "target_weight_kg": 45.5,
+   "activity_level": "Light",
+   "goal_date": "2027-05-04"
+  },
+  "expected": {
+   "status": "adjusted",
+   "tier": "gentle",
+   "maintenance_kcal": 1714,
+   "daily_target_kcal": 1500,
+   "effective_goal_date": "2027-08-27",
+   "weekly_rate_kg": 0.19
+  }
+ },
+ {
+  "label": "random 14",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Male",
+   "age": 29,
+   "height_cm": 170,
+   "weight_kg": 91.1,
+   "target_weight_kg": 85.4,
+   "activity_level": "Sedentary",
+   "goal_date": "2028-01-04"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "gentle",
+   "maintenance_kcal": 2200,
+   "daily_target_kcal": 2080,
+   "effective_goal_date": "2028-01-04",
+   "weekly_rate_kg": 0.11
+  }
+ },
+ {
+  "label": "random 15",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Female",
+   "age": 37,
+   "height_cm": 152,
+   "weight_kg": 60.2,
+   "target_weight_kg": 46.4,
+   "activity_level": "Active",
+   "goal_date": "2027-03-05"
+  },
+  "expected": {
+   "status": "adjusted",
+   "tier": "assertive",
+   "maintenance_kcal": 2080,
+   "daily_target_kcal": 1200,
+   "effective_goal_date": "2027-05-05",
+   "weekly_rate_kg": 0.8
+  }
+ },
+ {
+  "label": "random 16",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Other",
+   "age": 32,
+   "height_cm": 158,
+   "weight_kg": 84.2,
+   "target_weight_kg": 77.5,
+   "activity_level": "Light",
+   "goal_date": "2027-04-04"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "standard",
+   "maintenance_kcal": 2188,
+   "daily_target_kcal": 1615,
+   "effective_goal_date": "2027-04-04",
+   "weekly_rate_kg": 0.52
+  }
+ },
+ {
+  "label": "random 17",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Male",
+   "age": 47,
+   "height_cm": 172,
+   "weight_kg": 72.8,
+   "target_weight_kg": 58.3,
+   "activity_level": "Moderate",
+   "goal_date": "2027-04-04"
+  },
+  "expected": {
+   "status": "adjusted",
+   "tier": "assertive",
+   "maintenance_kcal": 2438,
+   "daily_target_kcal": 1500,
+   "effective_goal_date": "2027-05-04",
+   "weekly_rate_kg": 0.85
+  }
+ },
+ {
+  "label": "random 18",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Other",
+   "age": 25,
+   "height_cm": 160,
+   "weight_kg": 91.6,
+   "target_weight_kg": 89.5,
+   "activity_level": "Moderate",
+   "goal_date": "2027-07-03"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "gentle",
+   "maintenance_kcal": 2655,
+   "daily_target_kcal": 2565,
+   "effective_goal_date": "2027-07-03",
+   "weekly_rate_kg": 0.08
+  }
+ },
+ {
+  "label": "random 19",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Other",
+   "age": 24,
+   "height_cm": 165,
+   "weight_kg": 102.8,
+   "target_weight_kg": 88.8,
+   "activity_level": "Very Active",
+   "goal_date": "2027-05-04"
+  },
+  "expected": {
+   "status": "needs_acknowledgement",
+   "tier": "assertive",
+   "maintenance_kcal": 3536,
+   "daily_target_kcal": 2638,
+   "effective_goal_date": "2027-05-04",
+   "weekly_rate_kg": 0.82
+  }
+ },
+ {
+  "label": "random 20",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Male",
+   "age": 29,
+   "height_cm": 165,
+   "weight_kg": 85.5,
+   "target_weight_kg": 83.2,
+   "activity_level": "Very Active",
+   "goal_date": "2028-01-04"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "gentle",
+   "maintenance_kcal": 3318,
+   "daily_target_kcal": 3269,
+   "effective_goal_date": "2028-01-04",
+   "weekly_rate_kg": 0.04
+  }
+ },
+ {
+  "label": "random 21",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Other",
+   "age": 44,
+   "height_cm": 152,
+   "weight_kg": 69.0,
+   "target_weight_kg": 64.3,
+   "activity_level": "Moderate",
+   "goal_date": "2027-01-25"
+  },
+  "expected": {
+   "status": "adjusted",
+   "tier": "standard",
+   "maintenance_kcal": 2080,
+   "daily_target_kcal": 1500,
+   "effective_goal_date": "2027-03-08",
+   "weekly_rate_kg": 0.53
+  }
+ },
+ {
+  "label": "random 22",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Other",
+   "age": 58,
+   "height_cm": 180,
+   "weight_kg": 105.7,
+   "target_weight_kg": 95.6,
+   "activity_level": "Sedentary",
+   "goal_date": "2028-01-04"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "gentle",
+   "maintenance_kcal": 2177,
+   "daily_target_kcal": 1964,
+   "effective_goal_date": "2028-01-04",
+   "weekly_rate_kg": 0.19
+  }
+ },
+ {
+  "label": "random 23",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Other",
+   "age": 26,
+   "height_cm": 169,
+   "weight_kg": 83.5,
+   "target_weight_kg": 80.3,
+   "activity_level": "Moderate",
+   "goal_date": "2027-01-18"
+  },
+  "expected": {
+   "status": "adjusted",
+   "tier": "assertive",
+   "maintenance_kcal": 2609,
+   "daily_target_kcal": 1509,
+   "effective_goal_date": "2027-01-27",
+   "weekly_rate_kg": 1.0
+  }
+ },
+ {
+  "label": "random 24",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Female",
+   "age": 50,
+   "height_cm": 166,
+   "weight_kg": 82.7,
+   "target_weight_kg": 67.7,
+   "activity_level": "Light",
+   "goal_date": "2027-07-03"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "standard",
+   "maintenance_kcal": 1999,
+   "daily_target_kcal": 1357,
+   "effective_goal_date": "2027-07-03",
+   "weekly_rate_kg": 0.58
+  }
+ },
+ {
+  "label": "random 25",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Male",
+   "age": 47,
+   "height_cm": 159,
+   "weight_kg": 92.1,
+   "target_weight_kg": 86.5,
+   "activity_level": "Sedentary",
+   "goal_date": "2028-01-04"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "gentle",
+   "maintenance_kcal": 2022,
+   "daily_target_kcal": 1904,
+   "effective_goal_date": "2028-01-04",
+   "weekly_rate_kg": 0.11
+  }
+ },
+ {
+  "label": "random 26",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Male",
+   "age": 62,
+   "height_cm": 164,
+   "weight_kg": 100.9,
+   "target_weight_kg": 88.6,
+   "activity_level": "Light",
+   "goal_date": "2027-10-01"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "standard",
+   "maintenance_kcal": 2377,
+   "daily_target_kcal": 2027,
+   "effective_goal_date": "2027-10-01",
+   "weekly_rate_kg": 0.32
+  }
+ },
+ {
+  "label": "random 27",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 190,
+   "weight_kg": 117.6,
+   "target_weight_kg": 115.0,
+   "activity_level": "Moderate",
+   "goal_date": "2027-01-25"
+  },
+  "expected": {
+   "status": "needs_acknowledgement",
+   "tier": "assertive",
+   "maintenance_kcal": 3096,
+   "daily_target_kcal": 2143,
+   "effective_goal_date": "2027-01-25",
+   "weekly_rate_kg": 0.87
+  }
+ },
+ {
+  "label": "random 28",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Male",
+   "age": 45,
+   "height_cm": 156,
+   "weight_kg": 79.5,
+   "target_weight_kg": 71.0,
+   "activity_level": "Moderate",
+   "goal_date": "2027-02-03"
+  },
+  "expected": {
+   "status": "adjusted",
+   "tier": "assertive",
+   "maintenance_kcal": 2403,
+   "daily_target_kcal": 1500,
+   "effective_goal_date": "2027-03-18",
+   "weekly_rate_kg": 0.82
+  }
+ },
+ {
+  "label": "random 29",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Other",
+   "age": 45,
+   "height_cm": 165,
+   "weight_kg": 101.2,
+   "target_weight_kg": 96.1,
+   "activity_level": "Very Active",
+   "goal_date": "2028-01-04"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "gentle",
+   "maintenance_kcal": 3306,
+   "daily_target_kcal": 3199,
+   "effective_goal_date": "2028-01-04",
+   "weekly_rate_kg": 0.1
+  }
+ },
+ {
+  "label": "random 30",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Male",
+   "age": 59,
+   "height_cm": 181,
+   "weight_kg": 117.5,
+   "target_weight_kg": 103.9,
+   "activity_level": "Light",
+   "goal_date": "2027-07-03"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "standard",
+   "maintenance_kcal": 2772,
+   "daily_target_kcal": 2191,
+   "effective_goal_date": "2027-07-03",
+   "weekly_rate_kg": 0.53
+  }
+ },
+ {
+  "label": "random 31",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Female",
+   "age": 28,
+   "height_cm": 157,
+   "weight_kg": 69.7,
+   "target_weight_kg": 63.5,
+   "activity_level": "Moderate",
+   "goal_date": "2027-03-05"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "standard",
+   "maintenance_kcal": 2135,
+   "daily_target_kcal": 1339,
+   "effective_goal_date": "2027-03-05",
+   "weekly_rate_kg": 0.72
+  }
+ },
+ {
+  "label": "random 32",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Other",
+   "age": 30,
+   "height_cm": 187,
+   "weight_kg": 98.7,
+   "target_weight_kg": 86.1,
+   "activity_level": "Light",
+   "goal_date": "2027-03-05"
+  },
+  "expected": {
+   "status": "adjusted",
+   "tier": "assertive",
+   "maintenance_kcal": 2651,
+   "daily_target_kcal": 1551,
+   "effective_goal_date": "2027-04-03",
+   "weekly_rate_kg": 1.0
+  }
+ },
+ {
+  "label": "random 33",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Male",
+   "age": 24,
+   "height_cm": 162,
+   "weight_kg": 68.3,
+   "target_weight_kg": 65.8,
+   "activity_level": "Sedentary",
+   "goal_date": "2027-07-03"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "gentle",
+   "maintenance_kcal": 1897,
+   "daily_target_kcal": 1790,
+   "effective_goal_date": "2027-07-03",
+   "weekly_rate_kg": 0.1
+  }
+ },
+ {
+  "label": "random 34",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Female",
+   "age": 18,
+   "height_cm": 173,
+   "weight_kg": 97.8,
+   "target_weight_kg": 93.2,
+   "activity_level": "Moderate",
+   "goal_date": "2028-01-04"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "gentle",
+   "maintenance_kcal": 2803,
+   "daily_target_kcal": 2706,
+   "effective_goal_date": "2028-01-04",
+   "weekly_rate_kg": 0.09
+  }
+ },
+ {
+  "label": "random 35",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Other",
+   "age": 43,
+   "height_cm": 155,
+   "weight_kg": 78.1,
+   "target_weight_kg": 67.8,
+   "activity_level": "Moderate",
+   "goal_date": "2027-05-04"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "standard",
+   "maintenance_kcal": 2258,
+   "daily_target_kcal": 1597,
+   "effective_goal_date": "2027-05-04",
+   "weekly_rate_kg": 0.6
+  }
+ },
+ {
+  "label": "random 36",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Male",
+   "age": 30,
+   "height_cm": 172,
+   "weight_kg": 90.2,
+   "target_weight_kg": 83.9,
+   "activity_level": "Light",
+   "goal_date": "2027-02-18"
+  },
+  "expected": {
+   "status": "adjusted",
+   "tier": "assertive",
+   "maintenance_kcal": 2519,
+   "daily_target_kcal": 1500,
+   "effective_goal_date": "2027-02-21",
+   "weekly_rate_kg": 0.93
+  }
+ },
+ {
+  "label": "random 37",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Male",
+   "age": 57,
+   "height_cm": 158,
+   "weight_kg": 81.1,
+   "target_weight_kg": 63.6,
+   "activity_level": "Active",
+   "goal_date": "2027-05-04"
+  },
+  "expected": {
+   "status": "adjusted",
+   "tier": "assertive",
+   "maintenance_kcal": 2619,
+   "daily_target_kcal": 1519,
+   "effective_goal_date": "2027-05-07",
+   "weekly_rate_kg": 1.0
+  }
+ },
+ {
+  "label": "random 38",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Female",
+   "age": 62,
+   "height_cm": 151,
+   "weight_kg": 56.8,
+   "target_weight_kg": 46.1,
+   "activity_level": "Moderate",
+   "goal_date": "2027-10-01"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "standard",
+   "maintenance_kcal": 1613,
+   "daily_target_kcal": 1308,
+   "effective_goal_date": "2027-10-01",
+   "weekly_rate_kg": 0.28
+  }
+ },
+ {
+  "label": "random 39",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Female",
+   "age": 29,
+   "height_cm": 166,
+   "weight_kg": 64.8,
+   "target_weight_kg": 55.9,
+   "activity_level": "Sedentary",
+   "goal_date": "2027-02-18"
+  },
+  "expected": {
+   "status": "adjusted",
+   "tier": "standard",
+   "maintenance_kcal": 1655,
+   "daily_target_kcal": 1200,
+   "effective_goal_date": "2027-06-04",
+   "weekly_rate_kg": 0.41
+  }
+ },
+ {
+  "label": "random 40",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 154,
+   "weight_kg": 59.2,
+   "target_weight_kg": 48.5,
+   "activity_level": "Light",
+   "goal_date": "2027-10-01"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "standard",
+   "maintenance_kcal": 1710,
+   "daily_target_kcal": 1405,
+   "effective_goal_date": "2027-10-01",
+   "weekly_rate_kg": 0.28
+  }
+ },
+ {
+  "label": "random 41",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Male",
+   "age": 22,
+   "height_cm": 172,
+   "weight_kg": 76.6,
+   "target_weight_kg": 61.8,
+   "activity_level": "Sedentary",
+   "goal_date": "2027-10-01"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "standard",
+   "maintenance_kcal": 2083,
+   "daily_target_kcal": 1661,
+   "effective_goal_date": "2027-10-01",
+   "weekly_rate_kg": 0.38
+  }
+ },
+ {
+  "label": "random 42",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Male",
+   "age": 27,
+   "height_cm": 158,
+   "weight_kg": 73.2,
+   "target_weight_kg": 69.0,
+   "activity_level": "Light",
+   "goal_date": "2027-01-25"
+  },
+  "expected": {
+   "status": "adjusted",
+   "tier": "standard",
+   "maintenance_kcal": 2186,
+   "daily_target_kcal": 1500,
+   "effective_goal_date": "2027-02-21",
+   "weekly_rate_kg": 0.62
+  }
+ },
+ {
+  "label": "random 43",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Other",
+   "age": 59,
+   "height_cm": 166,
+   "weight_kg": 100.6,
+   "target_weight_kg": 83.3,
+   "activity_level": "Light",
+   "goal_date": "2027-02-18"
+  },
+  "expected": {
+   "status": "adjusted",
+   "tier": "standard",
+   "maintenance_kcal": 2297,
+   "daily_target_kcal": 1500,
+   "effective_goal_date": "2027-06-21",
+   "weekly_rate_kg": 0.72
+  }
+ },
+ {
+  "label": "random 44",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Other",
+   "age": 61,
+   "height_cm": 177,
+   "weight_kg": 109.2,
+   "target_weight_kg": 93.8,
+   "activity_level": "Very Active",
+   "goal_date": "2027-05-04"
+  },
+  "expected": {
+   "status": "needs_acknowledgement",
+   "tier": "assertive",
+   "maintenance_kcal": 3449,
+   "daily_target_kcal": 2461,
+   "effective_goal_date": "2027-05-04",
+   "weekly_rate_kg": 0.9
+  }
+ },
+ {
+  "label": "random 45",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Other",
+   "age": 36,
+   "height_cm": 176,
+   "weight_kg": 105.6,
+   "target_weight_kg": 91.8,
+   "activity_level": "Active",
+   "goal_date": "2027-02-18"
+  },
+  "expected": {
+   "status": "adjusted",
+   "tier": "assertive",
+   "maintenance_kcal": 3274,
+   "daily_target_kcal": 2174,
+   "effective_goal_date": "2027-04-11",
+   "weekly_rate_kg": 1.0
+  }
+ },
+ {
+  "label": "random 46",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Female",
+   "age": 54,
+   "height_cm": 185,
+   "weight_kg": 85.8,
+   "target_weight_kg": 83.4,
+   "activity_level": "Active",
+   "goal_date": "2027-01-18"
+  },
+  "expected": {
+   "status": "adjusted",
+   "tier": "assertive",
+   "maintenance_kcal": 2731,
+   "daily_target_kcal": 1631,
+   "effective_goal_date": "2027-01-21",
+   "weekly_rate_kg": 1.0
+  }
+ },
+ {
+  "label": "random 47",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Female",
+   "age": 56,
+   "height_cm": 165,
+   "weight_kg": 71.5,
+   "target_weight_kg": 59.4,
+   "activity_level": "Light",
+   "goal_date": "2027-03-05"
+  },
+  "expected": {
+   "status": "adjusted",
+   "tier": "standard",
+   "maintenance_kcal": 1795,
+   "daily_target_kcal": 1200,
+   "effective_goal_date": "2027-06-10",
+   "weekly_rate_kg": 0.54
+  }
+ },
+ {
+  "label": "random 48",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Female",
+   "age": 27,
+   "height_cm": 190,
+   "weight_kg": 116.0,
+   "target_weight_kg": 99.8,
+   "activity_level": "Sedentary",
+   "goal_date": "2027-01-18"
+  },
+  "expected": {
+   "status": "adjusted",
+   "tier": "assertive",
+   "maintenance_kcal": 2462,
+   "daily_target_kcal": 1362,
+   "effective_goal_date": "2027-04-28",
+   "weekly_rate_kg": 1.0
+  }
+ },
+ {
+  "label": "random 49",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Female",
+   "age": 62,
+   "height_cm": 188,
+   "weight_kg": 109.5,
+   "target_weight_kg": 95.0,
+   "activity_level": "Very Active",
+   "goal_date": "2027-01-25"
+  },
+  "expected": {
+   "status": "adjusted",
+   "tier": "assertive",
+   "maintenance_kcal": 3418,
+   "daily_target_kcal": 2318,
+   "effective_goal_date": "2027-04-16",
+   "weekly_rate_kg": 1.0
+  }
+ },
+ {
+  "label": "random 50",
+  "today": "2027-01-04",
+  "input": {
+   "sex": "Female",
+   "age": 34,
+   "height_cm": 179,
+   "weight_kg": 79.8,
+   "target_weight_kg": 70.7,
+   "activity_level": "Light",
+   "goal_date": "2028-01-04"
+  },
+  "expected": {
+   "status": "ok",
+   "tier": "gentle",
+   "maintenance_kcal": 2180,
+   "daily_target_kcal": 1988,
+   "effective_goal_date": "2028-01-04",
+   "weekly_rate_kg": 0.17
+  }
+ }
+]

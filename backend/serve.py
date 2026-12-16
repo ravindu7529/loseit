@@ -18,7 +18,7 @@ Then test with:
       }'
 """
 
-from datetime import datetime
+from datetime import date, datetime
 import json
 import logging
 import os
@@ -52,6 +52,7 @@ from db import (
     verify_password,
 )
 from recipe_generator import generate_sri_lankan_recipe
+import planner as energy_planner
 
 logger = logging.getLogger("loseit_api")
 
@@ -159,6 +160,68 @@ class GenerateRecipeRequest(BaseModel):
     meal_type: Optional[str] = "Dinner"
     allergies: Optional[str] = ""
     avoid_ingredients: Optional[List[str]] = None
+
+
+class PlanRequest(BaseModel):
+    gender: Literal["Male", "Female", "Other"]
+    age: int = Field(..., ge=18, le=100)
+    height_cm: float = Field(..., ge=120, le=230)
+    weight_kg: float = Field(..., ge=30, le=300)
+    target_weight_kg: float = Field(..., ge=30, le=300)
+    activity_level: Literal["Sedentary", "Light", "Moderate", "Active", "Very Active"]
+    goal_date: date
+    today: Optional[date] = None
+    acknowledged_assertive: bool = False
+    tdee_adjustment: float = Field(0.0, ge=-600, le=600)
+
+
+class WeighIn(BaseModel):
+    date: date
+    weight_kg: float = Field(..., ge=30, le=300)
+
+
+class ReplanRequest(PlanRequest):
+    weigh_ins: List[WeighIn] = Field(default_factory=list)
+    daily_intake_kcal: Dict[date, float] = Field(default_factory=dict)
+
+
+def _planner_profile(req: PlanRequest) -> energy_planner.PlannerProfile:
+    return energy_planner.PlannerProfile(
+        sex=req.gender, age=req.age, height_cm=req.height_cm, weight_kg=req.weight_kg,
+        target_weight_kg=req.target_weight_kg, activity_level=req.activity_level,
+    )
+
+
+@app.post("/plan")
+def plan_endpoint(req: PlanRequest):
+    """Timeline-aware daily calorie target with safety tiers (RQ1)."""
+    today = req.today or date.today()
+    try:
+        result = energy_planner.plan(
+            _planner_profile(req), req.goal_date, today,
+            tdee_adjustment=req.tdee_adjustment,
+            acknowledged_assertive=req.acknowledged_assertive,
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    return result.to_dict()
+
+
+@app.post("/plan/replan")
+def replan_endpoint(req: ReplanRequest):
+    """Weekly re-plan from logged weights (and logged meals when available)."""
+    today = req.today or date.today()
+    try:
+        result = energy_planner.replan(
+            _planner_profile(req), req.goal_date, today,
+            weigh_ins=[(w.date, w.weight_kg) for w in req.weigh_ins],
+            daily_intake=req.daily_intake_kcal or None,
+            previous_adjustment=req.tdee_adjustment,
+            acknowledged_assertive=req.acknowledged_assertive,
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    return result.to_dict()
 
 
 @app.on_event("startup")
