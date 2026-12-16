@@ -18,7 +18,7 @@ const Map<String, String> kAllergenLabels = {
 
 /// One Sri Lankan recipe from the 300-item dataset.
 ///
-/// Field names mirror the JSON keys produced by `backend/generate_recipes.py`
+/// Field names mirror the JSON keys produced by `backend/tools/build_recipe_dataset.py`
 /// so the same file can be bundled as a Flutter asset and read by the
 /// Python training pipeline without a translation layer.
 @immutable

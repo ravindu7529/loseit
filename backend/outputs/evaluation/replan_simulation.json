@@ -1,0 +1,20 @@
+{
+  "simulated_people": 269,
+  "assumptions": "true TDEE = formula x (1 + N(0, 0.08)); intake = target + N(0,150) kcal; weekly weigh-ins with N(0, 0.4) kg noise; weight responds via 7,700 kcal/kg with expenditure recomputed from current weight each day",
+  "fixed_plan": {
+    "mean_abs_error_kg": 2.748,
+    "median_error_kg": 1.043,
+    "within_1kg": 0.26
+  },
+  "weekly_recalculation_only": {
+    "mean_abs_error_kg": 1.115,
+    "median_error_kg": 0.051,
+    "within_1kg": 0.695
+  },
+  "weekly_replanning": {
+    "mean_abs_error_kg": 0.823,
+    "median_error_kg": 0.095,
+    "within_1kg": 0.855
+  },
+  "adjustment_vs_true_error_corr": 0.888
+}

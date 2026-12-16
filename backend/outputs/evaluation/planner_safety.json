@@ -1,0 +1,26 @@
+{
+  "profiles": 20000,
+  "status_counts": {
+    "ok": 11923,
+    "target_weight_unsafe": 3848,
+    "needs_acknowledgement": 251,
+    "maintain": 1223,
+    "adjusted": 2601,
+    "no_safe_deficit": 154
+  },
+  "tier_counts": {
+    "gentle": 7203,
+    "infeasible": 4002,
+    "standard": 5578,
+    "assertive": 1994,
+    "maintain": 1223
+  },
+  "floor_violations": 0,
+  "rate_cap_violations": 0,
+  "unsafe_targets_kept": 0,
+  "adjusted_share": 0.13,
+  "adjusted_date_shift_days": {
+    "median": 76,
+    "p90": 239.0
+  }
+}

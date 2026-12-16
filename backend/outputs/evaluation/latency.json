@@ -1,0 +1,19 @@
+{
+  "/plan": {
+    "requests": 200,
+    "median_ms": 1.5,
+    "p95_ms": 1.7
+  },
+  "/recommend": {
+    "requests": 200,
+    "median_ms": 76.9,
+    "p95_ms": 188.1
+  },
+  "/generate-recipe": {
+    "requests": 200,
+    "median_ms": 4.8,
+    "p95_ms": 7.5
+  },
+  "nfr_median_recommend_under_1s": true,
+  "note": "In-process FastAPI TestClient on the development machine; network time excluded."
+}

@@ -1,0 +1,1263 @@
+dish_id,name,meal_type,servings,kcal_per_serving,ingredients,method,authenticity,plausibility,appeal,plan_fit,comments
+D001,Brandy Devilled,Lunch,4,1253,"- 400g Brandy
+- 15g Mint / coriander leaves
+- 5g Sugar syrup
+- 400g Coconut oil
+- 200g Ginger
+- 100g Urad dal (dry) / urad flour","1. Combine the brandy, mint / coriander leaves, sugar syrup, coconut oil, ginger, urad dal (dry) / urad flour.
+2. Cook until done.
+3. Season and serve.",,,,,
+D002,Homestyle Egg & Potato Thel Dala,Lunch,4,214,"- 70g Onion
+- 8g Garlic
+- 3g Dried red chili
+- 2g Curry leaves
+- 1g Turmeric powder
+- 2g Chili powder / flakes / paste
+- 15g Vegetable oil
+- 3g Mustard seeds
+- 100g Potato
+- 400g Egg (whole)
+- Salt, to taste","1. Boil or steam the egg and the potato until just tender.
+2. Heat the oil and pop the mustard seeds, add the dried chillies, curry leaves, onion and garlic.
+3. Add the egg and potato, turmeric and chilli powder and toss on high heat.
+4. Season with salt and serve.",,,,,
+D003,Coconut oil Thel Dala,Lunch,4,981,"- 400g Coconut oil
+- 5g Thin coconut milk (second extract)
+- 50g Roasted grated coconut
+- 50g Curry leaves
+- 5g Mustard seeds
+- 15g Turmeric powder","1. Combine the coconut oil, thin coconut milk (second extract), roasted grated coconut, curry leaves, mustard seeds, turmeric powder.
+2. Cook until done.
+3. Season and serve.",,,,,
+D004,Curry powder Curry,Lunch,4,507,"- 200g Curry powder (roasted or unroasted)
+- 50g Dried salted fish (karawala)
+- 400g Potato
+- 15g Cashew nut
+- 15g Spiced vegetable gravy with yogurt (composite)
+- 15g Roasted grated coconut
+- 100g Garlic
+- 200g Tuna (raw)
+- 200g Coconut milk (medium)","1. Combine the curry powder (roasted or unroasted), dried salted fish (karawala), potato, cashew nut, spiced vegetable gravy with yogurt (composite), roasted grated coconut, garlic, tuna (raw), coconut milk (medium).
+2. Cook until done.
+3. Season and serve.",,,,,
+D005,Spicy Egg & Drumstick Devilled,Lunch,4,230,"- 110g Onion
+- 120g Capsicum (bell pepper)
+- 100g Tomato
+- 10g Garlic
+- 6g Ginger
+- 5g Chili powder / flakes / paste
+- 15g Soy sauce
+- 30g Tomato sauce / ketchup
+- 15g Vegetable oil
+- 1g Curry leaves
+- 129g Drumstick (murunga) pod
+- 400g Egg (whole)
+- Salt, to taste","1. Cut the egg into bite-sized pieces and the drumstick; cube the onion, capsicum and tomato.
+2. Cook the egg and drumstick in half the oil until just done; set aside.
+3. Fry the garlic, ginger and curry leaves in the remaining oil, add the onion and capsicum and toss on high heat.
+4. Add the chilli, soy sauce and tomato sauce, then return the egg and the tomato.
+5. Toss until glossy and serve hot.",,,,,
+D006,Beef Kiri Hodi,Lunch,4,669,"- 5g Beef (raw)
+- 200g Capsicum (bell pepper)
+- 100g Spring onion
+- 400g Bitter gourd (karawila)
+- 400g Fresh grated coconut
+- 400g Black / white pepper
+- 50g Garlic
+- 5g Rice flour","1. Combine the beef (raw), capsicum (bell pepper), spring onion, bitter gourd (karawila), fresh grated coconut, black / white pepper, garlic, rice flour.
+2. Cook until done.
+3. Season and serve.",,,,,
+D007,Jackfruit seed and skin Thel Dala,Breakfast,4,573,"- 15g Jackfruit seed and skin (elumas)
+- 400g Winged bean (dara dambala)
+- 400g Capsicum (bell pepper)
+- 5g Seeni sambol
+- 100g Kankun (water spinach)
+- 200g Fried onion
+- 400g Sugar syrup
+- 15g Drumstick (murunga) pod","1. Combine the jackfruit seed and skin (elumas), winged bean (dara dambala), capsicum (bell pepper), seeni sambol, kankun (water spinach), fried onion, sugar syrup, drumstick (murunga) pod.
+2. Cook until done.
+3. Season and serve.",,,,,
+D008,Sugar Kiri Hodi,Breakfast,4,303,"- 50g Sugar
+- 200g Mint / coriander leaves
+- 5g Ginger
+- 50g Jackfruit seed (kos ata)
+- 5g Rice flour
+- 100g Chili powder / flakes / paste
+- 400g Green chili
+- 50g Seeni sambol
+- 15g Tuna (raw)
+- 100g Cloves (spice)","1. Combine the sugar, mint / coriander leaves, ginger, jackfruit seed (kos ata), rice flour, chili powder / flakes / paste, green chili, seeni sambol, tuna (raw), cloves (spice).
+2. Cook until done.
+3. Season and serve.",,,,,
+D009,Snake gourd Devilled,Breakfast,4,451,"- 50g Snake gourd (pathola)
+- 50g Manioc / cassava
+- 400g Cinnamon
+- 200g Seeni sambol
+- 200g Egg (whole)","1. Combine the snake gourd (pathola), manioc / cassava, cinnamon, seeni sambol, egg (whole).
+2. Cook until done.
+3. Season and serve.",,,,,
+D010,Sugar syrup Thel Dala,Dinner,4,604,"- 15g Sugar syrup
+- 50g Pineapple
+- 400g Jackfruit seed and skin (elumas)
+- 100g Curry powder (roasted or unroasted)
+- 15g Kithul treacle / jaggery
+- 50g Ghee
+- 400g Minced meat (raw)
+- 15g Coconut oil","1. Combine the sugar syrup, pineapple, jackfruit seed and skin (elumas), curry powder (roasted or unroasted), kithul treacle / jaggery, ghee, minced meat (raw), coconut oil.
+2. Cook until done.
+3. Season and serve.",,,,,
+D011,Mild Red Lentil & Potato Kiri Hodi,Breakfast,4,370,"- 60g Onion
+- 8g Garlic
+- 8g Green chili
+- 2g Curry leaves
+- 1g Rampe (pandan) leaf
+- 2g Cinnamon
+- 1.5g Turmeric powder
+- 250g Thin coconut milk (second extract)
+- 120g Thick coconut milk (first extract)
+- 10g Lime (juice)
+- 104g Potato
+- 250g Red lentil / parippu (dry)
+- Salt, to taste","1. Prepare the red lentil and the potato.
+2. Put the red lentil and potato, onion, garlic, green chillies, curry leaves, rampe, cinnamon and turmeric in a pot with the thin coconut milk.
+3. Simmer until tender.
+4. Add the thick coconut milk and heat gently without boiling.
+5. Finish with lime juice and salt.",,,,,
+D012,Coconut milk Devilled,Breakfast,4,304,"- 200g Coconut milk (medium)
+- 15g Jackfruit seed (kos ata)
+- 50g Rose syrup
+- 15g King coconut (water and some flesh)
+- 400g Ash plantain (alu kesel)
+- 200g Winged bean (dara dambala)
+- 50g Mixed vegetables (carrot/beans/leek/potato)
+- 50g Seer fish / thora (raw)","1. Combine the coconut milk (medium), jackfruit seed (kos ata), rose syrup, king coconut (water and some flesh), ash plantain (alu kesel), winged bean (dara dambala), mixed vegetables (carrot/beans/leek/potato), seer fish / thora (raw).
+2. Cook until done.
+3. Season and serve.",,,,,
+D013,Mild Leek & Carrot Mallung,Dinner,4,162,"- 40g Onion
+- 8g Green chili
+- 1g Turmeric powder
+- 80g Fresh grated coconut
+- 15g Lime (juice)
+- 5g Coconut oil
+- 1g Curry leaves
+- 121g Carrot
+- 400g Leek
+- Salt, to taste","1. Wash and very finely shred the leek and the carrot.
+2. Warm the oil, add the onion, green chillies and curry leaves.
+3. Add the leek and carrot and turmeric and toss for 2-3 minutes.
+4. Stir in the grated coconut, take off the heat and finish with lime and salt.",,,,,
+D014,Green chili Curry,Lunch,4,496,"- 400g Green chili
+- 200g Spring onion
+- 200g Sugar syrup
+- 100g Drumstick (murunga) pod
+- 100g Lemongrass
+- 50g Cuttlefish (raw)
+- 400g Minced meat (raw)
+- 100g Plain yogurt / curd
+- 15g Puff pastry","1. Combine the green chili, spring onion, sugar syrup, drumstick (murunga) pod, lemongrass, cuttlefish (raw), minced meat (raw), plain yogurt / curd, puff pastry.
+2. Cook until done.
+3. Season and serve.",,,,,
+D015,Mild Spinach & Carrot Mallung,Breakfast,4,132,"- 40g Onion
+- 8g Green chili
+- 1g Turmeric powder
+- 80g Fresh grated coconut
+- 15g Lime (juice)
+- 5g Coconut oil
+- 1g Curry leaves
+- 3g Mustard seeds
+- 160g Carrot
+- 400g Spinach (nivithi)
+- Salt, to taste","1. Wash and very finely shred the spinach and the carrot.
+2. Warm the oil and pop the mustard seeds, add the onion, green chillies and curry leaves.
+3. Add the spinach and carrot and turmeric and toss for 2-3 minutes.
+4. Stir in the grated coconut, take off the heat and finish with lime and salt.",,,,,
+D016,Minced meat Kiri Hodi,Lunch,4,1283,"- 400g Minced meat (raw)
+- 400g Coconut oil
+- 50g Spinach (nivithi)
+- 15g King coconut (water and some flesh)
+- 50g Mukunuwenna
+- 200g Honey","1. Combine the minced meat (raw), coconut oil, spinach (nivithi), king coconut (water and some flesh), mukunuwenna, honey.
+2. Cook until done.
+3. Season and serve.",,,,,
+D017,Spicy Cashew & Green Peas Devilled,Dinner,4,373,"- 110g Onion
+- 120g Capsicum (bell pepper)
+- 100g Tomato
+- 10g Garlic
+- 6g Ginger
+- 5g Chili powder / flakes / paste
+- 15g Soy sauce
+- 30g Tomato sauce / ketchup
+- 15g Vegetable oil
+- 1g Curry leaves
+- 105g Green peas
+- 200g Cashew nut
+- Salt, to taste","1. Cut the cashew into bite-sized pieces and the green peas; cube the onion, capsicum and tomato.
+2. Cook the cashew and green peas in half the oil until just done; set aside.
+3. Fry the garlic, ginger and curry leaves in the remaining oil, add the onion and capsicum and toss on high heat.
+4. Add the chilli, soy sauce and tomato sauce, then return the cashew and the tomato.
+5. Toss until glossy and serve hot.",,,,,
+D018,Spicy Soya Meat & Pumpkin Thel Dala,Dinner,4,192,"- 70g Onion
+- 8g Garlic
+- 3g Dried red chili
+- 2g Curry leaves
+- 1g Turmeric powder
+- 2g Chili powder / flakes / paste
+- 15g Vegetable oil
+- 3g Mustard seeds
+- 169g Pumpkin (wattakka)
+- 150g Soya meat (dried TVP)
+- Salt, to taste","1. Boil or steam the soya meat and the pumpkin until just tender.
+2. Heat the oil and pop the mustard seeds, add the dried chillies, curry leaves, onion and garlic.
+3. Add the soya meat and pumpkin, turmeric and chilli powder and toss on high heat.
+4. Season with salt and serve.",,,,,
+D019,Potato Devilled,Lunch,4,1019,"- 100g Potato
+- 100g Sugar syrup
+- 5g Red lentil / parippu (dry)
+- 400g Wheat flour (plain / bread)
+- 400g Cashew nut
+- 50g Breadfruit (del)","1. Combine the potato, sugar syrup, red lentil / parippu (dry), wheat flour (plain / bread), cashew nut, breadfruit (del).
+2. Cook until done.
+3. Season and serve.",,,,,
+D020,Mild Carrot & Green Beans Mallung,Lunch,4,147,"- 40g Onion
+- 8g Green chili
+- 1g Turmeric powder
+- 80g Fresh grated coconut
+- 15g Lime (juice)
+- 5g Coconut oil
+- 1g Curry leaves
+- 3g Mustard seeds
+- 113g Green beans (bonchi)
+- 450g Carrot
+- Salt, to taste","1. Wash and very finely shred the carrot and the green beans.
+2. Warm the oil and pop the mustard seeds, add the onion, green chillies and curry leaves.
+3. Add the carrot and green beans and turmeric and toss for 2-3 minutes.
+4. Stir in the grated coconut, take off the heat and finish with lime and salt.",,,,,
+D021,Mild Chickpea & Pumpkin Thel Dala,Breakfast,4,268,"- 70g Onion
+- 8g Garlic
+- 3g Dried red chili
+- 2g Curry leaves
+- 1g Turmeric powder
+- 2g Chili powder / flakes / paste
+- 15g Vegetable oil
+- 3g Mustard seeds
+- 167g Pumpkin (wattakka)
+- 500g Chickpea (boiled)
+- Salt, to taste","1. Boil or steam the chickpea and the pumpkin until just tender.
+2. Heat the oil and pop the mustard seeds, add the dried chillies, curry leaves, onion and garlic.
+3. Add the chickpea and pumpkin, turmeric and chilli powder and toss on high heat.
+4. Season with salt and serve.",,,,,
+D022,Mild Mushroom & Potato Thel Dala,Breakfast,4,99,"- 70g Onion
+- 8g Garlic
+- 3g Dried red chili
+- 2g Curry leaves
+- 1g Turmeric powder
+- 2g Chili powder / flakes / paste
+- 15g Vegetable oil
+- 3g Mustard seeds
+- 119g Potato
+- 450g Mushroom
+- Salt, to taste","1. Boil or steam the mushroom and the potato until just tender.
+2. Heat the oil and pop the mustard seeds, add the dried chillies, curry leaves, onion and garlic.
+3. Add the mushroom and potato, turmeric and chilli powder and toss on high heat.
+4. Season with salt and serve.",,,,,
+D023,Leek Mallung,Lunch,4,223,"- 15g Leek
+- 200g Godamba roti (cooked)
+- 100g Mixed vegetables (carrot/beans/leek/potato)
+- 200g Green beans (bonchi)
+- 100g Beetroot
+- 15g Fresh grated coconut
+- 50g Manioc / cassava","1. Combine the leek, godamba roti (cooked), mixed vegetables (carrot/beans/leek/potato), green beans (bonchi), beetroot, fresh grated coconut, manioc / cassava.
+2. Cook until done.
+3. Season and serve.",,,,,
+D024,Roasted grated coconut Curry,Dinner,4,208,"- 15g Roasted grated coconut
+- 100g Pineapple
+- 15g Mint / coriander leaves
+- 400g Lemongrass
+- 100g Turmeric powder
+- 5g Okra (bandakka)","1. Combine the roasted grated coconut, pineapple, mint / coriander leaves, lemongrass, turmeric powder, okra (bandakka).
+2. Cook until done.
+3. Season and serve.",,,,,
+D025,Mild Sarana & Carrot Mallung,Breakfast,4,132,"- 40g Onion
+- 8g Green chili
+- 1g Turmeric powder
+- 80g Fresh grated coconut
+- 15g Lime (juice)
+- 5g Coconut oil
+- 1g Curry leaves
+- 168g Carrot
+- 350g Sarana leaves
+- Salt, to taste","1. Wash and very finely shred the sarana and the carrot.
+2. Warm the oil, add the onion, green chillies and curry leaves.
+3. Add the sarana and carrot and turmeric and toss for 2-3 minutes.
+4. Stir in the grated coconut, take off the heat and finish with lime and salt.",,,,,
+D026,Brinjal moju Curry,Breakfast,4,766,"- 5g Brinjal moju
+- 200g Tofu (firm)
+- 50g Raisins
+- 400g Cardamom
+- 200g Hopper batter (rice flour and coconut milk)
+- 100g Ghee
+- 50g Honey","1. Combine the brinjal moju, tofu (firm), raisins, cardamom, hopper batter (rice flour and coconut milk), ghee, honey.
+2. Cook until done.
+3. Season and serve.",,,,,
+D027,Rampe Mallung,Dinner,4,134,"- 5g Rampe (pandan) leaf
+- 5g Chicken (raw)
+- 5g Fresh grated coconut
+- 5g Cashew nut
+- 15g Roasted grated coconut
+- 200g Vanilla ice cream
+- 5g King coconut (water and some flesh)","1. Combine the rampe (pandan) leaf, chicken (raw), fresh grated coconut, cashew nut, roasted grated coconut, vanilla ice cream, king coconut (water and some flesh).
+2. Cook until done.
+3. Season and serve.",,,,,
+D028,Mild Green Bean & Potato Mallung,Lunch,4,157,"- 40g Onion
+- 8g Green chili
+- 1g Turmeric powder
+- 80g Fresh grated coconut
+- 15g Lime (juice)
+- 5g Coconut oil
+- 1g Curry leaves
+- 3g Mustard seeds
+- 156g Potato
+- 450g Green beans (bonchi)
+- Salt, to taste","1. Wash and very finely shred the green bean and the potato.
+2. Warm the oil and pop the mustard seeds, add the onion, green chillies and curry leaves.
+3. Add the green bean and potato and turmeric and toss for 2-3 minutes.
+4. Stir in the grated coconut, take off the heat and finish with lime and salt.",,,,,
+D029,Homestyle Red Lentil & Drumstick Thel Dala,Lunch,4,286,"- 70g Onion
+- 8g Garlic
+- 3g Dried red chili
+- 2g Curry leaves
+- 1g Turmeric powder
+- 2g Chili powder / flakes / paste
+- 15g Vegetable oil
+- 155g Drumstick (murunga) pod
+- 250g Red lentil / parippu (dry)
+- Salt, to taste","1. Boil or steam the red lentil and the drumstick until just tender.
+2. Heat the oil, add the dried chillies, curry leaves, onion and garlic.
+3. Add the red lentil and drumstick, turmeric and chilli powder and toss on high heat.
+4. Season with salt and serve.",,,,,
+D030,Mild Gotukola & Carrot Mallung,Lunch,4,131,"- 40g Onion
+- 8g Green chili
+- 1g Turmeric powder
+- 80g Fresh grated coconut
+- 15g Lime (juice)
+- 5g Coconut oil
+- 1g Curry leaves
+- 189g Carrot
+- 300g Gotukola (pennywort)
+- Salt, to taste","1. Wash and very finely shred the gotukola and the carrot.
+2. Warm the oil, add the onion, green chillies and curry leaves.
+3. Add the gotukola and carrot and turmeric and toss for 2-3 minutes.
+4. Stir in the grated coconut, take off the heat and finish with lime and salt.",,,,,
+D031,Rampe Curry,Breakfast,4,818,"- 100g Rampe (pandan) leaf
+- 15g Coconut milk (medium)
+- 200g Fresh grated coconut
+- 5g Sarana leaves
+- 200g Ginger
+- 400g Puff pastry
+- 200g Soy sauce","1. Combine the rampe (pandan) leaf, coconut milk (medium), fresh grated coconut, sarana leaves, ginger, puff pastry, soy sauce.
+2. Cook until done.
+3. Season and serve.",,,,,
+D032,Mild Sarana & Carrot Mallung,Lunch,4,134,"- 40g Onion
+- 8g Green chili
+- 1g Turmeric powder
+- 80g Fresh grated coconut
+- 15g Lime (juice)
+- 5g Coconut oil
+- 1g Curry leaves
+- 189g Carrot
+- 350g Sarana leaves
+- Salt, to taste","1. Wash and very finely shred the sarana and the carrot.
+2. Warm the oil, add the onion, green chillies and curry leaves.
+3. Add the sarana and carrot and turmeric and toss for 2-3 minutes.
+4. Stir in the grated coconut, take off the heat and finish with lime and salt.",,,,,
+D033,Mild Okra & Green Beans Thel Dala,Breakfast,4,97,"- 70g Onion
+- 8g Garlic
+- 3g Dried red chili
+- 2g Curry leaves
+- 1g Turmeric powder
+- 2g Chili powder / flakes / paste
+- 15g Vegetable oil
+- 159g Green beans (bonchi)
+- 450g Okra (bandakka)
+- Salt, to taste","1. Boil or steam the okra and the green beans until just tender.
+2. Heat the oil, add the dried chillies, curry leaves, onion and garlic.
+3. Add the okra and green beans, turmeric and chilli powder and toss on high heat.
+4. Season with salt and serve.",,,,,
+D034,Garlic Thel Dala,Breakfast,4,358,"- 50g Garlic
+- 200g Puff pastry
+- 400g Lime (juice)
+- 50g Buffalo milk
+- 5g Okra (bandakka)
+- 200g Green beans (bonchi)
+- 50g Soy sauce
+- 15g Tomato","1. Combine the garlic, puff pastry, lime (juice), buffalo milk, okra (bandakka), green beans (bonchi), soy sauce, tomato.
+2. Cook until done.
+3. Season and serve.",,,,,
+D035,Butter Mallung,Dinner,4,1317,"- 400g Butter
+- 50g Mixed vegetable coconut curry (composite)
+- 400g Rose syrup
+- 100g Maldive fish flakes
+- 15g Winged bean (dara dambala)
+- 100g Kankun (water spinach)
+- 200g Fried onion
+- 15g Turmeric powder","1. Combine the butter, mixed vegetable coconut curry (composite), rose syrup, maldive fish flakes, winged bean (dara dambala), kankun (water spinach), fried onion, turmeric powder.
+2. Cook until done.
+3. Season and serve.",,,,,
+D036,Basil Kiri Hodi,Lunch,4,212,"- 5g Basil (sabja) seeds
+- 200g Kithul treacle / jaggery
+- 200g Onion
+- 50g Brinjal / eggplant
+- 15g Leek
+- 5g Young jackfruit (polos)
+- 100g Chicken (raw)
+- 15g Accompanying vegetable and dhal curries (composite)","1. Combine the basil (sabja) seeds, kithul treacle / jaggery, onion, brinjal / eggplant, leek, young jackfruit (polos), chicken (raw), accompanying vegetable and dhal curries (composite).
+2. Cook until done.
+3. Season and serve.",,,,,
+D037,Spring onion Kiri Hodi,Lunch,4,949,"- 200g Spring onion
+- 400g Coconut milk (medium)
+- 50g Green beans (bonchi)
+- 100g Spiced vegetable gravy with yogurt (composite)
+- 400g Mustard seeds
+- 200g Seer fish / thora (raw)
+- 200g Raisins","1. Combine the spring onion, coconut milk (medium), green beans (bonchi), spiced vegetable gravy with yogurt (composite), mustard seeds, seer fish / thora (raw), raisins.
+2. Cook until done.
+3. Season and serve.",,,,,
+D038,Homestyle Mushroom Devilled,Lunch,4,100,"- 110g Onion
+- 120g Capsicum (bell pepper)
+- 100g Tomato
+- 10g Garlic
+- 6g Ginger
+- 5g Chili powder / flakes / paste
+- 15g Soy sauce
+- 30g Tomato sauce / ketchup
+- 15g Vegetable oil
+- 1g Curry leaves
+- 450g Mushroom
+- Salt, to taste","1. Cut the mushroom into bite-sized pieces; cube the onion, capsicum and tomato.
+2. Cook the mushroom in half the oil until just done; set aside.
+3. Fry the garlic, ginger and curry leaves in the remaining oil, add the onion and capsicum and toss on high heat.
+4. Add the chilli, soy sauce and tomato sauce, then return the mushroom and the tomato.
+5. Toss until glossy and serve hot.",,,,,
+D039,Egg Curry,Lunch,4,697,"- 100g Egg (whole)
+- 100g Fish (cooked flesh)
+- 100g Cardamom
+- 100g Godamba roti (cooked)
+- 200g Ginger
+- 50g Green peas
+- 5g Winged bean (dara dambala)
+- 100g Rose syrup
+- 5g Mixed vegetable coconut curry (composite)
+- 200g Butter","1. Combine the egg (whole), fish (cooked flesh), cardamom, godamba roti (cooked), ginger, green peas, winged bean (dara dambala), rose syrup, mixed vegetable coconut curry (composite), butter.
+2. Cook until done.
+3. Season and serve.",,,,,
+D040,Mild Drumstick & Carrot Kiri Hodi,Breakfast,4,179,"- 60g Onion
+- 8g Garlic
+- 8g Green chili
+- 2g Curry leaves
+- 1g Rampe (pandan) leaf
+- 2g Cinnamon
+- 1.5g Turmeric powder
+- 250g Thin coconut milk (second extract)
+- 120g Thick coconut milk (first extract)
+- 10g Lime (juice)
+- 151g Carrot
+- 400g Drumstick (murunga) pod
+- Salt, to taste","1. Prepare the drumstick and the carrot.
+2. Put the drumstick and carrot, onion, garlic, green chillies, curry leaves, rampe, cinnamon and turmeric in a pot with the thin coconut milk.
+3. Simmer until tender.
+4. Add the thick coconut milk and heat gently without boiling.
+5. Finish with lime juice and salt.",,,,,
+D041,Cabbage Thel Dala,Breakfast,4,481,"- 100g Cabbage
+- 100g Mutton / goat (raw)
+- 15g Fish (cooked flesh)
+- 400g Tuna (raw)
+- 50g Butter
+- 50g Drumstick (murunga) pod
+- 200g Breadcrumbs
+- 15g Cloves (spice)
+- 100g Young jackfruit (polos)","1. Combine the cabbage, mutton / goat (raw), fish (cooked flesh), tuna (raw), butter, drumstick (murunga) pod, breadcrumbs, cloves (spice), young jackfruit (polos).
+2. Cook until done.
+3. Season and serve.",,,,,
+D042,Sugar syrup Kiri Hodi,Lunch,4,421,"- 5g Sugar syrup
+- 5g Fresh grated coconut
+- 50g Potato
+- 400g Rice flour
+- 50g Honey","1. Combine the sugar syrup, fresh grated coconut, potato, rice flour, honey.
+2. Cook until done.
+3. Season and serve.",,,,,
+D043,Beef Kiri Hodi,Dinner,4,784,"- 100g Beef (raw)
+- 400g Red lentil / parippu (dry)
+- 5g Buffalo milk
+- 5g Cooked rice
+- 200g Hopper batter (rice flour and coconut milk)
+- 200g Mustard seeds
+- 200g Leek
+- 100g Okra (bandakka)","1. Combine the beef (raw), red lentil / parippu (dry), buffalo milk, cooked rice, hopper batter (rice flour and coconut milk), mustard seeds, leek, okra (bandakka).
+2. Cook until done.
+3. Season and serve.",,,,,
+D044,Tofu Curry,Breakfast,4,381,"- 15g Tofu (firm)
+- 15g Green chili
+- 15g Godamba roti (cooked)
+- 200g Mukunuwenna
+- 5g Coconut curry gravy (composite)
+- 200g Rice flour
+- 50g Wheat flour (plain / bread)
+- 200g Fish (cooked flesh)
+- 50g Semolina (rulang)","1. Combine the tofu (firm), green chili, godamba roti (cooked), mukunuwenna, coconut curry gravy (composite), rice flour, wheat flour (plain / bread), fish (cooked flesh), semolina (rulang).
+2. Cook until done.
+3. Season and serve.",,,,,
+D045,Mild Green Bean Kiri Hodi,Lunch,4,161,"- 60g Onion
+- 8g Garlic
+- 8g Green chili
+- 2g Curry leaves
+- 1g Rampe (pandan) leaf
+- 2g Cinnamon
+- 1.5g Turmeric powder
+- 250g Thin coconut milk (second extract)
+- 120g Thick coconut milk (first extract)
+- 10g Lime (juice)
+- 450g Green beans (bonchi)
+- Salt, to taste","1. Prepare the green bean.
+2. Put the green bean, onion, garlic, green chillies, curry leaves, rampe, cinnamon and turmeric in a pot with the thin coconut milk.
+3. Simmer until tender.
+4. Add the thick coconut milk and heat gently without boiling.
+5. Finish with lime juice and salt.",,,,,
+D046,Cardamom Mallung,Dinner,4,352,"- 400g Cardamom
+- 100g Pineapple
+- 400g Tomato
+- 5g Mixed vegetables (carrot/beans/leek/potato)
+- 100g Onion","1. Combine the cardamom, pineapple, tomato, mixed vegetables (carrot/beans/leek/potato), onion.
+2. Cook until done.
+3. Season and serve.",,,,,
+D047,Spicy Brinjal & Green Beans Thel Dala,Breakfast,4,94,"- 70g Onion
+- 8g Garlic
+- 3g Dried red chili
+- 2g Curry leaves
+- 1g Turmeric powder
+- 2g Chili powder / flakes / paste
+- 15g Vegetable oil
+- 3g Mustard seeds
+- 143g Green beans (bonchi)
+- 500g Brinjal / eggplant
+- Salt, to taste","1. Boil or steam the brinjal and the green beans until just tender.
+2. Heat the oil and pop the mustard seeds, add the dried chillies, curry leaves, onion and garlic.
+3. Add the brinjal and green beans, turmeric and chilli powder and toss on high heat.
+4. Season with salt and serve.",,,,,
+D048,Mild Mukunuwenna & Carrot Mallung,Lunch,4,148,"- 40g Onion
+- 8g Green chili
+- 1g Turmeric powder
+- 80g Fresh grated coconut
+- 15g Lime (juice)
+- 5g Coconut oil
+- 1g Curry leaves
+- 195g Carrot
+- 350g Mukunuwenna
+- Salt, to taste","1. Wash and very finely shred the mukunuwenna and the carrot.
+2. Warm the oil, add the onion, green chillies and curry leaves.
+3. Add the mukunuwenna and carrot and turmeric and toss for 2-3 minutes.
+4. Stir in the grated coconut, take off the heat and finish with lime and salt.",,,,,
+D049,Mild Carrot & Potato Mallung,Lunch,4,166,"- 40g Onion
+- 8g Green chili
+- 1g Turmeric powder
+- 80g Fresh grated coconut
+- 15g Lime (juice)
+- 5g Coconut oil
+- 1g Curry leaves
+- 3g Mustard seeds
+- 144g Potato
+- 450g Carrot
+- Salt, to taste","1. Wash and very finely shred the carrot and the potato.
+2. Warm the oil and pop the mustard seeds, add the onion, green chillies and curry leaves.
+3. Add the carrot and potato and turmeric and toss for 2-3 minutes.
+4. Stir in the grated coconut, take off the heat and finish with lime and salt.",,,,,
+D050,Coconut curry gravy Devilled,Dinner,4,186,"- 5g Coconut curry gravy (composite)
+- 100g Tomato
+- 100g Plain yogurt / curd
+- 200g Onion
+- 400g Tofu (firm)
+- 15g Goraka (dried)","1. Combine the coconut curry gravy (composite), tomato, plain yogurt / curd, onion, tofu (firm), goraka (dried).
+2. Cook until done.
+3. Season and serve.",,,,,
+D051,Homestyle Chickpea & Spinach Thel Dala,Breakfast,4,263,"- 70g Onion
+- 8g Garlic
+- 3g Dried red chili
+- 2g Curry leaves
+- 1g Turmeric powder
+- 2g Chili powder / flakes / paste
+- 15g Vegetable oil
+- 177g Spinach (nivithi)
+- 500g Chickpea (boiled)
+- Salt, to taste","1. Boil or steam the chickpea and the spinach until just tender.
+2. Heat the oil, add the dried chillies, curry leaves, onion and garlic.
+3. Add the chickpea and spinach, turmeric and chilli powder and toss on high heat.
+4. Season with salt and serve.",,,,,
+D052,Mild Okra Kiri Hodi,Lunch,4,163,"- 60g Onion
+- 8g Garlic
+- 8g Green chili
+- 2g Curry leaves
+- 1g Rampe (pandan) leaf
+- 2g Cinnamon
+- 1.5g Turmeric powder
+- 250g Thin coconut milk (second extract)
+- 120g Thick coconut milk (first extract)
+- 10g Lime (juice)
+- 450g Okra (bandakka)
+- Salt, to taste","1. Prepare the okra.
+2. Put the okra, onion, garlic, green chillies, curry leaves, rampe, cinnamon and turmeric in a pot with the thin coconut milk.
+3. Simmer until tender.
+4. Add the thick coconut milk and heat gently without boiling.
+5. Finish with lime juice and salt.",,,,,
+D053,Vermicelli Devilled,Breakfast,4,546,"- 200g Vermicelli (wheat)
+- 50g Spiced vegetable gravy with yogurt (composite)
+- 400g Bitter gourd (karawila)
+- 5g Green peas
+- 100g Carrot
+- 15g Sarana leaves
+- 100g Wheat flour (plain / bread)
+- 100g Drumstick (murunga) pod
+- 100g Ghee","1. Combine the vermicelli (wheat), spiced vegetable gravy with yogurt (composite), bitter gourd (karawila), green peas, carrot, sarana leaves, wheat flour (plain / bread), drumstick (murunga) pod, ghee.
+2. Cook until done.
+3. Season and serve.",,,,,
+D054,Homestyle Pork & Green Beans Curry,Dinner,4,405,"- 70g Onion
+- 12g Garlic
+- 6g Ginger
+- 8g Green chili
+- 2g Curry leaves
+- 1g Rampe (pandan) leaf
+- 2g Cinnamon
+- 6g Curry powder (roasted or unroasted)
+- 1.5g Turmeric powder
+- 200g Thin coconut milk (second extract)
+- 80g Thick coconut milk (first extract)
+- 12g Coconut oil
+- 155g Green beans (bonchi)
+- 500g Pork (raw)
+- Salt, to taste","1. Cut the pork into even curry pieces and the green beans.
+2. Heat the coconut oil; temper the curry leaves, rampe, cinnamon, onion, garlic, ginger and green chillies until soft.
+3. Add the roasted curry powder and turmeric and stir for 30 seconds without burning.
+4. Add the pork and green beans, stir to coat, then pour in the thin coconut milk.
+5. Simmer gently until tender, then stir in the thick coconut milk and heat through without boiling.
+6. Season with salt and serve with red rice and a mallung.",,,,,
+D055,Rampe Mallung,Breakfast,4,1318,"- 200g Rampe (pandan) leaf
+- 5g Accompanying vegetable and dhal curries (composite)
+- 400g Urad dal (dry) / urad flour
+- 200g Thick coconut milk (first extract)
+- 50g Onion
+- 400g Dried red chili
+- 400g Mutton / goat (raw)
+- 100g Crab (raw)
+- 400g Fresh grated coconut","1. Combine the rampe (pandan) leaf, accompanying vegetable and dhal curries (composite), urad dal (dry) / urad flour, thick coconut milk (first extract), onion, dried red chili, mutton / goat (raw), crab (raw), fresh grated coconut.
+2. Cook until done.
+3. Season and serve.",,,,,
+D056,Young jackfruit Mallung,Dinner,4,718,"- 400g Young jackfruit (polos)
+- 50g Accompanying vegetable and dhal curries (composite)
+- 400g Rice flour
+- 400g Cooked rice
+- 50g Green beans (bonchi)
+- 400g Leek
+- 15g Lime (juice)
+- 100g Wheat flour (plain / bread)","1. Combine the young jackfruit (polos), accompanying vegetable and dhal curries (composite), rice flour, cooked rice, green beans (bonchi), leek, lime (juice), wheat flour (plain / bread).
+2. Cook until done.
+3. Season and serve.",,,,,
+D057,Soy sauce Kiri Hodi,Dinner,4,239,"- 50g Soy sauce
+- 100g Goraka (dried)
+- 5g Tomato sauce / ketchup
+- 200g Dried salted fish (karawala)
+- 50g Coconut curry gravy (composite)
+- 400g Pineapple
+- 50g Mixed vegetable coconut curry (composite)","1. Combine the soy sauce, goraka (dried), tomato sauce / ketchup, dried salted fish (karawala), coconut curry gravy (composite), pineapple, mixed vegetable coconut curry (composite).
+2. Cook until done.
+3. Season and serve.",,,,,
+D058,Mild Pork & Green Beans Devilled,Dinner,4,350,"- 110g Onion
+- 120g Capsicum (bell pepper)
+- 100g Tomato
+- 10g Garlic
+- 6g Ginger
+- 5g Chili powder / flakes / paste
+- 15g Soy sauce
+- 30g Tomato sauce / ketchup
+- 15g Vegetable oil
+- 1g Curry leaves
+- 144g Green beans (bonchi)
+- 500g Pork (raw)
+- Salt, to taste","1. Cut the pork into bite-sized pieces and the green beans; cube the onion, capsicum and tomato.
+2. Cook the pork and green beans in half the oil until just done; set aside.
+3. Fry the garlic, ginger and curry leaves in the remaining oil, add the onion and capsicum and toss on high heat.
+4. Add the chilli, soy sauce and tomato sauce, then return the pork and the tomato.
+5. Toss until glossy and serve hot.",,,,,
+D059,Homestyle Cashew & Green Peas Curry,Dinner,4,349,"- 70g Onion
+- 12g Garlic
+- 6g Ginger
+- 8g Green chili
+- 2g Curry leaves
+- 1g Rampe (pandan) leaf
+- 2g Cinnamon
+- 6g Curry powder (roasted or unroasted)
+- 1.5g Turmeric powder
+- 200g Thin coconut milk (second extract)
+- 80g Thick coconut milk (first extract)
+- 12g Coconut oil
+- 200g Green peas
+- 130g Cashew nut
+- Salt, to taste","1. Cut the cashew into even curry pieces and the green peas.
+2. Heat the coconut oil; temper the curry leaves, rampe, cinnamon, onion, garlic, ginger and green chillies until soft.
+3. Add the roasted curry powder and turmeric and stir for 30 seconds without burning.
+4. Add the cashew and green peas, stir to coat, then pour in the thin coconut milk.
+5. Simmer gently until tender, then stir in the thick coconut milk and heat through without boiling.
+6. Season with salt and serve with red rice and a mallung.",,,,,
+D060,Spicy Potato & Carrot Thel Dala,Dinner,4,176,"- 70g Onion
+- 8g Garlic
+- 3g Dried red chili
+- 2g Curry leaves
+- 1g Turmeric powder
+- 2g Chili powder / flakes / paste
+- 15g Vegetable oil
+- 122g Carrot
+- 600g Potato
+- Salt, to taste","1. Boil or steam the potato and the carrot until just tender.
+2. Heat the oil, add the dried chillies, curry leaves, onion and garlic.
+3. Add the potato and carrot, turmeric and chilli powder and toss on high heat.
+4. Season with salt and serve.",,,,,
+D061,Homestyle Mushroom & Carrot Devilled,Dinner,4,111,"- 110g Onion
+- 120g Capsicum (bell pepper)
+- 100g Tomato
+- 10g Garlic
+- 6g Ginger
+- 5g Chili powder / flakes / paste
+- 15g Soy sauce
+- 30g Tomato sauce / ketchup
+- 15g Vegetable oil
+- 1g Curry leaves
+- 109g Carrot
+- 450g Mushroom
+- Salt, to taste","1. Cut the mushroom into bite-sized pieces and the carrot; cube the onion, capsicum and tomato.
+2. Cook the mushroom and carrot in half the oil until just done; set aside.
+3. Fry the garlic, ginger and curry leaves in the remaining oil, add the onion and capsicum and toss on high heat.
+4. Add the chilli, soy sauce and tomato sauce, then return the mushroom and the tomato.
+5. Toss until glossy and serve hot.",,,,,
+D062,Dried salted fish Mallung,Breakfast,4,399,"- 200g Dried salted fish (karawala)
+- 5g Spiced vegetable gravy with yogurt (composite)
+- 50g Gotukola (pennywort)
+- 50g Pork (raw)
+- 5g Godamba roti (cooked)
+- 5g Mushroom
+- 400g Potato
+- 15g Minced meat (raw)
+- 400g Green peas
+- 200g Seer fish / thora (raw)","1. Combine the dried salted fish (karawala), spiced vegetable gravy with yogurt (composite), gotukola (pennywort), pork (raw), godamba roti (cooked), mushroom, potato, minced meat (raw), green peas, seer fish / thora (raw).
+2. Cook until done.
+3. Season and serve.",,,,,
+D063,Spicy Mushroom Devilled,Lunch,4,100,"- 110g Onion
+- 120g Capsicum (bell pepper)
+- 100g Tomato
+- 10g Garlic
+- 6g Ginger
+- 5g Chili powder / flakes / paste
+- 15g Soy sauce
+- 30g Tomato sauce / ketchup
+- 15g Vegetable oil
+- 1g Curry leaves
+- 450g Mushroom
+- Salt, to taste","1. Cut the mushroom into bite-sized pieces; cube the onion, capsicum and tomato.
+2. Cook the mushroom in half the oil until just done; set aside.
+3. Fry the garlic, ginger and curry leaves in the remaining oil, add the onion and capsicum and toss on high heat.
+4. Add the chilli, soy sauce and tomato sauce, then return the mushroom and the tomato.
+5. Toss until glossy and serve hot.",,,,,
+D064,Mild Carrot Mallung,Lunch,4,135,"- 40g Onion
+- 8g Green chili
+- 1g Turmeric powder
+- 80g Fresh grated coconut
+- 15g Lime (juice)
+- 5g Coconut oil
+- 1g Curry leaves
+- 450g Carrot
+- Salt, to taste","1. Wash and very finely shred the carrot.
+2. Warm the oil, add the onion, green chillies and curry leaves.
+3. Add the carrot and turmeric and toss for 2-3 minutes.
+4. Stir in the grated coconut, take off the heat and finish with lime and salt.",,,,,
+D065,Green peas Mallung,Lunch,4,885,"- 400g Green peas
+- 100g Drumstick (murunga) pod
+- 50g Mixed vegetables (carrot/beans/leek/potato)
+- 400g Puff pastry
+- 400g Coconut milk (medium)
+- 5g Curry leaves
+- 400g Sarana leaves
+- 5g Cinnamon","1. Combine the green peas, drumstick (murunga) pod, mixed vegetables (carrot/beans/leek/potato), puff pastry, coconut milk (medium), curry leaves, sarana leaves, cinnamon.
+2. Cook until done.
+3. Season and serve.",,,,,
+D066,Mild Red Lentil & Pumpkin Kiri Hodi,Lunch,4,357,"- 60g Onion
+- 8g Garlic
+- 8g Green chili
+- 2g Curry leaves
+- 1g Rampe (pandan) leaf
+- 2g Cinnamon
+- 1.5g Turmeric powder
+- 250g Thin coconut milk (second extract)
+- 120g Thick coconut milk (first extract)
+- 10g Lime (juice)
+- 115g Pumpkin (wattakka)
+- 250g Red lentil / parippu (dry)
+- Salt, to taste","1. Prepare the red lentil and the pumpkin.
+2. Put the red lentil and pumpkin, onion, garlic, green chillies, curry leaves, rampe, cinnamon and turmeric in a pot with the thin coconut milk.
+3. Simmer until tender.
+4. Add the thick coconut milk and heat gently without boiling.
+5. Finish with lime juice and salt.",,,,,
+D067,Mild Breadfruit & Potato Kiri Hodi,Lunch,4,274,"- 60g Onion
+- 8g Garlic
+- 8g Green chili
+- 2g Curry leaves
+- 1g Rampe (pandan) leaf
+- 2g Cinnamon
+- 1.5g Turmeric powder
+- 250g Thin coconut milk (second extract)
+- 120g Thick coconut milk (first extract)
+- 10g Lime (juice)
+- 100g Potato
+- 500g Breadfruit (del)
+- Salt, to taste","1. Prepare the breadfruit and the potato.
+2. Put the breadfruit and potato, onion, garlic, green chillies, curry leaves, rampe, cinnamon and turmeric in a pot with the thin coconut milk.
+3. Simmer until tender.
+4. Add the thick coconut milk and heat gently without boiling.
+5. Finish with lime juice and salt.",,,,,
+D068,Brandy Thel Dala,Dinner,4,382,"- 15g Brandy
+- 50g Chili powder / flakes / paste
+- 100g Soya meat (dried TVP)
+- 400g Prawns (raw)
+- 100g Dried salted fish (karawala)
+- 50g Cuttlefish (raw)
+- 200g Milk (cow)
+- 15g Lime (juice)
+- 50g Chicken (raw)
+- 50g Kithul treacle / jaggery","1. Combine the brandy, chili powder / flakes / paste, soya meat (dried tvp), prawns (raw), dried salted fish (karawala), cuttlefish (raw), milk (cow), lime (juice), chicken (raw), kithul treacle / jaggery.
+2. Cook until done.
+3. Season and serve.",,,,,
+D069,String hoppers Curry,Lunch,4,253,"- 200g String hoppers (steamed)
+- 200g Beef (raw)
+- 400g Tomato
+- 50g Potato
+- 400g Green chili
+- 15g Drumstick (murunga) pod
+- 5g Mint / coriander leaves
+- 5g Dried red chili
+- 5g Spring onion","1. Combine the string hoppers (steamed), beef (raw), tomato, potato, green chili, drumstick (murunga) pod, mint / coriander leaves, dried red chili, spring onion.
+2. Cook until done.
+3. Season and serve.",,,,,
+D070,Mild Soya Meat & Carrot Devilled,Dinner,4,225,"- 110g Onion
+- 120g Capsicum (bell pepper)
+- 100g Tomato
+- 10g Garlic
+- 6g Ginger
+- 5g Chili powder / flakes / paste
+- 15g Soy sauce
+- 30g Tomato sauce / ketchup
+- 15g Vegetable oil
+- 1g Curry leaves
+- 198g Carrot
+- 150g Soya meat (dried TVP)
+- Salt, to taste","1. Cut the soya meat into bite-sized pieces and the carrot; cube the onion, capsicum and tomato.
+2. Cook the soya meat and carrot in half the oil until just done; set aside.
+3. Fry the garlic, ginger and curry leaves in the remaining oil, add the onion and capsicum and toss on high heat.
+4. Add the chilli, soy sauce and tomato sauce, then return the soya meat and the tomato.
+5. Toss until glossy and serve hot.",,,,,
+D071,Mild Carrot Mallung,Breakfast,4,139,"- 40g Onion
+- 8g Green chili
+- 1g Turmeric powder
+- 80g Fresh grated coconut
+- 15g Lime (juice)
+- 5g Coconut oil
+- 1g Curry leaves
+- 3g Mustard seeds
+- 450g Carrot
+- Salt, to taste","1. Wash and very finely shred the carrot.
+2. Warm the oil and pop the mustard seeds, add the onion, green chillies and curry leaves.
+3. Add the carrot and turmeric and toss for 2-3 minutes.
+4. Stir in the grated coconut, take off the heat and finish with lime and salt.",,,,,
+D072,Mild Okra & Potato Kiri Hodi,Breakfast,4,198,"- 60g Onion
+- 8g Garlic
+- 8g Green chili
+- 2g Curry leaves
+- 1g Rampe (pandan) leaf
+- 2g Cinnamon
+- 1.5g Turmeric powder
+- 250g Thin coconut milk (second extract)
+- 120g Thick coconut milk (first extract)
+- 10g Lime (juice)
+- 178g Potato
+- 450g Okra (bandakka)
+- Salt, to taste","1. Prepare the okra and the potato.
+2. Put the okra and potato, onion, garlic, green chillies, curry leaves, rampe, cinnamon and turmeric in a pot with the thin coconut milk.
+3. Simmer until tender.
+4. Add the thick coconut milk and heat gently without boiling.
+5. Finish with lime juice and salt.",,,,,
+D073,Semolina Mallung,Dinner,4,1269,"- 100g Semolina (rulang)
+- 400g Mushroom
+- 5g Cinnamon
+- 100g Dried salted fish (karawala)
+- 400g Accompanying vegetable and dhal curries (composite)
+- 5g Garlic
+- 15g Tofu (firm)
+- 100g Brandy
+- 400g Coconut oil
+- 15g Tomato sauce / ketchup","1. Combine the semolina (rulang), mushroom, cinnamon, dried salted fish (karawala), accompanying vegetable and dhal curries (composite), garlic, tofu (firm), brandy, coconut oil, tomato sauce / ketchup.
+2. Cook until done.
+3. Season and serve.",,,,,
+D074,Minced meat Curry,Lunch,4,164,"- 50g Minced meat (raw)
+- 100g Tamarind pulp
+- 5g Soy sauce
+- 15g Puff pastry
+- 50g Buffalo milk
+- 15g Chicken (raw)
+- 50g Rose syrup
+- 5g Turmeric powder","1. Combine the minced meat (raw), tamarind pulp, soy sauce, puff pastry, buffalo milk, chicken (raw), rose syrup, turmeric powder.
+2. Cook until done.
+3. Season and serve.",,,,,
+D075,Manioc / cassava Thel Dala,Breakfast,4,981,"- 5g Manioc / cassava
+- 400g Green mango
+- 5g King coconut (water and some flesh)
+- 400g Maldive fish flakes
+- 50g Mixed vegetable coconut curry (composite)
+- 5g Sugar
+- 15g Minced meat (raw)
+- 5g Chili powder / flakes / paste
+- 400g Puff pastry","1. Combine the manioc / cassava, green mango, king coconut (water and some flesh), maldive fish flakes, mixed vegetable coconut curry (composite), sugar, minced meat (raw), chili powder / flakes / paste, puff pastry.
+2. Cook until done.
+3. Season and serve.",,,,,
+D076,Spicy Young Jackfruit & Potato Curry,Lunch,4,231,"- 70g Onion
+- 12g Garlic
+- 6g Ginger
+- 8g Green chili
+- 2g Curry leaves
+- 1g Rampe (pandan) leaf
+- 2g Cinnamon
+- 6g Curry powder (roasted or unroasted)
+- 1.5g Turmeric powder
+- 200g Thin coconut milk (second extract)
+- 80g Thick coconut milk (first extract)
+- 12g Coconut oil
+- 140g Potato
+- 600g Young jackfruit (polos)
+- Salt, to taste","1. Cut the young jackfruit into even curry pieces and the potato.
+2. Heat the coconut oil; temper the curry leaves, rampe, cinnamon, onion, garlic, ginger and green chillies until soft.
+3. Add the roasted curry powder and turmeric and stir for 30 seconds without burning.
+4. Add the young jackfruit and potato, stir to coat, then pour in the thin coconut milk.
+5. Simmer gently until tender, then stir in the thick coconut milk and heat through without boiling.
+6. Season with salt and serve with red rice and a mallung.",,,,,
+D077,Cashew nut Mallung,Lunch,4,441,"- 200g Cashew nut
+- 400g Pumpkin (wattakka)
+- 400g Mint / coriander leaves
+- 200g Jackfruit seed (kos ata)
+- 50g Cooked rice","1. Combine the cashew nut, pumpkin (wattakka), mint / coriander leaves, jackfruit seed (kos ata), cooked rice.
+2. Cook until done.
+3. Season and serve.",,,,,
+D078,Tomato Mallung,Dinner,4,911,"- 15g Tomato
+- 200g Mixed spice / nutmeg
+- 15g Gotukola (pennywort)
+- 400g Spring onion
+- 200g Rice flour
+- 100g Breadfruit (del)
+- 200g Ghee
+- 100g Rose syrup
+- 50g Lime (juice)","1. Combine the tomato, mixed spice / nutmeg, gotukola (pennywort), spring onion, rice flour, breadfruit (del), ghee, rose syrup, lime (juice).
+2. Cook until done.
+3. Season and serve.",,,,,
+D079,Cuttlefish Curry,Dinner,4,135,"- 100g Cuttlefish (raw)
+- 50g Leek
+- 100g Curry leaves
+- 15g Crab (raw)
+- 15g Basil (sabja) seeds
+- 100g String hoppers (steamed)
+- 100g Prawns (raw)","1. Combine the cuttlefish (raw), leek, curry leaves, crab (raw), basil (sabja) seeds, string hoppers (steamed), prawns (raw).
+2. Cook until done.
+3. Season and serve.",,,,,
+D080,Homestyle Okra & Potato Curry,Dinner,4,195,"- 70g Onion
+- 12g Garlic
+- 6g Ginger
+- 8g Green chili
+- 2g Curry leaves
+- 1g Rampe (pandan) leaf
+- 2g Cinnamon
+- 6g Curry powder (roasted or unroasted)
+- 1.5g Turmeric powder
+- 200g Thin coconut milk (second extract)
+- 80g Thick coconut milk (first extract)
+- 12g Coconut oil
+- 151g Potato
+- 450g Okra (bandakka)
+- Salt, to taste","1. Cut the okra into even curry pieces and the potato.
+2. Heat the coconut oil; temper the curry leaves, rampe, cinnamon, onion, garlic, ginger and green chillies until soft.
+3. Add the roasted curry powder and turmeric and stir for 30 seconds without burning.
+4. Add the okra and potato, stir to coat, then pour in the thin coconut milk.
+5. Simmer gently until tender, then stir in the thick coconut milk and heat through without boiling.
+6. Season with salt and serve with red rice and a mallung.",,,,,
+D081,Spicy Drumstick & Carrot Curry,Dinner,4,181,"- 70g Onion
+- 12g Garlic
+- 6g Ginger
+- 8g Green chili
+- 2g Curry leaves
+- 1g Rampe (pandan) leaf
+- 2g Cinnamon
+- 6g Curry powder (roasted or unroasted)
+- 1.5g Turmeric powder
+- 200g Thin coconut milk (second extract)
+- 80g Thick coconut milk (first extract)
+- 12g Coconut oil
+- 141g Carrot
+- 400g Drumstick (murunga) pod
+- Salt, to taste","1. Cut the drumstick into even curry pieces and the carrot.
+2. Heat the coconut oil; temper the curry leaves, rampe, cinnamon, onion, garlic, ginger and green chillies until soft.
+3. Add the roasted curry powder and turmeric and stir for 30 seconds without burning.
+4. Add the drumstick and carrot, stir to coat, then pour in the thin coconut milk.
+5. Simmer gently until tender, then stir in the thick coconut milk and heat through without boiling.
+6. Season with salt and serve with red rice and a mallung.",,,,,
+D082,Snake gourd Curry,Lunch,4,1066,"- 400g Snake gourd (pathola)
+- 200g Mushroom
+- 50g Fresh grated coconut
+- 200g Godamba roti (cooked)
+- 5g Mint / coriander leaves
+- 200g Buffalo milk
+- 400g Butter
+- 100g Seeni sambol
+- 100g Rampe (pandan) leaf
+- 15g Red lentil / parippu (dry)","1. Combine the snake gourd (pathola), mushroom, fresh grated coconut, godamba roti (cooked), mint / coriander leaves, buffalo milk, butter, seeni sambol, rampe (pandan) leaf, red lentil / parippu (dry).
+2. Cook until done.
+3. Season and serve.",,,,,
+D083,Mild Okra & Green Beans Kiri Hodi,Lunch,4,173,"- 60g Onion
+- 8g Garlic
+- 8g Green chili
+- 2g Curry leaves
+- 1g Rampe (pandan) leaf
+- 2g Cinnamon
+- 1.5g Turmeric powder
+- 250g Thin coconut milk (second extract)
+- 120g Thick coconut milk (first extract)
+- 10g Lime (juice)
+- 125g Green beans (bonchi)
+- 450g Okra (bandakka)
+- Salt, to taste","1. Prepare the okra and the green beans.
+2. Put the okra and green beans, onion, garlic, green chillies, curry leaves, rampe, cinnamon and turmeric in a pot with the thin coconut milk.
+3. Simmer until tender.
+4. Add the thick coconut milk and heat gently without boiling.
+5. Finish with lime juice and salt.",,,,,
+D084,Green mango Kiri Hodi,Lunch,4,302,"- 200g Green mango
+- 100g Green beans (bonchi)
+- 100g Chicken (raw)
+- 5g Godamba roti (cooked)
+- 200g Fried onion","1. Combine the green mango, green beans (bonchi), chicken (raw), godamba roti (cooked), fried onion.
+2. Cook until done.
+3. Season and serve.",,,,,
+D085,Mild Brinjal & Carrot Thel Dala,Breakfast,4,94,"- 70g Onion
+- 8g Garlic
+- 3g Dried red chili
+- 2g Curry leaves
+- 1g Turmeric powder
+- 2g Chili powder / flakes / paste
+- 15g Vegetable oil
+- 141g Carrot
+- 500g Brinjal / eggplant
+- Salt, to taste","1. Boil or steam the brinjal and the carrot until just tender.
+2. Heat the oil, add the dried chillies, curry leaves, onion and garlic.
+3. Add the brinjal and carrot, turmeric and chilli powder and toss on high heat.
+4. Season with salt and serve.",,,,,
+D086,Cuttlefish Devilled,Lunch,4,215,"- 400g Cuttlefish (raw)
+- 50g Bitter gourd (karawila)
+- 50g Tomato sauce / ketchup
+- 5g Puff pastry
+- 15g Dried sprats (halmasso)
+- 200g Beef (raw)
+- 5g Buffalo milk","1. Combine the cuttlefish (raw), bitter gourd (karawila), tomato sauce / ketchup, puff pastry, dried sprats (halmasso), beef (raw), buffalo milk.
+2. Cook until done.
+3. Season and serve.",,,,,
+D087,Fish Curry,Lunch,4,149,"- 15g Fish (cooked flesh)
+- 15g Green peas
+- 5g Gotukola (pennywort)
+- 15g Ash plantain (alu kesel)
+- 100g Maldive fish flakes
+- 50g Capsicum (bell pepper)
+- 100g Brinjal moju","1. Combine the fish (cooked flesh), green peas, gotukola (pennywort), ash plantain (alu kesel), maldive fish flakes, capsicum (bell pepper), brinjal moju.
+2. Cook until done.
+3. Season and serve.",,,,,
+D088,Wheat flour Kiri Hodi,Breakfast,4,599,"- 15g Wheat flour (plain / bread)
+- 400g Brinjal moju
+- 200g Mixed spice / nutmeg
+- 5g Red lentil / parippu (dry)
+- 100g Turmeric powder
+- 5g Spinach (nivithi)
+- 50g Curry leaves
+- 100g Thick coconut milk (first extract)
+- 5g Milk (cow)
+- 100g Curry powder (roasted or unroasted)","1. Combine the wheat flour (plain / bread), brinjal moju, mixed spice / nutmeg, red lentil / parippu (dry), turmeric powder, spinach (nivithi), curry leaves, thick coconut milk (first extract), milk (cow), curry powder (roasted or unroasted).
+2. Cook until done.
+3. Season and serve.",,,,,
+D089,Mild Red Lentil Kiri Hodi,Breakfast,4,350,"- 60g Onion
+- 8g Garlic
+- 8g Green chili
+- 2g Curry leaves
+- 1g Rampe (pandan) leaf
+- 2g Cinnamon
+- 1.5g Turmeric powder
+- 250g Thin coconut milk (second extract)
+- 120g Thick coconut milk (first extract)
+- 10g Lime (juice)
+- 250g Red lentil / parippu (dry)
+- Salt, to taste","1. Prepare the red lentil.
+2. Put the red lentil, onion, garlic, green chillies, curry leaves, rampe, cinnamon and turmeric in a pot with the thin coconut milk.
+3. Simmer until tender.
+4. Add the thick coconut milk and heat gently without boiling.
+5. Finish with lime juice and salt.",,,,,
+D090,Mild Drumstick & Carrot Kiri Hodi,Dinner,4,178,"- 60g Onion
+- 8g Garlic
+- 8g Green chili
+- 2g Curry leaves
+- 1g Rampe (pandan) leaf
+- 2g Cinnamon
+- 1.5g Turmeric powder
+- 250g Thin coconut milk (second extract)
+- 120g Thick coconut milk (first extract)
+- 10g Lime (juice)
+- 146g Carrot
+- 400g Drumstick (murunga) pod
+- Salt, to taste","1. Prepare the drumstick and the carrot.
+2. Put the drumstick and carrot, onion, garlic, green chillies, curry leaves, rampe, cinnamon and turmeric in a pot with the thin coconut milk.
+3. Simmer until tender.
+4. Add the thick coconut milk and heat gently without boiling.
+5. Finish with lime juice and salt.",,,,,
+D091,Mild Leek Mallung,Lunch,4,154,"- 40g Onion
+- 8g Green chili
+- 1g Turmeric powder
+- 80g Fresh grated coconut
+- 15g Lime (juice)
+- 5g Coconut oil
+- 1g Curry leaves
+- 3g Mustard seeds
+- 400g Leek
+- Salt, to taste","1. Wash and very finely shred the leek.
+2. Warm the oil and pop the mustard seeds, add the onion, green chillies and curry leaves.
+3. Add the leek and turmeric and toss for 2-3 minutes.
+4. Stir in the grated coconut, take off the heat and finish with lime and salt.",,,,,
+D092,Mild Green Bean & Carrot Kiri Hodi,Dinner,4,179,"- 60g Onion
+- 8g Garlic
+- 8g Green chili
+- 2g Curry leaves
+- 1g Rampe (pandan) leaf
+- 2g Cinnamon
+- 1.5g Turmeric powder
+- 250g Thin coconut milk (second extract)
+- 120g Thick coconut milk (first extract)
+- 10g Lime (juice)
+- 171g Carrot
+- 450g Green beans (bonchi)
+- Salt, to taste","1. Prepare the green bean and the carrot.
+2. Put the green bean and carrot, onion, garlic, green chillies, curry leaves, rampe, cinnamon and turmeric in a pot with the thin coconut milk.
+3. Simmer until tender.
+4. Add the thick coconut milk and heat gently without boiling.
+5. Finish with lime juice and salt.",,,,,
+D093,Spicy Leek & Carrot Thel Dala,Lunch,4,126,"- 70g Onion
+- 8g Garlic
+- 3g Dried red chili
+- 2g Curry leaves
+- 1g Turmeric powder
+- 2g Chili powder / flakes / paste
+- 15g Vegetable oil
+- 3g Mustard seeds
+- 128g Carrot
+- 400g Leek
+- Salt, to taste","1. Boil or steam the leek and the carrot until just tender.
+2. Heat the oil and pop the mustard seeds, add the dried chillies, curry leaves, onion and garlic.
+3. Add the leek and carrot, turmeric and chilli powder and toss on high heat.
+4. Season with salt and serve.",,,,,
+D094,Homestyle Mushroom & Carrot Devilled,Dinner,4,117,"- 110g Onion
+- 120g Capsicum (bell pepper)
+- 100g Tomato
+- 10g Garlic
+- 6g Ginger
+- 5g Chili powder / flakes / paste
+- 15g Soy sauce
+- 30g Tomato sauce / ketchup
+- 15g Vegetable oil
+- 1g Curry leaves
+- 160g Carrot
+- 450g Mushroom
+- Salt, to taste","1. Cut the mushroom into bite-sized pieces and the carrot; cube the onion, capsicum and tomato.
+2. Cook the mushroom and carrot in half the oil until just done; set aside.
+3. Fry the garlic, ginger and curry leaves in the remaining oil, add the onion and capsicum and toss on high heat.
+4. Add the chilli, soy sauce and tomato sauce, then return the mushroom and the tomato.
+5. Toss until glossy and serve hot.",,,,,
+D095,Leek Kiri Hodi,Dinner,4,636,"- 400g Leek
+- 100g Soy sauce
+- 200g Fried onion
+- 5g Urad dal (dry) / urad flour
+- 15g Kurakkan (finger millet) flour
+- 200g Tuna (raw)
+- 100g Soya meat (dried TVP)
+- 400g Coconut curry gravy (composite)
+- 100g Thick coconut milk (first extract)
+- 5g Thin coconut milk (second extract)","1. Combine the leek, soy sauce, fried onion, urad dal (dry) / urad flour, kurakkan (finger millet) flour, tuna (raw), soya meat (dried tvp), coconut curry gravy (composite), thick coconut milk (first extract), thin coconut milk (second extract).
+2. Cook until done.
+3. Season and serve.",,,,,
+D096,Ghee Devilled,Lunch,4,584,"- 100g Ghee
+- 5g Sugar
+- 100g Tuna (raw)
+- 400g Katta sambol
+- 200g Fresh grated coconut","1. Combine the ghee, sugar, tuna (raw), katta sambol, fresh grated coconut.
+2. Cook until done.
+3. Season and serve.",,,,,
+D097,Mild Tuna & Potato Devilled,Lunch,4,263,"- 110g Onion
+- 120g Capsicum (bell pepper)
+- 100g Tomato
+- 10g Garlic
+- 6g Ginger
+- 5g Chili powder / flakes / paste
+- 15g Soy sauce
+- 30g Tomato sauce / ketchup
+- 15g Vegetable oil
+- 1g Curry leaves
+- 115g Potato
+- 600g Tuna (raw)
+- Salt, to taste","1. Cut the tuna into bite-sized pieces and the potato; cube the onion, capsicum and tomato.
+2. Cook the tuna and potato in half the oil until just done; set aside.
+3. Fry the garlic, ginger and curry leaves in the remaining oil, add the onion and capsicum and toss on high heat.
+4. Add the chilli, soy sauce and tomato sauce, then return the tuna and the tomato.
+5. Toss until glossy and serve hot.",,,,,
+D098,Mild Green Bean Mallung,Breakfast,4,127,"- 40g Onion
+- 8g Green chili
+- 1g Turmeric powder
+- 80g Fresh grated coconut
+- 15g Lime (juice)
+- 5g Coconut oil
+- 1g Curry leaves
+- 3g Mustard seeds
+- 450g Green beans (bonchi)
+- Salt, to taste","1. Wash and very finely shred the green bean.
+2. Warm the oil and pop the mustard seeds, add the onion, green chillies and curry leaves.
+3. Add the green bean and turmeric and toss for 2-3 minutes.
+4. Stir in the grated coconut, take off the heat and finish with lime and salt.",,,,,
+D099,Spicy Jackfruit Seed & Potato Curry,Lunch,4,300,"- 70g Onion
+- 12g Garlic
+- 6g Ginger
+- 8g Green chili
+- 2g Curry leaves
+- 1g Rampe (pandan) leaf
+- 2g Cinnamon
+- 6g Curry powder (roasted or unroasted)
+- 1.5g Turmeric powder
+- 200g Thin coconut milk (second extract)
+- 80g Thick coconut milk (first extract)
+- 12g Coconut oil
+- 166g Potato
+- 300g Jackfruit seed (kos ata)
+- Salt, to taste","1. Cut the jackfruit seed into even curry pieces and the potato.
+2. Heat the coconut oil; temper the curry leaves, rampe, cinnamon, onion, garlic, ginger and green chillies until soft.
+3. Add the roasted curry powder and turmeric and stir for 30 seconds without burning.
+4. Add the jackfruit seed and potato, stir to coat, then pour in the thin coconut milk.
+5. Simmer gently until tender, then stir in the thick coconut milk and heat through without boiling.
+6. Season with salt and serve with red rice and a mallung.",,,,,
+D100,Roasted grated coconut Curry,Lunch,4,611,"- 5g Roasted grated coconut
+- 5g Vegetable oil
+- 200g Mustard seeds
+- 400g Egg (whole)
+- 200g Mukunuwenna
+- 200g Spinach (nivithi)
+- 50g Mutton / goat (raw)
+- 200g Chili powder / flakes / paste","1. Combine the roasted grated coconut, vegetable oil, mustard seeds, egg (whole), mukunuwenna, spinach (nivithi), mutton / goat (raw), chili powder / flakes / paste.
+2. Cook until done.
+3. Season and serve.",,,,,

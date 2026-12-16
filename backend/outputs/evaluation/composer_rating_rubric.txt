@@ -1,0 +1,6 @@
+Rate each dish 1-5 on each criterion (whole numbers):
+  authenticity  - would this be recognised as a Sri Lankan dish?
+  plausibility  - would the method and ingredient amounts work in a real kitchen?
+  appeal        - would you want to eat it?
+  plan_fit      - is it a sensible choice for someone losing weight?
+You do not know how each dish was produced; judge only what is written.

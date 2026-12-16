@@ -1,0 +1,25 @@
+{
+  "pairs": 50,
+  "automatic_check_pass_rates": {
+    "composed": {
+      "diet": 1.0,
+      "allergens": 1.0,
+      "avoided": 1.0,
+      "energy": 1.0,
+      "compatible": 1.0,
+      "novel": 1.0,
+      "all_checks": 1.0
+    },
+    "random_baseline": {
+      "diet": 0.62,
+      "allergens": 0.66,
+      "avoided": 1.0,
+      "energy": 0.56,
+      "compatible": 0.5,
+      "novel": 1.0,
+      "all_checks": 0.18
+    }
+  },
+  "blinded_sheet": "outputs/evaluation/composer_blinded_rating_sheet.csv",
+  "key": "outputs/evaluation/composer_blinded_key_DO_NOT_SHARE.csv"
+}
