@@ -749,6 +749,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
           if (_previewPlan case final plan?)
             _PlanPreview(
               plan: plan,
+              goalKg: _targetWeight,
               userPickedDate: _goalDate != null,
               acknowledged: _ackAssertive,
               onAcknowledge: (v) => setState(() => _ackAssertive = v),
@@ -1496,10 +1497,14 @@ class _OptionCard extends StatelessWidget {
   }
 }
 
-/// Live result of the timeline-aware planner for the goal being entered.
+/// Live result of the timeline-aware planner for the goal being entered,
+/// kept to one number and one plain sentence. Extra controls appear only
+/// when needed: a blocked goal, a date moved to a safe one, or a fast pace
+/// that must be confirmed.
 class _PlanPreview extends StatelessWidget {
   const _PlanPreview({
     required this.plan,
+    required this.goalKg,
     required this.userPickedDate,
     required this.acknowledged,
     required this.onAcknowledge,
@@ -1507,168 +1512,163 @@ class _PlanPreview extends StatelessWidget {
   });
 
   final EnergyPlan plan;
+  final double goalKg;
   final bool userPickedDate;
   final bool acknowledged;
   final ValueChanged<bool> onAcknowledge;
   final ValueChanged<DateTime> onUseDate;
 
+  static const _months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+
+  static String _date(DateTime d) =>
+      '${d.day} ${_months[d.month - 1]} ${d.year}';
+
+  String get _paceLabel => switch (plan.tier) {
+    'gentle' => 'Gentle pace',
+    'standard' => 'Steady pace',
+    'assertive' => 'Fast pace',
+    'maintain' => 'Maintain',
+    _ => plan.tierLabel,
+  };
+
+  String get _summary {
+    if (plan.tier == 'maintain') {
+      return 'You are already at your goal. This keeps you there.';
+    }
+    final kg = goalKg.toStringAsFixed(goalKg % 1 == 0 ? 0 : 1);
+    final rate = plan.weeklyRateKg;
+    final pace = rate >= 0.95
+        ? '1 kg'
+        : '${rate.toStringAsFixed(rate < 0.3 ? 2 : 1)} kg';
+    return 'Lose about $pace a week and reach $kg kg by '
+        '${_date(plan.effectiveGoalDate)}.';
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = context.type;
     final p = context.palette;
+    final fg = p.onAccent;
+    final soft = fg.withValues(alpha: 0.7);
+
+    if (plan.isBlocked) {
+      return SurfaceCard(
+        key: const ValueKey('plan_preview'),
+        color: p.errorSoft,
+        child: Text(
+          plan.messages.isEmpty
+              ? 'This goal is not safe. Try a higher goal weight.'
+              : plan.messages.first,
+          style: t.body.copyWith(color: p.error),
+        ),
+      );
+    }
+
     return SurfaceCard(
       key: const ValueKey('plan_preview'),
-      highlight: !plan.isBlocked,
-      color: plan.isBlocked ? p.errorSoft : null,
+      highlight: true,
+      padding: const EdgeInsets.all(Space.s24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: Space.s12,
-            runSpacing: Space.s8,
-            children: [
-              TierBadge(tier: plan.tier, label: plan.tierLabel),
-              if (!plan.isBlocked)
-                Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(
-                        text: '${plan.dailyTargetKcal}',
-                        style: t.number(24).copyWith(color: p.onAccent),
-                      ),
-                      TextSpan(
-                        text: ' kcal/day',
-                        style: t.unit().copyWith(
-                          color: p.onAccent.withValues(alpha: 0.7),
-                        ),
-                      ),
-                    ],
-                  ),
-                  key: const ValueKey('plan_preview_target'),
+          Text(
+            _paceLabel.toUpperCase(),
+            style: t.caption.copyWith(
+              color: soft,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 1.1,
+            ),
+          ),
+          const SizedBox(height: Space.s8),
+          Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(
+                  text: '${plan.dailyTargetKcal}',
+                  style: t.number(44).copyWith(color: fg),
                 ),
-            ],
+                TextSpan(
+                  text: '  kcal a day',
+                  style: t.unit(16).copyWith(color: soft),
+                ),
+              ],
+            ),
+            key: const ValueKey('plan_preview_target'),
           ),
           const SizedBox(height: Space.s12),
-          if (!userPickedDate)
-            Padding(
-              padding: const EdgeInsets.only(bottom: Space.s8),
-              child: Text(
-                'No date chosen yet - showing a steady 0.5 kg/week pace.',
-                style: t.caption.copyWith(
-                  color: p.onAccent.withValues(alpha: 0.7),
-                ),
-              ),
+          Text(_summary, style: t.body.copyWith(color: fg)),
+
+          // The chosen date was too soon and has been moved.
+          if (plan.wasAdjusted && userPickedDate) ...[
+            const SizedBox(height: Space.s12),
+            Text(
+              'Your date was too soon to be safe, so we moved it.',
+              style: t.caption.copyWith(color: soft),
             ),
-          for (final m in plan.messages)
-            Padding(
-              padding: const EdgeInsets.only(bottom: Space.s8),
-              child: Text(
-                m,
-                style: t.body.copyWith(
-                  color: plan.isBlocked ? p.error : p.onAccent,
-                ),
-              ),
-            ),
-          if (!plan.isBlocked && plan.tier != 'maintain') ...[
-            const SizedBox(height: Space.s8),
-            Wrap(
-              spacing: Space.s20,
-              runSpacing: Space.s12,
-              children: [
-                _mini(context, 'Maintenance', '${plan.maintenanceKcal} kcal'),
-                _mini(context, 'Deficit', '${plan.dailyDeficitKcal} kcal'),
-                _mini(
-                  context,
-                  'Pace',
-                  '${plan.weeklyRateKg.toStringAsFixed(2)} kg/wk',
-                ),
-                _mini(
-                  context,
-                  'Goal date',
-                  EnergyPlanner.iso(plan.effectiveGoalDate),
-                ),
-              ],
+          ] else if (!userPickedDate) ...[
+            const SizedBox(height: Space.s12),
+            Text(
+              'Pick a date above, or keep this one.',
+              style: t.caption.copyWith(color: soft),
             ),
           ],
-          if (plan.wasAdjusted ||
-              (plan.standardPaceDate != null && plan.tier == 'assertive')) ...[
-            const SizedBox(height: Space.s16),
-            Wrap(
-              spacing: Space.s8,
-              runSpacing: Space.s8,
-              children: [
-                if (plan.earliestSafeDate != null && plan.wasAdjusted)
-                  AppButton.secondary(
-                    key: const ValueKey('use_earliest_date'),
-                    expand: false,
-                    label: 'Use ${EnergyPlanner.iso(plan.earliestSafeDate!)}',
-                    onPressed: () => onUseDate(plan.earliestSafeDate!),
-                  ),
-                if (plan.standardPaceDate != null)
-                  AppButton.secondary(
-                    key: const ValueKey('use_standard_date'),
-                    expand: false,
-                    label:
-                        'Steadier: ${EnergyPlanner.iso(plan.standardPaceDate!)}',
-                    onPressed: () => onUseDate(plan.standardPaceDate!),
-                  ),
-              ],
-            ),
-          ],
+
+          // Fast pace: offer the steadier date, or confirm.
           if (plan.requiresAcknowledgement) ...[
+            const SizedBox(height: Space.s20),
+            if (plan.standardPaceDate != null)
+              AppButton.secondary(
+                key: const ValueKey('use_standard_date'),
+                label: 'Slow down to ${_date(plan.standardPaceDate!)}',
+                onPressed: () => onUseDate(plan.standardPaceDate!),
+              ),
             const SizedBox(height: Space.s8),
             Theme(
               data: Theme.of(context).copyWith(
                 checkboxTheme: Theme.of(context).checkboxTheme.copyWith(
-                  side: BorderSide(color: p.onAccent, width: 1.5),
+                  side: BorderSide(color: fg, width: 1.5),
                   fillColor: WidgetStateProperty.resolveWith(
                     (s) => s.contains(WidgetState.selected)
-                        ? p.onAccent
+                        ? fg
                         : Colors.transparent,
                   ),
                   checkColor: WidgetStatePropertyAll(p.accent),
                 ),
               ),
-              child: CheckboxListTile(
-                key: const ValueKey('ack_assertive'),
-                contentPadding: EdgeInsets.zero,
-                controlAffinity: ListTileControlAffinity.leading,
-                value: acknowledged,
-                onChanged: (v) {
-                  HapticFeedback.selectionClick();
-                  onAcknowledge(v ?? false);
-                },
-                title: Text(
-                  'I understand this is a demanding pace (0.75-1 kg a week) '
-                  'and will stop and seek advice if I feel unwell.',
-                  style: t.caption.copyWith(color: p.onAccent),
+              child: Material(
+                type: MaterialType.transparency,
+                child: CheckboxListTile(
+                  key: const ValueKey('ack_assertive'),
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  value: acknowledged,
+                  onChanged: (v) {
+                    HapticFeedback.selectionClick();
+                    onAcknowledge(v ?? false);
+                  },
+                  title: Text(
+                    "Keep the fast pace. I'll stop if I feel unwell.",
+                    style: t.label.copyWith(color: fg),
+                  ),
                 ),
               ),
             ),
           ],
         ],
       ),
-    );
-  }
-
-  Widget _mini(BuildContext context, String label, String value) {
-    final t = context.type;
-    final p = context.palette;
-    final fg = plan.isBlocked ? p.textPrimary : p.onAccent;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: t.caption.copyWith(color: fg.withValues(alpha: 0.7)),
-        ),
-        Text(
-          value,
-          style: t.label.copyWith(color: fg, fontFeatures: AppType.tabular),
-        ),
-      ],
     );
   }
 }
