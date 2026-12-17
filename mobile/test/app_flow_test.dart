@@ -11,6 +11,8 @@ import 'package:loseit/state/app_state.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'wizard_helpers.dart';
+
 /// Drives the real app through the whole journey a user takes:
 /// login -> profile setup -> dashboard -> log a meal -> recipes ->
 /// assistant -> profile. The backend is stubbed as unreachable, so this
@@ -101,7 +103,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // New users start onboarding with the safety screening step.
-    expect(find.text('Before we start'), findsOneWidget);
+    expect(find.text('Are you pregnant or breastfeeding?'), findsOneWidget);
   });
 
   testWidgets('guest -> setup -> dashboard -> log meal -> tabs',
@@ -117,9 +119,16 @@ void main() {
     await tester.tap(find.text('Continue as Guest'));
     await tester.pumpAndSettle();
 
-    // --- Step 0: safety screening -----------------------------------
-    expect(find.text('Before we start'), findsOneWidget);
+    // --- Safety screening, one question per screen -------------------
+    expect(find.text('Are you pregnant or breastfeeding?'), findsOneWidget);
     final next = find.byKey(const ValueKey('wizard_next_button'));
+    expect(tester.widget<ElevatedButton>(next).onPressed, isNull,
+        reason: 'cannot continue before answering');
+    // Answering "No" moves on by itself.
+    for (final id in ['pregnant', 'eating', 'medical']) {
+      await answer(tester, ValueKey('screen_${id}_no'));
+    }
+    expect(find.text('One last thing'), findsOneWidget);
     expect(tester.widget<ElevatedButton>(next).onPressed, isNull,
         reason: 'cannot continue before accepting the disclaimer');
     await tester.tap(find.byKey(const ValueKey('screen_disclaimer')));
@@ -127,45 +136,40 @@ void main() {
     await tester.tap(next);
     await tester.pumpAndSettle();
 
-    // --- Step 1: about you ------------------------------------------
-    expect(find.text('Tell us about yourself'), findsOneWidget);
-    final fields = find.byType(TextFormField);
-    await tester.enterText(fields.at(0), '29'); // age
-    await tester.enterText(fields.at(1), '178'); // height
-    await tester.enterText(fields.at(2), '92'); // weight
-    await tester.testTextInput.receiveAction(TextInputAction.done);
-    FocusManager.instance.primaryFocus?.unfocus();
+    // --- About you ---------------------------------------------------
+    expect(find.text("What's your sex?"), findsOneWidget);
+    await answer(tester, const ValueKey('sex_Male'));
+    expect(find.text('How old are you?'), findsOneWidget);
+    await typeIntoPicker(tester, '29');
+    await tester.tap(next);
     await tester.pumpAndSettle();
+    await typeIntoPicker(tester, '178'); // height
+    await tester.tap(next);
+    await tester.pumpAndSettle();
+    await typeIntoPicker(tester, '92'); // weight
     await tester.tap(next);
     await tester.pumpAndSettle();
 
-    // --- Step 2: activity -------------------------------------------
+    // --- Activity ----------------------------------------------------
     expect(find.text('How active are you?'), findsOneWidget);
     await tester.tap(next);
     await tester.pumpAndSettle();
 
-    // --- Step 3: goal & timeline ------------------------------------
-    expect(find.text('Your goal and your deadline'), findsOneWidget);
-    await tester.enterText(
-        find.byKey(const ValueKey('goal_weight_field')), '80');
-    FocusManager.instance.primaryFocus?.unfocus();
+    // --- Goal weight, then goal date with the plan preview ----------
+    expect(find.text("What's your goal weight?"), findsOneWidget);
+    await typeIntoPicker(tester, '80');
+    await tester.tap(next);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('plan_preview')), findsOneWidget);
     expect(find.byKey(const ValueKey('plan_preview_target')), findsOneWidget);
     await tester.tap(next);
     await tester.pumpAndSettle();
 
-    // --- Steps 4-5: diet, then spice -------------------------------
-    await tester.tap(find.byKey(const ValueKey('diet_Vegetarian')));
-    await tester.pumpAndSettle();
-    await tester.tap(next);
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('spice_Hot')));
-    await tester.pumpAndSettle();
-    await tester.tap(next);
-    await tester.pumpAndSettle();
+    // --- Diet, then spice (each moves on by itself) -----------------
+    await answer(tester, const ValueKey('diet_Vegetarian'));
+    await answer(tester, const ValueKey('spice_Hot'));
 
-    // --- Step 6: allergies -> Calculate My Plan ---------------------
+    // --- Allergies -> Calculate My Plan -----------------------------
     await tester.tap(find.text('Calculate My Plan'));
     await tester.pumpAndSettle();
 

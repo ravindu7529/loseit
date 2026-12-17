@@ -48,7 +48,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
   final Brightness brightness;
 
-  /// Primary text and dark surfaces (primary buttons, the nav bar).
+  /// Deep forest green brand colour for dark surfaces (primary buttons,
+  /// the nav bar, chart lines, user chat bubbles). Not used for body text.
   final Color ink;
   final Color onInk;
 
@@ -100,34 +101,34 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
   static const light = AppPalette(
     brightness: Brightness.light,
-    ink: Color(0xFF030303),
+    ink: Color(0xFF0F3D2E),
     onInk: Color(0xFFFFFFFF),
     accent: Color(0xFFDDEFB5),
     onAccent: Color(0xFF030303),
-    background: Color(0xFFF3F3F5),
+    background: Color(0xFFFAFBFA),
     surface: Color(0xFFFFFFFF),
     surfaceElevated: Color(0xFFFFFFFF),
-    surfaceMuted: Color(0xFFEDEDF0),
+    surfaceMuted: Color(0xFFF1F4F2),
     textPrimary: Color(0xFF030303),
-    textSecondary: Color(0xFF6B6B70),
-    textTertiary: Color(0xFFA1A1A6),
-    hairline: Color(0xFFE6E6EA),
+    textSecondary: Color(0xFF5F6B65),
+    textTertiary: Color(0xFF9CA6A0),
+    hairline: Color(0xFFE7ECE9),
     protein: Color(0xFF8DBF5A),
     fat: Color(0xFF5DBFE6),
     carbs: Color(0xFFFF8A6A),
-    success: Color(0xFF4E8A5C),
-    successSoft: Color(0xFFE4F1E5),
+    success: Color(0xFF1F6B47),
+    successSoft: Color(0xFFE3F1E8),
     warning: Color(0xFF9A6B1F),
     warningSoft: Color(0xFFF6ECD8),
     error: Color(0xFFB4493F),
     errorSoft: Color(0xFFF7E3E0),
-    navBar: Color(0xFF030303),
-    navIcon: Color(0xFFA1A1A6),
+    navBar: Color(0xFF0F3D2E),
+    navIcon: Color(0xFF93ADA0),
     scrim: Color(0x52000000),
-    shadow: Color(0x0D000000),
-    skeletonBase: Color(0xFFE9E9EC),
-    skeletonHighlight: Color(0xFFF6F6F8),
-    ringTrack: Color(0xFFEDEDF0),
+    shadow: Color(0x120F3D2E),
+    skeletonBase: Color(0xFFEEF2EF),
+    skeletonHighlight: Color(0xFFF8FAF8),
+    ringTrack: Color(0xFFEDF2EE),
     onImage: Color(0xF2FFFFFF),
     onImageInk: Color(0xFF030303),
   );
@@ -150,13 +151,13 @@ class AppPalette extends ThemeExtension<AppPalette> {
     fat: Color(0xFF6CC8EC),
     carbs: Color(0xFFFF9878),
     success: Color(0xFF8CC79A),
-    successSoft: Color(0xFF1C2A1F),
+    successSoft: Color(0xFF163024),
     warning: Color(0xFFE2B86A),
     warningSoft: Color(0xFF2C2416),
     error: Color(0xFFEE8B80),
     errorSoft: Color(0xFF30191A),
-    navBar: Color(0xFF1E1E21),
-    navIcon: Color(0xFF8E8E93),
+    navBar: Color(0xFF14402F),
+    navIcon: Color(0xFF9DB8AA),
     scrim: Color(0x8A000000),
     shadow: Color(0x00000000),
     skeletonBase: Color(0xFF1E1E21),
@@ -228,7 +229,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
 // Type
 // ---------------------------------------------------------------------------
 
-/// Type scale (sp). Hierarchy comes from size and colour; screens use at
+/// Type scale (sp). Headings (display, title, headline) are deep green in
+/// light mode. Hierarchy comes from size and colour; screens use at
 /// most two weights (400 and 500/600).
 @immutable
 class AppType extends ThemeExtension<AppType> {
@@ -247,7 +249,7 @@ class AppType extends ThemeExtension<AppType> {
     height: 1.15,
     fontWeight: FontWeight.w600,
     letterSpacing: -0.5,
-    color: _p.textPrimary,
+    color: _p.ink,
   );
   TextStyle get title => TextStyle(
     fontFamily: family,
@@ -255,7 +257,7 @@ class AppType extends ThemeExtension<AppType> {
     height: 1.25,
     fontWeight: FontWeight.w600,
     letterSpacing: -0.3,
-    color: _p.textPrimary,
+    color: _p.ink,
   );
   TextStyle get headline => TextStyle(
     fontFamily: family,
@@ -263,7 +265,7 @@ class AppType extends ThemeExtension<AppType> {
     height: 1.3,
     fontWeight: FontWeight.w500,
     letterSpacing: -0.2,
-    color: _p.textPrimary,
+    color: _p.ink,
   );
   TextStyle get body => TextStyle(
     fontFamily: family,

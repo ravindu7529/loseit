@@ -12,6 +12,8 @@ import 'package:loseit/state/app_state.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'wizard_helpers.dart';
+
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
   http.Client client() => MockClient(
@@ -62,27 +64,25 @@ void main() {
 
       await tap(find.text('Continue as Guest'));
       final next = find.byKey(const ValueKey('wizard_next_button'));
+      for (final id in ['pregnant', 'eating', 'medical']) {
+        await tester.ensureVisible(find.byKey(ValueKey('screen_${id}_no')));
+        await answer(tester, ValueKey('screen_${id}_no'));
+      }
       await tap(find.byKey(const ValueKey('screen_disclaimer')));
       await tap(next);
-      final fields = find.byType(TextFormField);
-      await tester.enterText(fields.at(0), '29');
-      await tester.enterText(fields.at(1), '178');
-      await tester.enterText(fields.at(2), '92');
-      FocusManager.instance.primaryFocus?.unfocus();
-      await tester.pumpAndSettle();
+      await answer(tester, const ValueKey('sex_Male'));
+      for (final v in ['29', '178', '92']) {
+        await typeIntoPicker(tester, v);
+        await tap(next);
+      }
+      await tap(next); // activity
+      await typeIntoPicker(tester, '80');
       await tap(next);
-      await tap(next);
-      await tester.enterText(
-        find.byKey(const ValueKey('goal_weight_field')),
-        '80',
-      );
-      FocusManager.instance.primaryFocus?.unfocus();
-      await tester.pumpAndSettle();
-      await tap(next);
-      await tap(find.byKey(const ValueKey('diet_Vegetarian')));
-      await tap(next);
-      await tap(find.byKey(const ValueKey('spice_Hot')));
-      await tap(next);
+      await tap(next); // goal date
+      await tester.ensureVisible(find.byKey(const ValueKey('diet_Vegetarian')));
+      await answer(tester, const ValueKey('diet_Vegetarian'));
+      await tester.ensureVisible(find.byKey(const ValueKey('spice_Hot')));
+      await answer(tester, const ValueKey('spice_Hot'));
       await tap(next);
       await tester.runAsync(() => state.refreshRecommendations());
       await tester.pumpAndSettle();

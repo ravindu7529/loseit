@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -7,22 +10,41 @@ import '../services/energy_planner.dart';
 import '../state/app_state.dart';
 import '../widgets/common.dart';
 
-/// Onboarding / profile editing, one topic per screen:
+/// The questions of onboarding, asked one per screen.
+enum _Step {
+  pregnant,
+  eating,
+  medical,
+  disclaimer,
+  sex,
+  age,
+  height,
+  weight,
+  activity,
+  goalWeight,
+  goalDate,
+  diet,
+  spice,
+  avoid,
+}
+
+/// Onboarding / profile editing, one question per screen:
 ///
-///  0. Safety screening (proposal section 3.5) - adults only, and not for
-///     pregnancy, eating disorders or conditions needing a supervised diet.
-///  1. Body: age, sex, height, weight.
-///  2. Activity level.
-///  3. Goal & timeline: target weight and goal date, with a live preview of
-///     the timeline-aware plan (tier, daily target, earliest safe date).
-///  4. Diet.
-///  5. Spice.
-///  6. Allergies and foods to avoid.
+///  * Safety screening (proposal section 3.5) - adults only, and not for
+///    pregnancy, eating disorders or conditions needing a supervised diet.
+///    Each question is its own screen, then the disclaimer.
+///  * About you: sex, then age, height and weight on ruler sliders.
+///  * Activity level.
+///  * Goal weight (ruler), then goal date with a live preview of the
+///    timeline-aware plan (tier, daily target, earliest safe date).
+///  * Diet, spice, and allergies / foods to avoid.
+///
+/// Single-choice questions move on by themselves once answered.
 class ProfileSetupScreen extends StatefulWidget {
   const ProfileSetupScreen({super.key, this.isEditing = false});
 
   /// When true the screen is opened from the app rather than onboarding,
-  /// so it starts after the screening step and ends with "Save changes".
+  /// so it starts after the screening steps and ends with "Save changes".
   final bool isEditing;
 
   @override
@@ -32,17 +54,18 @@ class ProfileSetupScreen extends StatefulWidget {
 class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   final _formKey = GlobalKey<FormState>();
 
-  static const int _lastStep = 6;
-  static const int _goalStep = 3;
+  static final int _lastStep = _Step.values.length - 1;
   int _currentStep = 0;
   bool _forward = true;
 
-  int get _firstStep => widget.isEditing && _disclaimer ? 1 : 0;
+  _Step get _step => _Step.values[_currentStep];
 
-  late TextEditingController _age;
-  late TextEditingController _height;
-  late TextEditingController _weight;
-  late TextEditingController _targetWeight;
+  int get _firstStep => widget.isEditing && _disclaimer ? _Step.sex.index : 0;
+
+  late double _age;
+  late double _height;
+  late double _weight;
+  late double _targetWeight;
   late TextEditingController _allergies;
 
   late String _gender;
@@ -52,9 +75,11 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
 
   DateTime? _goalDate;
   bool _ackAssertive = false;
-  bool _pregnant = false;
-  bool _eatingDisorder = false;
-  bool _medical = false;
+
+  /// Screening answers; null until the question has been answered.
+  bool? _pregnant;
+  bool? _eatingDisorder;
+  bool? _medical;
   bool _disclaimer = false;
 
   bool _busy = false;
@@ -72,14 +97,20 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     {'label': 'Fish / sprats', 'value': 'fish'},
   ];
 
+  // Slider ranges.
+  static const double _minHeight = 100, _maxHeight = 250;
+  static const double _minWeight = 25, _maxWeight = 300;
+  static const double _minGoal = 30, _maxGoal = 300;
+  static const double _maxAge = 100;
+
   @override
   void initState() {
     super.initState();
     final p = context.read<AppState>().profile;
-    _age = TextEditingController(text: '${p.age}');
-    _height = TextEditingController(text: p.heightCm.round().toString());
-    _weight = TextEditingController(text: _trim(p.weightKg));
-    _targetWeight = TextEditingController(text: _trim(p.targetWeightKg));
+    _age = p.age.toDouble().clamp(UserProfile.minAge.toDouble(), _maxAge);
+    _height = p.heightCm.roundToDouble().clamp(_minHeight, _maxHeight);
+    _weight = _round1(p.weightKg).clamp(_minWeight, _maxWeight);
+    _targetWeight = _round1(p.targetWeightKg).clamp(_minGoal, _maxGoal);
     _allergies = TextEditingController(text: p.allergies);
     _gender = p.gender;
     _activity = p.activityLevel;
@@ -87,37 +118,34 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     _spice = p.spicePref;
     _goalDate = p.goalDate;
     _ackAssertive = p.acknowledgedAssertive;
-    _pregnant = p.isPregnantOrBreastfeeding;
-    _eatingDisorder = p.hasEatingDisorder;
-    _medical = p.hasMedicalCondition;
     _disclaimer = p.acceptedDisclaimer;
-    for (final c in [_age, _height, _weight, _targetWeight]) {
-      c.addListener(_refresh);
+    // Someone who already finished screening has answered these.
+    if (_disclaimer) {
+      _pregnant = p.isPregnantOrBreastfeeding;
+      _eatingDisorder = p.hasEatingDisorder;
+      _medical = p.hasMedicalCondition;
     }
     // Editing an existing profile skips the screening the user already did.
-    if (widget.isEditing && _disclaimer) _currentStep = 1;
+    _currentStep = _firstStep;
   }
 
-  void _refresh() {
-    if (mounted) setState(() {});
-  }
+  static double _round1(double v) => (v * 10).roundToDouble() / 10;
 
   /// Profile built from whatever is in the form right now.
   UserProfile get _draft {
     final p = context.read<AppState>().profile;
     return p.copyWith(
-      age: int.tryParse(_age.text.trim()) ?? p.age,
+      age: _age.round(),
       gender: _gender,
-      heightCm: double.tryParse(_height.text.trim()) ?? p.heightCm,
-      weightKg: double.tryParse(_weight.text.trim()) ?? p.weightKg,
-      targetWeightKg:
-          double.tryParse(_targetWeight.text.trim()) ?? p.targetWeightKg,
+      heightCm: _height,
+      weightKg: _weight,
+      targetWeightKg: _targetWeight,
       activityLevel: _activity,
       goalDate: _goalDate,
       acknowledgedAssertive: _ackAssertive,
-      isPregnantOrBreastfeeding: _pregnant,
-      hasEatingDisorder: _eatingDisorder,
-      hasMedicalCondition: _medical,
+      isPregnantOrBreastfeeding: _pregnant ?? false,
+      hasEatingDisorder: _eatingDisorder ?? false,
+      hasMedicalCondition: _medical ?? false,
       acceptedDisclaimer: _disclaimer,
     );
   }
@@ -131,9 +159,6 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     }
   }
 
-  bool get _screeningPassed =>
-      _disclaimer && !_pregnant && !_eatingDisorder && !_medical;
-
   bool get _goalStepOk {
     final plan = _previewPlan;
     if (plan == null || plan.isBlocked) return false;
@@ -141,9 +166,13 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     return true;
   }
 
-  bool get _canContinue => switch (_currentStep) {
-    0 => _screeningPassed,
-    _goalStep => _goalStepOk,
+  bool get _canContinue => switch (_step) {
+    _Step.pregnant => _pregnant == false,
+    _Step.eating => _eatingDisorder == false,
+    _Step.medical => _medical == false,
+    _Step.disclaimer => _disclaimer,
+    _Step.goalWeight => !(_previewPlan?.isBlocked ?? true),
+    _Step.goalDate => _goalStepOk,
     _ => true,
   };
 
@@ -171,18 +200,8 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     }
   }
 
-  static String _trim(double v) =>
-      v == v.roundToDouble() ? v.round().toString() : v.toStringAsFixed(1);
-
   @override
   void dispose() {
-    for (final c in [_age, _height, _weight, _targetWeight]) {
-      c.removeListener(_refresh);
-    }
-    _age.dispose();
-    _height.dispose();
-    _weight.dispose();
-    _targetWeight.dispose();
     _allergies.dispose();
     super.dispose();
   }
@@ -215,11 +234,19 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     });
   }
 
+  /// Records a single-choice answer, then moves on by itself shortly after
+  /// so the selection is seen first.
+  void _choose(VoidCallback update) {
+    setState(update);
+    final at = _currentStep;
+    Future.delayed(Motion.of(context, const Duration(milliseconds: 320)), () {
+      if (!mounted || _busy || _currentStep != at || !_canContinue) return;
+      if (_currentStep < _lastStep) _nextStep();
+    });
+  }
+
   void _nextStep() {
     FocusManager.instance.primaryFocus?.unfocus();
-    if (_currentStep == 1 || _currentStep == _goalStep) {
-      if (!_formKey.currentState!.validate()) return;
-    }
     if (!_canContinue) return;
     if (_currentStep < _lastStep) {
       HapticFeedback.selectionClick();
@@ -275,6 +302,21 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     }
   }
 
+  /// Small heading above each question so people know where they are.
+  String get _section => switch (_step) {
+    _Step.pregnant ||
+    _Step.eating ||
+    _Step.medical ||
+    _Step.disclaimer => 'Safety check',
+    _Step.sex ||
+    _Step.age ||
+    _Step.height ||
+    _Step.weight ||
+    _Step.activity => 'About you',
+    _Step.goalWeight || _Step.goalDate => 'Your goal',
+    _ => 'Your food',
+  };
+
   @override
   Widget build(BuildContext context) {
     final t = context.type;
@@ -289,7 +331,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         key: _formKey,
         child: Column(
           children: [
-            // --- Top: back + segmented progress ------------------------
+            // --- Top: back + progress -----------------------------------
             Padding(
               padding: EdgeInsets.fromLTRB(
                 Space.screen,
@@ -316,25 +358,27 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                   const SizedBox(width: Space.s16),
                   Expanded(
                     child: Semantics(
-                      label: 'Step ${index + 1} of $total',
+                      label: 'Question ${index + 1} of $total',
                       child: ExcludeSemantics(
-                        child: Row(
-                          children: [
-                            for (var i = 0; i < total; i++) ...[
-                              if (i > 0) const SizedBox(width: Space.s4),
-                              Expanded(
-                                child: AnimatedContainer(
-                                  duration: Motion.of(context, Motion.medium),
-                                  curve: Motion.spring,
-                                  height: 4,
-                                  decoration: BoxDecoration(
-                                    color: i <= index ? p.ink : p.hairline,
-                                    borderRadius: Radii.pillR,
-                                  ),
+                        child: ClipRRect(
+                          borderRadius: Radii.pillR,
+                          child: Container(
+                            height: 6,
+                            color: p.hairline,
+                            alignment: Alignment.centerLeft,
+                            child: AnimatedFractionallySizedBox(
+                              duration: Motion.of(context, Motion.medium),
+                              curve: Motion.spring,
+                              widthFactor: (index + 1) / total,
+                              heightFactor: 1,
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: p.ink,
+                                  borderRadius: Radii.pillR,
                                 ),
                               ),
-                            ],
-                          ],
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -348,7 +392,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
               ),
             ),
 
-            // --- Step content -------------------------------------------
+            // --- Question ------------------------------------------------
             Expanded(
               child: AnimatedSwitcher(
                 duration: Motion.of(context, Motion.medium),
@@ -429,148 +473,217 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     );
   }
 
-  Widget _title(String title, String subtitle) {
+  Widget _title(String title, [String? subtitle]) {
     final t = context.type;
+    final p = context.palette;
     return Padding(
       padding: const EdgeInsets.only(bottom: Space.s32),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Semantics(header: true, child: Text(title, style: t.display)),
+          Text(
+            _section.toUpperCase(),
+            style: t.caption.copyWith(
+              color: p.ink,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 1.1,
+            ),
+          ),
           const SizedBox(height: Space.s8),
-          Text(subtitle, style: t.bodySecondary),
+          Semantics(header: true, child: Text(title, style: t.display)),
+          if (subtitle != null) ...[
+            const SizedBox(height: Space.s8),
+            Text(subtitle, style: t.bodySecondary),
+          ],
         ],
       ),
     );
   }
 
-  TextStyle get _bigInput => context.type.number(22, weight: FontWeight.w500);
+  /// A yes/no screening question: "No" moves on, "Yes" explains why the
+  /// app is not suitable.
+  List<Widget> _yesNo({
+    required String id,
+    required String title,
+    String? subtitle,
+    required bool? value,
+    required ValueChanged<bool> onChanged,
+  }) {
+    return [
+      _title(title, subtitle),
+      _OptionCard(
+        key: ValueKey('screen_${id}_no'),
+        title: 'No',
+        icon: AppIcons.check,
+        selected: value == false,
+        onTap: () => _choose(() => onChanged(false)),
+      ),
+      const SizedBox(height: Space.s12),
+      _OptionCard(
+        key: ValueKey('screen_${id}_yes'),
+        title: 'Yes',
+        icon: AppIcons.close,
+        selected: value == true,
+        onTap: () => setState(() => onChanged(true)),
+      ),
+      if (value == true) ...[
+        const SizedBox(height: Space.s20),
+        NoticeBanner(
+          icon: AppIcons.health,
+          tone: Tone.error,
+          message:
+              'Sorry, this app is not the right tool for you. '
+              '${_draft.exclusionReason ?? ''}',
+        ),
+      ],
+    ];
+  }
 
   List<Widget> _stepContent(BuildContext context) {
-    switch (_currentStep) {
+    final p = context.palette;
+    final t = context.type;
+    switch (_step) {
       // ---------------------------------------------------------------
-      case 0:
+      case _Step.pregnant:
+        return _yesNo(
+          id: 'pregnant',
+          title: 'Are you pregnant or breastfeeding?',
+          subtitle: 'Three quick safety questions before we start.',
+          value: _pregnant,
+          onChanged: (v) => _pregnant = v,
+        );
+
+      case _Step.eating:
+        return _yesNo(
+          id: 'eating',
+          title: 'Have you ever had an eating disorder?',
+          value: _eatingDisorder,
+          onChanged: (v) => _eatingDisorder = v,
+        );
+
+      case _Step.medical:
+        return _yesNo(
+          id: 'medical',
+          title: 'Has a doctor put you on a special diet?',
+          subtitle: 'For example, for diabetes or kidney disease.',
+          value: _medical,
+          onChanged: (v) => _medical = v,
+        );
+
+      case _Step.disclaimer:
+        return [
+          _title('One last thing'),
+          SurfaceCard(
+            child: Material(
+              type: MaterialType.transparency,
+              child: CheckboxListTile(
+                key: const ValueKey('screen_disclaimer'),
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                value: _disclaimer,
+                onChanged: (v) {
+                  HapticFeedback.selectionClick();
+                  setState(() => _disclaimer = v ?? false);
+                },
+                title: Text(
+                  'I understand Spice & Scale gives general guidance only. It '
+                  'is not medical advice and does not replace a doctor or '
+                  'dietitian.',
+                  style: t.body,
+                ),
+              ),
+            ),
+          ),
+        ];
+
+      // ---------------------------------------------------------------
+      case _Step.sex:
         return [
           _title(
-            'Before we start',
-            'Spice & Scale is for healthy adults who want to lose weight. '
-                'A few questions make sure it is safe for you.',
+            "What's your sex?",
+            'This helps us work out how many calories you burn.',
           ),
-          _ScreeningQuestion(
-            key: const ValueKey('screen_pregnant'),
-            question: 'Are you pregnant or breastfeeding?',
-            value: _pregnant,
-            onChanged: (v) => setState(() => _pregnant = v),
-          ),
-          _ScreeningQuestion(
-            key: const ValueKey('screen_eating'),
-            question: 'Do you have, or have you had, an eating disorder?',
-            value: _eatingDisorder,
-            onChanged: (v) => setState(() => _eatingDisorder = v),
-          ),
-          _ScreeningQuestion(
-            key: const ValueKey('screen_medical'),
-            question:
-                'Has a doctor asked you to follow a special diet '
-                '(for example for diabetes or kidney disease)?',
-            value: _medical,
-            onChanged: (v) => setState(() => _medical = v),
-          ),
-          if (_pregnant || _eatingDisorder || _medical) ...[
-            const SizedBox(height: Space.s4),
-            NoticeBanner(
-              icon: AppIcons.health,
-              tone: Tone.error,
-              message:
-                  'This app is not the right tool for you. ${_draft.exclusionReason ?? ''}',
+          for (final g in kGenders) ...[
+            _OptionCard(
+              key: ValueKey('sex_$g'),
+              title: g,
+              icon: AppIcons.profile,
+              selected: _gender == g,
+              onTap: () => _choose(() => _gender = g),
             ),
+            const SizedBox(height: Space.s12),
           ],
-          const SizedBox(height: Space.s16),
-          CheckboxListTile(
-            key: const ValueKey('screen_disclaimer'),
-            contentPadding: EdgeInsets.zero,
-            controlAffinity: ListTileControlAffinity.leading,
-            value: _disclaimer,
-            onChanged: (v) {
-              HapticFeedback.selectionClick();
-              setState(() => _disclaimer = v ?? false);
-            },
-            title: Text(
-              'I understand Spice & Scale gives general guidance only. It is '
-              'not medical advice and does not replace a doctor or dietitian.',
-              style: context.type.caption.copyWith(
-                color: context.palette.textPrimary,
-              ),
-            ),
-          ),
         ];
 
-      // ---------------------------------------------------------------
-      case 1:
+      case _Step.age:
         return [
-          _title(
-            'Tell us about yourself',
-            "We'll compute your baseline metabolic rate (Mifflin-St Jeor) and a safe calorie deficit.",
-          ),
-          _Field(
-            label: 'Sex',
-            child: _SegmentedChoice(
-              options: kGenders,
-              selected: _gender,
-              onChanged: (v) => setState(() => _gender = v),
-            ),
-          ),
-          const SizedBox(height: Space.s20),
-          _Field(
+          _title('How old are you?'),
+          _RulerPicker(
+            key: const ValueKey('picker_age'),
             label: 'Age',
-            child: TextFormField(
-              controller: _age,
-              style: _bigInput,
-              keyboardType: TextInputType.number,
-              textInputAction: TextInputAction.next,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              decoration: const InputDecoration(suffixText: 'years'),
-              validator: (v) =>
-                  _validateRange(v, UserProfile.minAge, 100, 'age'),
-            ),
+            unit: 'years',
+            value: _age,
+            min: UserProfile.minAge.toDouble(),
+            max: _maxAge,
+            step: 1,
+            majorEvery: 5,
+            labelEvery: 10,
+            onChanged: (v) => setState(() => _age = v),
           ),
-          const SizedBox(height: Space.s20),
-          _Field(
+        ];
+
+      case _Step.height:
+        final inches = _height / 2.54;
+        var ft = inches ~/ 12;
+        var inch = (inches - ft * 12).round();
+        if (inch == 12) {
+          ft++;
+          inch = 0;
+        }
+        return [
+          _title('How tall are you?'),
+          _RulerPicker(
+            key: const ValueKey('picker_height'),
             label: 'Height',
-            child: TextFormField(
-              controller: _height,
-              style: _bigInput,
-              keyboardType: TextInputType.number,
-              textInputAction: TextInputAction.next,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              decoration: const InputDecoration(suffixText: 'cm'),
-              validator: (v) => _validateRange(v, 100, 250, 'height'),
-            ),
+            unit: 'cm',
+            caption: "That's about $ft ft $inch in",
+            value: _height,
+            min: _minHeight,
+            max: _maxHeight,
+            step: 1,
+            majorEvery: 5,
+            labelEvery: 10,
+            onChanged: (v) => setState(() => _height = v),
           ),
-          const SizedBox(height: Space.s20),
-          _Field(
+        ];
+
+      case _Step.weight:
+        final bmi = _weight / ((_height / 100) * (_height / 100));
+        return [
+          _title('What do you weigh now?'),
+          _RulerPicker(
+            key: const ValueKey('picker_weight'),
             label: 'Current weight',
-            child: TextFormField(
-              controller: _weight,
-              style: _bigInput,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
-              textInputAction: TextInputAction.done,
-              inputFormatters: [_decimalFormatter],
-              decoration: const InputDecoration(suffixText: 'kg'),
-              validator: (v) => _validateRange(v, 25, 300, 'weight'),
-            ),
+            unit: 'kg',
+            caption: 'BMI ${bmi.toStringAsFixed(1)}',
+            value: _weight,
+            min: _minWeight,
+            max: _maxWeight,
+            step: 0.1,
+            decimals: 1,
+            majorEvery: 5,
+            labelEvery: 50,
+            onChanged: (v) => setState(() {
+              _weight = v;
+              _ackAssertive = false;
+            }),
           ),
         ];
 
       // ---------------------------------------------------------------
-      case 2:
+      case _Step.activity:
         return [
-          _title(
-            'How active are you?',
-            'Your activity level sets how many calories you burn on a normal day.',
-          ),
+          _title('How active are you?', 'Think of a normal day.'),
           for (final level in kActivityLevels) ...[
             _OptionCard(
               key: ValueKey('activity_$level'),
@@ -578,46 +691,59 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
               subtitle: kActivityBlurb[level],
               icon: AppIcons.run,
               selected: _activity == level,
-              onTap: () => setState(() => _activity = level),
+              onTap: () => _choose(() => _activity = level),
             ),
             const SizedBox(height: Space.s12),
           ],
         ];
 
       // ---------------------------------------------------------------
-      case _goalStep:
+      case _Step.goalWeight:
+        final plan = _previewPlan;
+        final diff = _weight - _targetWeight;
+        return [
+          _title("What's your goal weight?"),
+          _RulerPicker(
+            key: const ValueKey('picker_goal'),
+            label: 'Goal weight',
+            unit: 'kg',
+            caption: diff > 0.05
+                ? '${diff.toStringAsFixed(1)} kg to lose'
+                : 'Same as now: we will help you maintain',
+            value: _targetWeight,
+            min: _minGoal,
+            max: _maxGoal,
+            step: 0.1,
+            decimals: 1,
+            majorEvery: 5,
+            labelEvery: 50,
+            onChanged: (v) => setState(() {
+              _targetWeight = v;
+              _ackAssertive = false;
+            }),
+          ),
+          if (plan != null && plan.isBlocked) ...[
+            const SizedBox(height: Space.s20),
+            NoticeBanner(
+              icon: AppIcons.health,
+              tone: Tone.error,
+              message: plan.messages.join(' '),
+            ),
+          ],
+        ];
+
+      case _Step.goalDate:
         return [
           _title(
-            'Your goal and your deadline',
-            'Pick the weight you want to reach and when. Your daily calories '
-                'are worked out from both, and unsafe dates are moved to the '
-                'earliest safe one.',
+            'When do you want to get there?',
+            'Too fast is not safe, so we will suggest a better date if '
+                'needed.',
           ),
-          _Field(
-            label: 'Goal weight',
-            child: TextFormField(
-              key: const ValueKey('goal_weight_field'),
-              controller: _targetWeight,
-              style: _bigInput,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
-              inputFormatters: [_decimalFormatter],
-              decoration: const InputDecoration(suffixText: 'kg'),
-              validator: (v) => _validateRange(v, 30, 300, 'goal weight'),
-            ),
-          ),
-          const SizedBox(height: Space.s20),
-          _Field(
-            label: 'Reach it by',
-            child: _DateField(
-              key: const ValueKey('goal_date_button'),
-              text: _goalDate == null
-                  ? 'Choose a date'
-                  : _formatDate(_goalDate!),
-              placeholder: _goalDate == null,
-              onTap: _pickGoalDate,
-            ),
+          _DateField(
+            key: const ValueKey('goal_date_button'),
+            text: _goalDate == null ? 'Choose a date' : _formatDate(_goalDate!),
+            placeholder: _goalDate == null,
+            onTap: _pickGoalDate,
           ),
           const SizedBox(height: Space.s24),
           if (_previewPlan case final plan?)
@@ -634,12 +760,9 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         ];
 
       // ---------------------------------------------------------------
-      case 4:
+      case _Step.diet:
         return [
-          _title(
-            'How do you eat?',
-            'Applied as a hard filter: recipes outside this are never shown.',
-          ),
+          _title('How do you eat?', "We'll only show recipes that fit."),
           for (final d in kDietaryPrefs) ...[
             _OptionCard(
               key: ValueKey('diet_$d'),
@@ -652,19 +775,15 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                   ? AppIcons.foodGroup('Seafood')
                   : AppIcons.recipes,
               selected: _diet == d,
-              onTap: () => setState(() => _diet = d),
+              onTap: () => _choose(() => _diet = d),
             ),
             const SizedBox(height: Space.s12),
           ],
         ];
 
-      // ---------------------------------------------------------------
-      case 5:
+      case _Step.spice:
         return [
-          _title(
-            'How much heat do you like?',
-            'Used to match recipes to the spice level you enjoy.',
-          ),
+          _title('How spicy do you like it?'),
           for (final s in kSpicePrefs) ...[
             _OptionCard(
               key: ValueKey('spice_$s'),
@@ -676,18 +795,18 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
               },
               icon: AppIcons.flame,
               selected: _spice == s,
-              onTap: () => setState(() => _spice = s),
+              onTap: () => _choose(() => _spice = s),
             ),
             const SizedBox(height: Space.s12),
           ],
         ];
 
       // ---------------------------------------------------------------
-      default:
+      case _Step.avoid:
         return [
           _title(
-            'Anything to avoid?',
-            'Recipes containing these are never recommended or generated for you.',
+            'Anything you can\'t eat?',
+            'Tap any that apply. We will never suggest recipes with them.',
           ),
           Wrap(
             spacing: Space.s8,
@@ -707,7 +826,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
           ),
           const SizedBox(height: Space.s24),
           _Field(
-            label: 'Other foods or ingredients (comma-separated)',
+            label: 'Anything else? (separate with commas)',
             child: TextFormField(
               controller: _allergies,
               maxLines: 3,
@@ -724,26 +843,14 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: Radii.cardR,
-                  borderSide: BorderSide(
-                    color: context.palette.ink,
-                    width: 1.2,
-                  ),
+                  borderSide: BorderSide(color: p.ink, width: 1.2),
                 ),
               ),
             ),
           ),
-          const SizedBox(height: Space.s12),
-          NoticeBanner(
-            icon: AppIcons.shield,
-            message: 'Any recipe containing these terms will be hidden.',
-          ),
         ];
     }
   }
-
-  static final _decimalFormatter = FilteringTextInputFormatter.allow(
-    RegExp(r'^\d{0,3}\.?\d{0,1}'),
-  );
 
   static const _months = [
     'Jan',
@@ -762,12 +869,471 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
 
   static String _formatDate(DateTime d) =>
       '${d.day} ${_months[d.month - 1]} ${d.year}';
+}
 
-  static String? _validateRange(String? v, num lo, num hi, String label) {
-    final value = double.tryParse((v ?? '').trim());
-    if (value == null) return 'Enter your $label';
-    if (value < lo || value > hi) return 'Enter a $label between $lo and $hi';
-    return null;
+/// Horizontal ruler slider for a number: a big readout, a ruler you drag
+/// (or scroll, or nudge with - / +) under a fixed deep-green marker, and
+/// tap-the-number to type an exact value.
+class _RulerPicker extends StatefulWidget {
+  const _RulerPicker({
+    super.key,
+    required this.label,
+    required this.unit,
+    required this.value,
+    required this.min,
+    required this.max,
+    required this.step,
+    required this.onChanged,
+    this.decimals = 0,
+    this.majorEvery = 5,
+    this.labelEvery = 10,
+    this.caption,
+  });
+
+  final String label;
+  final String unit;
+  final double value;
+  final double min;
+  final double max;
+  final double step;
+  final int decimals;
+
+  /// Every n-th tick is taller; every m-th tick also gets a number.
+  final int majorEvery;
+  final int labelEvery;
+  final String? caption;
+  final ValueChanged<double> onChanged;
+
+  @override
+  State<_RulerPicker> createState() => _RulerPickerState();
+}
+
+class _RulerPickerState extends State<_RulerPicker> {
+  static const double _gap = 10;
+  static const double _rulerHeight = 84;
+
+  late final ScrollController _ctrl;
+  late double _emitted;
+  bool _syncing = false;
+  Timer? _wheelSnap;
+
+  int get _count => ((widget.max - widget.min) / widget.step).round() + 1;
+
+  int _indexOf(double v) =>
+      ((v - widget.min) / widget.step).round().clamp(0, _count - 1);
+
+  double _valueAt(int i) => double.parse(
+    (widget.min + i * widget.step).toStringAsFixed(widget.decimals),
+  );
+
+  String _fmt(double v) => v.toStringAsFixed(widget.decimals);
+
+  int get _nearest => (_ctrl.offset / _gap).round().clamp(0, _count - 1);
+
+  @override
+  void initState() {
+    super.initState();
+    _emitted = widget.value;
+    _ctrl = ScrollController(initialScrollOffset: _indexOf(widget.value) * _gap)
+      ..addListener(_onScroll);
+  }
+
+  @override
+  void didUpdateWidget(covariant _RulerPicker old) {
+    super.didUpdateWidget(old);
+    if (widget.value != _emitted) {
+      _emitted = widget.value;
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _scrollTo(widget.value),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _wheelSnap?.cancel();
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  void _onScroll() {
+    if (_syncing || !_ctrl.hasClients) return;
+    final v = _valueAt(_nearest);
+    if (v != _emitted) {
+      _emitted = v;
+      HapticFeedback.selectionClick();
+      widget.onChanged(v);
+    }
+  }
+
+  Future<void> _scrollTo(double v) async {
+    if (!mounted || !_ctrl.hasClients) return;
+    final target = _indexOf(v) * _gap;
+    _syncing = true;
+    try {
+      if (Motion.reduced(context)) {
+        _ctrl.jumpTo(target);
+      } else {
+        await _ctrl.animateTo(
+          target,
+          duration: Motion.short,
+          curve: Curves.easeOutCubic,
+        );
+      }
+    } finally {
+      _syncing = false;
+    }
+  }
+
+  void _snap() {
+    if (_syncing || !_ctrl.hasClients) return;
+    final target = _nearest * _gap;
+    if ((_ctrl.offset - target).abs() < 0.5) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_ctrl.hasClients) return;
+      _ctrl.animateTo(
+        target,
+        duration: const Duration(milliseconds: 160),
+        curve: Curves.easeOut,
+      );
+    });
+  }
+
+  void _nudge(int ticks) {
+    final v = _valueAt(_indexOf(widget.value) + ticks);
+    if (v == widget.value) return;
+    HapticFeedback.selectionClick();
+    _emitted = v;
+    widget.onChanged(v);
+    _scrollTo(v);
+  }
+
+  /// Mouse wheels scroll vertically; turn that into ruler movement.
+  void _onPointerSignal(PointerSignalEvent e) {
+    if (e is! PointerScrollEvent) return;
+    GestureBinding.instance.pointerSignalResolver.register(e, (event) {
+      final s = event as PointerScrollEvent;
+      if (!_ctrl.hasClients) return;
+      final d = s.scrollDelta.dx.abs() > s.scrollDelta.dy.abs()
+          ? s.scrollDelta.dx
+          : s.scrollDelta.dy;
+      _ctrl.jumpTo(
+        (_ctrl.offset + d).clamp(0.0, _ctrl.position.maxScrollExtent),
+      );
+      _wheelSnap?.cancel();
+      _wheelSnap = Timer(const Duration(milliseconds: 140), _snap);
+    });
+  }
+
+  Future<void> _type() async {
+    final v = await showDialog<double>(
+      context: context,
+      builder: (_) => _NumberEntryDialog(
+        title: widget.label,
+        unit: widget.unit,
+        initial: _fmt(widget.value),
+        decimals: widget.decimals,
+        min: widget.min,
+        max: widget.max,
+      ),
+    );
+    if (v == null || !mounted) return;
+    final snapped = _valueAt(_indexOf(v.clamp(widget.min, widget.max)));
+    _emitted = snapped;
+    widget.onChanged(snapped);
+    _scrollTo(snapped);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final t = context.type;
+    final i = _indexOf(widget.value);
+
+    return SurfaceCard(
+      padding: const EdgeInsets.fromLTRB(0, Space.s24, 0, Space.s20),
+      child: Column(
+        children: [
+          // --- Readout (tap to type) ---------------------------------
+          Pressable(
+            key: const ValueKey('picker_value'),
+            onTap: _type,
+            semanticLabel: 'Type ${widget.label.toLowerCase()}',
+            excludeChildSemantics: true,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: Space.s16,
+                vertical: Space.s4,
+              ),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    Text(
+                      _fmt(widget.value),
+                      style: t.number(64).copyWith(color: p.ink),
+                    ),
+                    const SizedBox(width: Space.s8),
+                    Text(widget.unit, style: t.unit(18)),
+                    const SizedBox(width: Space.s8),
+                    Icon(
+                      AppIcons.edit,
+                      size: IconSizes.small,
+                      color: p.textTertiary,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          SizedBox(
+            height: 20,
+            child: widget.caption == null
+                ? null
+                : Text(widget.caption!, style: t.caption),
+          ),
+          const SizedBox(height: Space.s16),
+
+          // --- Ruler ---------------------------------------------------
+          Semantics(
+            slider: true,
+            label: widget.label,
+            value: '${_fmt(widget.value)} ${widget.unit}',
+            increasedValue: '${_fmt(_valueAt(i + 1))} ${widget.unit}',
+            decreasedValue: '${_fmt(_valueAt(i - 1))} ${widget.unit}',
+            onIncrease: () => _nudge(1),
+            onDecrease: () => _nudge(-1),
+            child: ExcludeSemantics(
+              child: SizedBox(
+                height: _rulerHeight,
+                child: LayoutBuilder(
+                  builder: (context, c) {
+                    final side = (c.maxWidth - _gap) / 2;
+                    return Stack(
+                      alignment: Alignment.topCenter,
+                      children: [
+                        ShaderMask(
+                          blendMode: BlendMode.dstIn,
+                          shaderCallback: (r) => const LinearGradient(
+                            colors: [
+                              Color(0x00000000),
+                              Color(0xFF000000),
+                              Color(0xFF000000),
+                              Color(0x00000000),
+                            ],
+                            stops: [0, 0.22, 0.78, 1],
+                          ).createShader(r),
+                          child: Listener(
+                            onPointerSignal: _onPointerSignal,
+                            child: ScrollConfiguration(
+                              behavior: ScrollConfiguration.of(context)
+                                  .copyWith(
+                                    scrollbars: false,
+                                    dragDevices: PointerDeviceKind.values
+                                        .toSet(),
+                                  ),
+                              child:
+                                  NotificationListener<ScrollEndNotification>(
+                                    onNotification: (_) {
+                                      _snap();
+                                      return false;
+                                    },
+                                    child: ListView.builder(
+                                      controller: _ctrl,
+                                      scrollDirection: Axis.horizontal,
+                                      physics: const ClampingScrollPhysics(),
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: side,
+                                      ),
+                                      itemExtent: _gap,
+                                      itemCount: _count,
+                                      itemBuilder: (context, k) =>
+                                          _tick(context, k),
+                                    ),
+                                  ),
+                            ),
+                          ),
+                        ),
+                        // Fixed marker in the middle.
+                        IgnorePointer(
+                          child: Column(
+                            children: [
+                              Container(
+                                width: 4,
+                                height: 48,
+                                decoration: BoxDecoration(
+                                  color: p.ink,
+                                  borderRadius: Radii.pillR,
+                                ),
+                              ),
+                              const SizedBox(height: Space.s4),
+                              Container(
+                                width: 8,
+                                height: 8,
+                                decoration: BoxDecoration(
+                                  color: p.ink,
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: Space.s12),
+
+          // --- Nudge buttons -------------------------------------------
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CircleIconButton(
+                key: const ValueKey('picker_minus'),
+                icon: AppIcons.remove,
+                tooltip: 'Decrease',
+                onPressed: i > 0 ? () => _nudge(-1) : null,
+              ),
+              const SizedBox(width: Space.s16),
+              Flexible(
+                child: Text(
+                  'Swipe the ruler',
+                  style: t.caption,
+                  textAlign: TextAlign.center,
+                ),
+              ),
+              const SizedBox(width: Space.s16),
+              CircleIconButton(
+                key: const ValueKey('picker_plus'),
+                icon: AppIcons.add,
+                tooltip: 'Increase',
+                onPressed: i < _count - 1 ? () => _nudge(1) : null,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _tick(BuildContext context, int k) {
+    final p = context.palette;
+    final t = context.type;
+    final labelled = k % widget.labelEvery == 0;
+    final major = k % widget.majorEvery == 0;
+    final h = labelled ? 40.0 : (major ? 28.0 : 16.0);
+    return Stack(
+      clipBehavior: Clip.none,
+      alignment: Alignment.topCenter,
+      children: [
+        Container(
+          width: labelled ? 2 : 1.5,
+          height: h,
+          decoration: BoxDecoration(
+            color: labelled
+                ? p.textSecondary
+                : p.textTertiary.withValues(alpha: major ? 0.9 : 0.5),
+            borderRadius: Radii.pillR,
+          ),
+        ),
+        if (labelled)
+          Positioned(
+            top: 50,
+            child: Text(
+              _valueAt(k).toStringAsFixed(0),
+              style: t.caption.copyWith(fontFeatures: AppType.tabular),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// Dialog for typing an exact number into a [_RulerPicker].
+class _NumberEntryDialog extends StatefulWidget {
+  const _NumberEntryDialog({
+    required this.title,
+    required this.unit,
+    required this.initial,
+    required this.decimals,
+    required this.min,
+    required this.max,
+  });
+
+  final String title;
+  final String unit;
+  final String initial;
+  final int decimals;
+  final double min;
+  final double max;
+
+  @override
+  State<_NumberEntryDialog> createState() => _NumberEntryDialogState();
+}
+
+class _NumberEntryDialogState extends State<_NumberEntryDialog> {
+  late final TextEditingController _ctrl = TextEditingController(
+    text: widget.initial,
+  );
+  String? _error;
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final v = double.tryParse(_ctrl.text.trim());
+    if (v == null || v < widget.min || v > widget.max) {
+      setState(
+        () => _error =
+            'Enter a number between ${widget.min.toStringAsFixed(0)} '
+            'and ${widget.max.toStringAsFixed(0)}',
+      );
+      return;
+    }
+    Navigator.of(context).pop(v);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(widget.title),
+      content: TextField(
+        key: const ValueKey('picker_input'),
+        controller: _ctrl,
+        autofocus: true,
+        style: context.type.number(22, weight: FontWeight.w500),
+        keyboardType: TextInputType.numberWithOptions(
+          decimal: widget.decimals > 0,
+        ),
+        inputFormatters: [
+          FilteringTextInputFormatter.allow(
+            RegExp(widget.decimals > 0 ? r'^\d{0,3}\.?\d{0,1}' : r'^\d{0,3}'),
+          ),
+        ],
+        decoration: InputDecoration(suffixText: widget.unit, errorText: _error),
+        onSubmitted: (_) => _submit(),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('Cancel'),
+        ),
+        TextButton(
+          key: const ValueKey('picker_ok'),
+          onPressed: _submit,
+          child: const Text('Done'),
+        ),
+      ],
+    );
   }
 }
 
@@ -922,122 +1488,6 @@ class _OptionCard extends StatelessWidget {
               opacity: selected ? 1 : 0,
               duration: Motion.of(context, Motion.short),
               child: Icon(AppIcons.checkCircle, size: IconSizes.nav, color: fg),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Two-option pill segmented control (also used for yes/no).
-class _SegmentedChoice extends StatelessWidget {
-  const _SegmentedChoice({
-    required this.options,
-    required this.selected,
-    required this.onChanged,
-    this.labels,
-  });
-
-  final List<String> options;
-  final String selected;
-  final ValueChanged<String> onChanged;
-  final Map<String, String>? labels;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
-    final t = context.type;
-    final i = options.indexOf(selected).clamp(0, options.length - 1);
-    return Container(
-      height: 52,
-      padding: const EdgeInsets.all(Space.s4),
-      decoration: ShapeDecoration(
-        color: p.isDark ? p.surfaceElevated : p.surfaceMuted,
-        shape: const StadiumBorder(),
-      ),
-      child: LayoutBuilder(
-        builder: (context, c) {
-          final w = c.maxWidth / options.length;
-          return Stack(
-            children: [
-              AnimatedPositioned(
-                duration: Motion.of(context, Motion.medium),
-                curve: Motion.spring,
-                left: w * i,
-                top: 0,
-                bottom: 0,
-                width: w,
-                child: DecoratedBox(
-                  decoration: ShapeDecoration(
-                    color: p.isDark ? p.surfaceMuted : p.surface,
-                    shape: const StadiumBorder(),
-                    shadows: Elevation.soft(p),
-                  ),
-                ),
-              ),
-              Row(
-                children: [
-                  for (final opt in options)
-                    Expanded(
-                      child: Pressable(
-                        onTap: () {
-                          HapticFeedback.selectionClick();
-                          onChanged(opt);
-                        },
-                        selected: opt == selected,
-                        semanticLabel: labels?[opt] ?? opt,
-                        excludeChildSemantics: true,
-                        child: Center(
-                          child: Text(
-                            labels?[opt] ?? opt,
-                            style: t.label.copyWith(
-                              color: opt == selected
-                                  ? p.textPrimary
-                                  : p.textSecondary,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ],
-          );
-        },
-      ),
-    );
-  }
-}
-
-/// One yes/no screening question.
-class _ScreeningQuestion extends StatelessWidget {
-  const _ScreeningQuestion({
-    super.key,
-    required this.question,
-    required this.value,
-    required this.onChanged,
-  });
-
-  final String question;
-  final bool value;
-  final ValueChanged<bool> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: Space.s12),
-      child: SurfaceCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(question, style: context.type.body),
-            const SizedBox(height: Space.s12),
-            _SegmentedChoice(
-              options: const ['no', 'yes'],
-              labels: const {'no': 'No', 'yes': 'Yes'},
-              selected: value ? 'yes' : 'no',
-              onChanged: (v) => onChanged(v == 'yes'),
             ),
           ],
         ),

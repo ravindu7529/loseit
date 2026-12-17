@@ -196,7 +196,7 @@ class _RecipesScreenState extends State<RecipesScreen> {
             SliverToBoxAdapter(
               child: SizedBox(
                 height:
-                    104 *
+                    124 *
                     MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.3),
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
@@ -204,8 +204,9 @@ class _RecipesScreenState extends State<RecipesScreen> {
                     Space.screen,
                     Space.s20,
                     Space.screen,
-                    0,
+                    Space.s12,
                   ),
+                  clipBehavior: Clip.none,
                   itemCount: _filters.length,
                   separatorBuilder: (_, _) => const SizedBox(width: Space.s12),
                   itemBuilder: (context, i) {
@@ -452,24 +453,26 @@ class _CategoryTile extends StatelessWidget {
       selected: selected,
       semanticLabel: '$label category',
       excludeChildSemantics: true,
-      child: SizedBox(
-        width: 68,
+      child: AnimatedContainer(
+        duration: Motion.of(context, Motion.short),
+        curve: Motion.spring,
+        width: 84,
+        padding: const EdgeInsets.symmetric(
+          horizontal: Space.s4,
+          vertical: Space.s12,
+        ),
+        decoration: ShapeDecoration(
+          color: selected ? p.accent : p.surface,
+          shape: Radii.smooth(Radii.tile + 4),
+          shadows: selected ? const [] : Elevation.soft(p),
+        ),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            AnimatedContainer(
-              duration: Motion.of(context, Motion.short),
-              curve: Motion.spring,
-              width: Sizes.thumb,
-              height: Sizes.thumb,
-              decoration: ShapeDecoration(
-                color: selected ? p.accent : p.surface,
-                shape: Radii.smooth(Radii.tile + 2),
-              ),
-              child: Icon(
-                icon,
-                size: IconSizes.nav,
-                color: selected ? p.onAccent : p.textPrimary,
-              ),
+            Icon(
+              icon,
+              size: IconSizes.nav + 4,
+              color: selected ? p.onAccent : p.ink,
             ),
             const SizedBox(height: Space.s8),
             Text(
@@ -478,7 +481,8 @@ class _CategoryTile extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
               style: t.caption.copyWith(
-                color: selected ? p.textPrimary : p.textSecondary,
+                color: selected ? p.onAccent : p.textPrimary,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
               ),
             ),
           ],
