@@ -22,6 +22,20 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   late int _index = widget.initialIndex;
 
+  /// Lets the home screen open Recipes on a category or with search focused.
+  final _recipeRequests = ValueNotifier<RecipeBrowseRequest?>(null);
+
+  @override
+  void dispose() {
+    _recipeRequests.dispose();
+    super.dispose();
+  }
+
+  void _browseRecipes({String? filter, bool search = false}) {
+    _recipeRequests.value = RecipeBrowseRequest(filter: filter, search: search);
+    _goToTab(1);
+  }
+
   static const _tabs = [
     NavDestination(
       icon: AppIcons.home,
@@ -59,8 +73,11 @@ class _HomeShellState extends State<HomeShell> {
       body: IndexedStack(
         index: _index,
         children: [
-          DashboardScreen(onSeeAllRecipes: () => _goToTab(1)),
-          const RecipesScreen(),
+          DashboardScreen(
+            onSeeAllRecipes: () => _goToTab(1),
+            onBrowseRecipes: _browseRecipes,
+          ),
+          RecipesScreen(requests: _recipeRequests),
           const AiAssistantScreen(),
           const ProfileScreen(),
         ],

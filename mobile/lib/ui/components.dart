@@ -568,6 +568,7 @@ class PillSearchField extends StatelessWidget {
     this.onSubmitted,
     this.onClear,
     this.fieldKey,
+    this.focusNode,
   });
 
   final TextEditingController controller;
@@ -576,6 +577,7 @@ class PillSearchField extends StatelessWidget {
   final ValueChanged<String>? onSubmitted;
   final VoidCallback? onClear;
   final Key? fieldKey;
+  final FocusNode? focusNode;
 
   @override
   Widget build(BuildContext context) {
@@ -585,6 +587,7 @@ class PillSearchField extends StatelessWidget {
       builder: (context, v, _) => TextField(
         key: fieldKey,
         controller: controller,
+        focusNode: focusNode,
         onChanged: onChanged,
         onSubmitted: onSubmitted,
         textInputAction: TextInputAction.search,

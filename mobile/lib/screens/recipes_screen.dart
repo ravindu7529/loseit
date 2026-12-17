@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -15,8 +16,19 @@ import 'recipe_details_screen.dart';
 /// "For You" shows the ranked output of the recommender; the other
 /// filters browse the full dataset (still behind the hard dietary
 /// filter, which is never bypassed).
+/// A request from elsewhere in the app to open Recipes on a category, or
+/// with the search field focused.
+class RecipeBrowseRequest {
+  const RecipeBrowseRequest({this.filter, this.search = false});
+
+  final String? filter;
+  final bool search;
+}
+
 class RecipesScreen extends StatefulWidget {
-  const RecipesScreen({super.key});
+  const RecipesScreen({super.key, this.requests});
+
+  final ValueListenable<RecipeBrowseRequest?>? requests;
 
   @override
   State<RecipesScreen> createState() => _RecipesScreenState();
@@ -41,7 +53,33 @@ class _RecipesScreenState extends State<RecipesScreen> {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    widget.requests?.addListener(_onRequest);
+  }
+
+  void _onRequest() {
+    final r = widget.requests?.value;
+    if (r == null || !mounted) return;
+    setState(() {
+      if (r.filter != null && _filters.any((f) => f.$1 == r.filter)) {
+        _filter = r.filter!;
+      }
+      if (!r.search) {
+        _searchController.clear();
+        _query = '';
+      }
+    });
+    if (r.search) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _searchFocus.requestFocus();
+      });
+    }
+  }
+
+  @override
   void dispose() {
+    widget.requests?.removeListener(_onRequest);
     _searchController.dispose();
     _searchFocus.dispose();
     super.dispose();
@@ -187,6 +225,7 @@ class _RecipesScreenState extends State<RecipesScreen> {
                   controller: _searchController,
                   hint: 'Search 300 Sri Lankan recipes',
                   onChanged: (v) => setState(() => _query = v),
+                  focusNode: _searchFocus,
                   onClear: () => _searchFocus.unfocus(),
                 ),
               ),

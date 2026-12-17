@@ -92,6 +92,8 @@ void main() {
       (tester) async {
     await pumpApp(tester);
 
+    await tester.ensureVisible(find.text('Log In'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Log In'));
     await tester.pumpAndSettle();
     expect(find.text('Enter your email'), findsOneWidget);
@@ -99,6 +101,8 @@ void main() {
 
     await tester.enterText(find.byType(TextFormField).first, 'kasun@test.lk');
     await tester.enterText(find.byType(TextFormField).last, 'hunter22');
+    await tester.ensureVisible(find.text('Log In'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Log In'));
     await tester.pumpAndSettle();
 
@@ -185,6 +189,10 @@ void main() {
 
     // --- Dashboard rendered ----------------------------------------
     expect(find.textContaining('Ayubowan'), findsWidgets);
+    expect(find.text("What's cooking today?"), findsOneWidget);
+    // Today's numbers sit below the recipe section on the home screen.
+    await tester.scrollUntilVisible(find.text('Calories remaining'), 200,
+        scrollable: find.byType(Scrollable).first);
     expect(find.text('Calories remaining'), findsOneWidget);
     // The weight card sits further down the redesigned dashboard.
     await tester.scrollUntilVisible(find.text('Weight Progress'), 200,

@@ -18,9 +18,16 @@ import 'recipe_details_screen.dart';
 /// Today at a glance: calories, macros, meals by slot, goal timeline,
 /// weight trend and the top recommendation for the current meal slot.
 class DashboardScreen extends StatelessWidget {
-  const DashboardScreen({super.key, this.onSeeAllRecipes});
+  const DashboardScreen({
+    super.key,
+    this.onSeeAllRecipes,
+    this.onBrowseRecipes,
+  });
 
   final VoidCallback? onSeeAllRecipes;
+
+  /// Opens the Recipes tab, optionally on a category or with search focused.
+  final void Function({String? filter, bool search})? onBrowseRecipes;
 
   @override
   Widget build(BuildContext context) {
@@ -40,35 +47,48 @@ class DashboardScreen extends StatelessWidget {
         child: CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
-              child: GreetingHeader(
-                leading: Avatar(initials: _initials(profile.name)),
-                eyebrow: 'Ayubowan, ${profile.name.split(' ').first}',
-                title: "Let's track your progress",
-                actions: [
-                  CircleIconButton(
-                    icon: AppIcons.chart,
-                    tooltip: 'Progress',
-                    onPressed: openProgress,
-                  ),
-                  CircleIconButton(
-                    icon: AppIcons.bell,
-                    tooltip: 'Notifications',
-                    onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('No new notifications')),
-                    ),
-                  ),
-                ],
+              child: _HomeHeader(
+                initials: _initials(profile.name),
+                name: profile.name.split(' ').first,
+                onProgress: openProgress,
               ),
             ),
             SliverPadding(
+              padding: const EdgeInsets.fromLTRB(
+                Space.screen,
+                Space.s20,
+                Space.screen,
+                0,
+              ),
+              sliver: SliverList.list(
+                children: [
+                  _SearchPill(onTap: () => onBrowseRecipes?.call(search: true)),
+                  const SizedBox(height: Space.s20),
+                  _CategoryGrid(
+                    onSelect: (filter) => onBrowseRecipes?.call(filter: filter),
+                  ),
+                  const SizedBox(height: Space.s32),
+                  SectionHeader(
+                    title: 'Recommended for you',
+                    trailing: 'See all',
+                    onTrailingTap: onSeeAllRecipes,
+                  ),
+                  const SizedBox(height: Space.s12),
+                ],
+              ),
+            ),
+            SliverToBoxAdapter(child: _RecommendedCarousel(state: state)),
+            SliverPadding(
               padding: EdgeInsets.fromLTRB(
                 Space.screen,
-                Space.s24,
+                Space.s32,
                 Space.screen,
                 navClearance(context),
               ),
               sliver: SliverList.list(
                 children: [
+                  SectionHeader(title: 'Today'),
+                  const SizedBox(height: Space.s12),
                   _CalorieCard(
                     remaining: state.caloriesRemainingToday,
                     consumed: state.caloriesConsumedToday,
@@ -662,6 +682,347 @@ class _AiRecipeGeneratorCard extends StatelessWidget {
           ),
           Icon(AppIcons.chevron, size: IconSizes.small, color: p.textTertiary),
         ],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Home top: header, search, categories, recommended carousel
+// ---------------------------------------------------------------------------
+
+class _HomeHeader extends StatelessWidget {
+  const _HomeHeader({
+    required this.initials,
+    required this.name,
+    required this.onProgress,
+  });
+
+  final String initials;
+  final String name;
+  final VoidCallback onProgress;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.type;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        Space.screen,
+        MediaQuery.paddingOf(context).top + Space.s12,
+        Space.screen,
+        0,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Avatar(initials: initials),
+              const SizedBox(width: Space.s12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Ayubowan,', style: t.caption),
+                    Text(
+                      name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: t.headline,
+                    ),
+                  ],
+                ),
+              ),
+              CircleIconButton(
+                icon: AppIcons.chart,
+                tooltip: 'Progress',
+                onPressed: onProgress,
+              ),
+              const SizedBox(width: Space.s8),
+              CircleIconButton(
+                icon: AppIcons.bell,
+                tooltip: 'Notifications',
+                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('No new notifications')),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: Space.s24),
+          Semantics(
+            header: true,
+            child: Text("What's cooking today?", style: t.display),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Looks like a search field; opens the Recipes tab with search focused.
+class _SearchPill extends StatelessWidget {
+  const _SearchPill({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final t = context.type;
+    return Pressable(
+      key: const ValueKey('home_search'),
+      onTap: onTap,
+      semanticLabel: 'Search recipes',
+      excludeChildSemantics: true,
+      child: Container(
+        height: 56,
+        padding: const EdgeInsets.symmetric(horizontal: Space.s20),
+        decoration: ShapeDecoration(
+          color: p.surface,
+          shape: const StadiumBorder(),
+          shadows: Elevation.soft(p),
+        ),
+        child: Row(
+          children: [
+            Icon(AppIcons.search, size: IconSizes.inline, color: p.textPrimary),
+            const SizedBox(width: Space.s12),
+            Expanded(
+              child: Text(
+                'Search Sri Lankan recipes',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: t.body.copyWith(color: p.textTertiary),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 4 x 2 grid of white category tiles; the last one ("More") is lime.
+class _CategoryGrid extends StatelessWidget {
+  const _CategoryGrid({required this.onSelect});
+
+  final ValueChanged<String> onSelect;
+
+  // (label on the tile, Recipes-tab filter, icon)
+  static const _items = [
+    ('Breakfast', 'Breakfast', AppIcons.breakfast),
+    ('Lunch', 'Lunch', AppIcons.lunch),
+    ('Dinner', 'Dinner', AppIcons.dinner),
+    ('Snack', 'Snack', AppIcons.snack),
+    ('Protein', 'High protein', AppIcons.protein),
+    ('Light', 'Low calorie', AppIcons.flame),
+    ('Saved', 'Favourites', AppIcons.heart),
+    ('More', 'For You', AppIcons.grid),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final t = context.type;
+    Widget tile((String, String, IconData) item) {
+      final (label, filter, icon) = item;
+      final more = label == 'More';
+      return Expanded(
+        child: AspectRatio(
+          aspectRatio: 0.95,
+          child: Pressable(
+            key: ValueKey('home_category_$filter'),
+            onTap: () {
+              HapticFeedback.selectionClick();
+              onSelect(filter);
+            },
+            semanticLabel: '$label recipes',
+            excludeChildSemantics: true,
+            child: DecoratedBox(
+              decoration: ShapeDecoration(
+                color: more ? p.accent : p.surface,
+                shape: Radii.smooth(Radii.tile + 4),
+                shadows: more ? const [] : Elevation.soft(p),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(Space.s8),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      icon,
+                      size: IconSizes.nav + 4,
+                      color: more ? p.onAccent : p.ink,
+                    ),
+                    const SizedBox(height: Space.s8),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        style: t.label.copyWith(
+                          color: more ? p.onAccent : p.textPrimary,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    Widget row(int from) => Row(
+      children: [
+        for (var i = from; i < from + 4; i++) ...[
+          if (i > from) const SizedBox(width: Space.s8),
+          tile(_items[i]),
+        ],
+      ],
+    );
+
+    return Column(
+      children: [
+        row(0),
+        const SizedBox(height: Space.s8),
+        row(4),
+      ],
+    );
+  }
+}
+
+/// Horizontal row of large photo cards for the top recommendations.
+class _RecommendedCarousel extends StatelessWidget {
+  const _RecommendedCarousel({required this.state});
+
+  final AppState state;
+
+  static const double _width = 236;
+  static const double _height = 296;
+
+  @override
+  Widget build(BuildContext context) {
+    final items = state.recommendations.take(8).toList();
+    if (items.isEmpty) {
+      return Padding(
+        padding: Space.screenH,
+        child: state.isLoadingRecommendations
+            ? const Skeleton(height: _height, radius: Radii.card)
+            : SurfaceCard(
+                child: EmptyState(
+                  icon: AppIcons.recipes,
+                  title: 'No recommendations yet',
+                  message:
+                      state.recommendationError ??
+                      'Pull down to refresh your list.',
+                  actionLabel: 'Try again',
+                  onAction: () => state.refreshRecommendations(),
+                ),
+              ),
+      );
+    }
+    return SizedBox(
+      height: _height,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: Space.screenH,
+        itemCount: items.length,
+        separatorBuilder: (_, _) => const SizedBox(width: Space.s12),
+        itemBuilder: (context, i) =>
+            _PhotoRecipeCard(state: state, recipe: items[i].recipe),
+      ),
+    );
+  }
+}
+
+class _PhotoRecipeCard extends StatelessWidget {
+  const _PhotoRecipeCard({required this.state, required this.recipe});
+
+  final AppState state;
+  final Recipe recipe;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final t = context.type;
+    final tag = recipeHeroTag(recipe, 'home');
+    final fav = state.isFavourite(recipe.id);
+    const w = _RecommendedCarousel._width;
+    const h = _RecommendedCarousel._height;
+
+    return Pressable(
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => RecipeDetailsScreen(recipe: recipe, heroTag: tag),
+        ),
+      ),
+      semanticLabel: '${recipe.name}, ${recipe.calories} kcal',
+      child: SizedBox(
+        width: w,
+        height: h,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            RecipeThumbnail(
+              recipe: recipe,
+              height: h,
+              width: w,
+              borderRadius: Radii.cardR,
+              heroTag: tag,
+            ),
+            // Dark fade so the white text stays readable on any photo.
+            ClipRSuperellipse(
+              borderRadius: Radii.cardR,
+              child: const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0x00000000), Color(0xB3000000)],
+                    stops: [0.45, 1],
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              top: Space.s12,
+              right: Space.s12,
+              child: CircleIconButton(
+                icon: fav ? AppIcons.heartFilled : AppIcons.heart,
+                tooltip: fav ? 'Remove from saved' : 'Save recipe',
+                background: p.onImage,
+                foreground: fav ? p.error : p.onImageInk,
+                onPressed: () {
+                  HapticFeedback.lightImpact();
+                  state.toggleFavourite(recipe.id);
+                },
+              ),
+            ),
+            Positioned(
+              left: Space.s16,
+              right: Space.s16,
+              bottom: Space.s16,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    recipe.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: t.headline.copyWith(color: Colors.white),
+                  ),
+                  const SizedBox(height: Space.s4),
+                  Text(
+                    '${recipe.calories} kcal  ·  ${recipe.totalTimeMin} min',
+                    maxLines: 1,
+                    style: t.caption.copyWith(color: const Color(0xD9FFFFFF)),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
